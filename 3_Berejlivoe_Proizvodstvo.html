@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Задание 3 — Бережливое производство — ВЕЗА</title>
+<title>Задание 3. Бережливое производство. ВЕЗА Академия</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@ body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink)}
 .step.s1{border-top-color:#94A3B8}
 .step.s2{border-top-color:var(--green)}
 .step.s3{border-top-color:var(--amber)}
-.step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--green-dark);color:#fff;font-weight:800;font-size:14px;align-items:center;justify-content:center;margin-bottom:10px}
+.step .cap{display:inline-block;background:var(--green-dark);color:#fff;font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px;margin-bottom:12px;letter-spacing:.02em}
 .step p{font-size:14px;line-height:1.55;color:var(--ink)}
 .bigpay{background:var(--green-dark);color:#fff;border-radius:16px;padding:26px 30px;display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;text-align:center}
 .bigpay .numbox{font-size:clamp(26px,3vw,40px);font-weight:800;color:#FBBF24;white-space:nowrap}
@@ -61,6 +61,7 @@ body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink)}
 .cmp.bad{background:var(--r-bg);border:1px solid #FECACA;color:var(--r-tx)}
 .cmp.good{background:var(--g-bg);border:1px solid #A7F3D0;color:var(--g-tx)}
 .cmp b{display:block;margin-bottom:8px;font-size:15px}
+footer{padding:44px 24px 60px;text-align:center;color:var(--ink-soft);font-size:13px}
 .dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:800}
 .dots a{width:12px;height:12px;border-radius:50%;background:#CBD5E1;display:block;transition:.2s}
 .dots a:hover{background:var(--green)}
@@ -96,9 +97,9 @@ body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink)}
       <div class="kicker">Курс по бережливому производству • Экран 1 из 3</div>
       <h1>Маленькие изменения не забирают время, а высвобождают</h1>
       <div class="steps">
-        <div class="step s1"><div class="n">1</div><p>Заметил, что каждую смену тратишь <span class="num">5 минут</span> на поиск инструмента, которого нет под рукой.</p></div>
-        <div class="step s2"><div class="n">2</div><p>Поговорил с мастером, переложили инструмент ближе. Разговор занял <span class="num">полчаса</span>.</p></div>
-        <div class="step s3"><div class="n">3</div><p>Теперь эти 5 минут каждую смену остаются у тебя. За год это больше <span class="num">20 часов</span>.</p></div>
+        <div class="step s1"><div class="cap">Шаг 1. Потеря 5 минут</div><p>Заметил, что каждую смену тратишь <span class="num">5 минут</span> на поиск инструмента, которого нет под рукой.</p></div>
+        <div class="step s2"><div class="cap">Шаг 2. Решение за 30 минут</div><p>Поговорил с мастером, переложили инструмент ближе. Разговор занял <span class="num">полчаса</span>.</p></div>
+        <div class="step s3"><div class="cap">Шаг 3. Возврат 20 часов за год</div><p>Теперь эти 5 минут каждую смену остаются у тебя. За год это больше <span class="num">20 часов</span>.</p></div>
       </div>
       <div class="bigpay">
         <div class="numbox">30 минут разговора</div>
@@ -121,8 +122,8 @@ body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink)}
       <p class="body-text">Необязательно внезапно делать в 14 раз больше прежней нормы. Экономьте <span class="num">5 минут</span> за смену. В следующем месяце ещё 5 минут. И так каждый месяц. Каждое улучшение работает каждую смену и копится поверх предыдущего.</p>
       <div class="accum">
         <div class="acc-row"><div class="badge-m">Месяц 1</div><p>В первый месяц вы переложили ходовой инструмент ближе и сберегли 5 минут за смену.</p><div class="plus">+5 мин</div></div>
-        <div class="acc-row"><div class="badge-m">Месяц 2</div><p>Во второй месяц вы удобно разместили тару с крепежом и сохранили ещё 5 минут.</p><div class="plus">уже 10 мин</div></div>
-        <div class="acc-row"><div class="badge-m">Месяц 3</div><p>В третий месяц вы убрали лишний переход по цеху и добавили ещё 5 минут.</p><div class="plus">уже 15 мин</div></div>
+        <div class="acc-row"><div class="badge-m">Месяц 2</div><p>Во второй месяц вы удобно разместили тару с крепежом и сохранили ещё 5 минут. В сумме экономия составляет уже 10 минут за смену.</p><div class="plus">уже 10 мин</div></div>
+        <div class="acc-row"><div class="badge-m">Месяц 3</div><p>В третий месяц вы убрали лишний переход по цеху и добавили ещё 5 минут. В сумме вы получаете уже 15 минут спокойного времени каждую смену.</p><div class="plus">уже 15 мин</div></div>
       </div>
       <div class="arrows"><a href="#sc1">← Назад</a><a href="#sc3">Дальше →</a></div>
     </div>
@@ -143,13 +144,15 @@ body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink)}
       </div>
       <p class="body-text">Меньше чем через три года Вы работаете на 50% эффективнее, чем сейчас. Не за счёт надрыва, а за счёт того, что суеты становится меньше с каждым месяцем.</p>
       <div class="compare">
-        <div class="cmp bad"><b>✕ При старом подходе</b>Смена уходит на лишнюю беготню по цеху, постоянный поиск инструмента и усталость от спешки.</div>
-        <div class="cmp good"><b>✓ При бережливом подходе</b>Весь инструмент лежит под рукой, суеты становится меньше с каждым месяцем, а результат растёт в спокойном рабочем темпе.</div>
+        <div class="cmp bad"><b>✕ Старый подход. Работа на надрыве</b>Смена уходит на лишнюю беготню по цеху, постоянный поиск инструмента и усталость от спешки.</div>
+        <div class="cmp good"><b>✓ Бережливый подход. Порядок без суеты</b>Весь инструмент лежит под рукой, суеты становится меньше с каждым месяцем, а результат растёт в спокойном рабочем темпе.</div>
       </div>
       <div class="arrows"><a href="#sc2">← Назад</a><a href="#sc1">К началу ↑</a></div>
     </div>
     <figure class="art"><img src="assets/ill/ill3_master.png" alt="Мастер у промышленной вентиляционной установки"></figure>
   </div>
 </section>
+
+<footer>ВЕЗА • Тестовое задание на позицию разработчика курсов • Задание 3. Бережливое производство</footer>
 </body>
 </html>
