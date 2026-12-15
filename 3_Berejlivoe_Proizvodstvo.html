@@ -126,8 +126,9 @@ h1 .hl{background:linear-gradient(transparent 62%,rgba(166,214,58,.55) 62%,rgba(
 
 /* Фото целиком (3:4 без обрезки) и полупрозрачные плашки */
 .pic{position:relative;overflow:hidden;background:var(--em-800)}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:var(--ox,50%) 100%;transform:scale(calc(var(--z,1.3) + .05));transition:transform 6s var(--ease)}
-.slide.on .pic img{transform:scale(var(--z,1.3))}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:var(--ox,50%) 60%;transform:scale(1.03)}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(var(--z,1.15))}}
+.slide.on .pic img{animation:kb 16s ease-in-out infinite alternate}
 .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,35,26,0) 55%,rgba(5,35,26,.5) 100%);pointer-events:none}
 .glass{position:absolute;z-index:2;color:#fff;border-radius:22px;background:rgba(8,40,30,.42);border:1px solid rgba(255,255,255,.28);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 50px -20px rgba(0,0,0,.55);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
@@ -204,12 +205,7 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
           <div class="pull rv" style="--d:3">Больше всего времени съедают мелкие неудобства, с которыми мы сталкиваемся каждую смену.</div>
         </div>
         <div class="pic">
-          <img style="--z:1.32;--ox:58%" src="assets/ill/ill1.jpg" alt="Сборщик ВЕЗА и мастер участка у верстака с инструментом на перфопанели">
-          <div class="glass place rv" style="--d:2"><span class="dot"></span>Участок сборки вентиляторов</div>
-          <div class="glass widget rv" style="--d:5">
-            <div class="w-eyebrow">С чего начать</div>
-            <div class="hero-row"><div class="hero-num">1</div><p>неудобство в месяц. Больше для старта ничего не нужно.</p></div>
-          </div>
+          <img style="--z:1.16;--ox:58%" src="assets/ill/ill1.jpg" alt="Сборщик ВЕЗА и мастер участка у верстака с инструментом на перфопанели">
         </div>
       </section>
 
@@ -226,15 +222,7 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
           </div>
         </div>
         <div class="pic">
-          <img style="--z:1.3;--ox:55%" src="assets/ill/ill2.jpg" alt="Сборщик ВЕЗА берёт крепёж из подписанных лотков у верстака">
-          <div class="glass place rv" style="--d:2"><span class="dot"></span>Инструмент всегда под рукой</div>
-          <div class="glass widget rv" style="--d:5">
-            <div class="w-eyebrow">Цена одного разговора</div>
-            <div class="ring-wrap">
-              <div class="ring" data-p="20"><b>20+<small>Ч</small></b></div>
-              <div class="ring-txt"><strong>Больше 20 часов за год</strong>Полчаса на порядок возвращаются каждую смену весь год.</div>
-            </div>
-          </div>
+          <img style="--z:1.16;--ox:55%" src="assets/ill/ill2.jpg" alt="Сборщик ВЕЗА берёт крепёж из подписанных лотков у верстака">
         </div>
       </section>
 
@@ -247,12 +235,7 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
           <div class="hero-line rv" style="--d:4"><div class="hn">×1,5</div><p>Меньше чем через три года ты будешь успевать в полтора раза больше. Без спешки и нервов, просто за счёт порядка на рабочем месте.</p></div>
         </div>
         <div class="pic">
-          <img style="--z:1.16;--ox:50%" src="assets/ill/ill3.jpg" alt="Мастер участка и сборщик ВЕЗА обсуждают работу у вентиляционной установки">
-          <div class="glass place rv" style="--d:2"><span class="dot"></span>Мастер участка и сборщик ВЕЗА</div>
-          <div class="glass widget rv" style="--d:5">
-            <div class="w-eyebrow">Итог системы</div>
-            <div class="hero-row"><div class="hero-num">+50%</div><p>к выработке без спешки и переработок</p></div>
-          </div>
+          <img style="--z:1.14;--ox:50%" src="assets/ill/ill3.jpg" alt="Мастер участка и сборщик ВЕЗА обсуждают работу у вентиляционной установки">
         </div>
       </section>
 
@@ -294,7 +277,6 @@ function go(i){
     const on=j===cur;s.classList.remove('on');
     if(on){void s.offsetWidth;s.classList.add('on')}
     s.querySelectorAll('.w-track .t i').forEach(b=>b.style.width=on?b.dataset.w:'0');
-    s.querySelectorAll('.ring').forEach(r=>r.style.setProperty('--p',on?r.dataset.p:0));
   });
   document.getElementById('btnPrev').disabled=cur===0;
   document.getElementById('btnNext').disabled=cur===slides.length-1;
