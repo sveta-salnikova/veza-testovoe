@@ -34,8 +34,8 @@ body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink);m
 .slide.on{display:grid;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .slide .txt{padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;justify-content:center;min-width:0}
-.slide .pic{position:relative;min-height:100%}
-.slide .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slide .pic{position:relative;min-height:100%;background:var(--green-dark)}
+.slide .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .kicker{display:inline-block;align-self:flex-start;background:var(--g-bg);color:var(--g-tx);font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 14px;border-radius:999px;margin-bottom:16px}
 h1{color:var(--green-dark);font-size:clamp(20px,2.3vw,30px);font-weight:800;line-height:1.22;margin-bottom:18px}
 .num{font-weight:800;color:var(--amber)}
@@ -102,17 +102,17 @@ footer{padding:14px 24px 26px;text-align:center;color:var(--ink-soft);font-size:
     <section class="slide" id="s1">
       <div class="txt">
         <div class="kicker">Курс по бережливому производству • Экран 1 из 3</div>
-        <h1>Маленькие изменения не забирают время, а высвобождают</h1>
+        <h1>Маленькие улучшения на рабочем месте не отнимают время, а возвращают его</h1>
         <div class="steps">
-          <div class="step"><div class="cap">Шаг 1. Потеря 5 минут</div><p>Заметил, что каждую смену тратишь <span class="num">5 минут</span> на поиск инструмента, которого нет под рукой.</p></div>
-          <div class="step"><div class="cap">Шаг 2. Решение за 30 минут</div><p>Поговорил с мастером, переложили инструмент ближе. Разговор занял <span class="num">полчаса</span>.</p></div>
-          <div class="step"><div class="cap">Шаг 3. Возврат 20 часов за год</div><p>Теперь эти 5 минут каждую смену остаются у тебя. За год это больше <span class="num">20 часов</span>.</p></div>
+          <div class="step"><div class="cap">Шаг 1. Потеря 5 минут в смену</div><p>Каждую смену уходит около 5 минут на поиск ходового ключа или штангенциркуля, когда у инструмента нет своего постоянного места под рукой.</p></div>
+          <div class="step"><div class="cap">Шаг 2. Решение за 30 минут</div><p>Вы обсуждаете идею с мастером участка и закрепляете нужный инструмент на перфопанели прямо над верстаком. Весь разговор и перестановка занимают полчаса.</p></div>
+          <div class="step"><div class="cap">Шаг 3. Выигрыш — более 20 часов за год</div><p>С этого дня сэкономленные 5 минут остаются у вас в каждую рабочую смену. За год набегает свыше 20 часов спокойной работы без лишних поисков.</p></div>
         </div>
         <div class="bigpay">
-          <div class="numbox">30 минут разговора</div>
+          <div class="numbox">30 минут на организацию</div>
           <div class="arrow">→</div>
-          <div class="numbox">Больше 20 часов в год</div>
-          <div class="cap2">Вложил полчаса, получил 20 часов обратно.</div>
+          <div class="numbox">Свыше 20 часов в год</div>
+          <div class="cap2">Полчаса, вложенные в порядок у верстака один раз, работают на вас весь год.</div>
         </div>
       </div>
       <div class="pic"><img src="assets/ill/ill1.jpg" alt="Сборщик ВЕЗА и мастер участка у верстака с инструментом на перфодоске"></div>
@@ -122,12 +122,12 @@ footer{padding:14px 24px 26px;text-align:center;color:var(--ink-soft);font-size:
     <section class="slide" id="s2">
       <div class="txt">
         <div class="kicker">Курс по бережливому производству • Экран 2 из 3</div>
-        <h1>Каждое небольшое улучшение копится поверх предыдущего</h1>
-        <p class="body-text">Необязательно внезапно делать в 14 раз больше прежней нормы. Экономьте <span class="num">5 минут</span> за смену. В следующем месяце ещё 5 минут. И так каждый месяц. Каждое улучшение работает каждую смену и копится поверх предыдущего.</p>
+        <h1>Улучшения не исчезают. Каждый месяц они складываются друг с другом</h1>
+        <p class="body-text">Бережливое производство не требует ставить разовые рекорды на пределе сил. Достаточно находить и убирать одну мелкую потерю на <span class="num">5 минут</span> раз в месяц. Каждое прошлое решение продолжает работать на вас, а новые прибавляются к нему.</p>
         <div class="accum">
-          <div class="acc-row"><div class="badge-m">Месяц 1</div><p>В первый месяц вы переложили ходовой инструмент ближе и сберегли 5 минут за смену.</p><div class="plus">+5 мин</div></div>
-          <div class="acc-row"><div class="badge-m">Месяц 2</div><p>Во второй месяц вы удобно разместили тару с крепежом и сохранили ещё 5 минут. В сумме экономия составляет уже 10 минут за смену.</p><div class="plus">уже 10 мин</div></div>
-          <div class="acc-row"><div class="badge-m">Месяц 3</div><p>В третий месяц вы убрали лишний переход по цеху и добавили ещё 5 минут. В сумме вы получаете уже 15 минут спокойного времени каждую смену.</p><div class="plus">уже 15 мин</div></div>
+          <div class="acc-row"><div class="badge-m">Месяц 1</div><p>Разместили ходовой инструмент на перфопанели над верстаком и сберегли первые 5 минут в смену.</p><div class="plus">+5 мин</div></div>
+          <div class="acc-row"><div class="badge-m">Месяц 2</div><p>Установили подписанные лотки с крепежом прямо перед рукой и добавили ещё 5 минут к первой экономии.</p><div class="plus">уже 10 мин</div></div>
+          <div class="acc-row"><div class="badge-m">Месяц 3</div><p>Поставили подкатную тележку с заготовками рядом с верстаком, чтобы не ходить через цех, и сохранили уже четверть часа в смену.</p><div class="plus">уже 15 мин</div></div>
         </div>
       </div>
       <div class="pic"><img src="assets/ill/ill2.jpg" alt="Сборщик ВЕЗА берёт крепёж из подписанных ячеек органайзера"></div>
@@ -137,16 +137,16 @@ footer{padding:14px 24px 26px;text-align:center;color:var(--ink-soft);font-size:
     <section class="slide" id="s3">
       <div class="txt">
         <div class="kicker">Курс по бережливому производству • Экран 3 из 3</div>
-        <h1>Рост эффективности на 50% достигается за счёт порядка, а не надрыва</h1>
+        <h1>Плюс 50% к результату меньше чем за 3 года за счёт порядка, а не спешки</h1>
         <div class="hero-num">
-          <div class="hn">Меньше 3 лет</div>
+          <div class="hn">По 1 улучшению в месяц</div>
           <div class="arrow">→</div>
-          <div class="hn">+50% к эффективности</div>
+          <div class="hn">+50% к эффективности за 3 года</div>
         </div>
-        <p class="body-text">Меньше чем через три года Вы работаете на 50% эффективнее, чем сейчас. Не за счёт надрыва, а за счёт того, что суеты становится меньше с каждым месяцем.</p>
+        <p class="body-text">Когда небольшие улучшения накапливаются из месяца в месяц, меньше чем через три года вы начинаете работать в полтора раза продуктивнее. Этот рост рождается не из спешки, а из того, что из вашей смены постепенно уходит вся пустая суета.</p>
         <div class="compare">
-          <div class="cmp bad"><b>✕ Старый подход. Работа на надрыве</b>Смена уходит на лишнюю беготню по цеху, постоянный поиск инструмента и усталость от спешки.</div>
-          <div class="cmp good"><b>✓ Бережливый подход. Порядок без суеты</b>Весь инструмент лежит под рукой, суеты становится меньше с каждым месяцем, а результат растёт в спокойном рабочем темпе.</div>
+          <div class="cmp bad"><b>✕ Работа через спешку и суету</b>Силы уходят на лишние переходы по цеху, поиск крепежа, ожидание заготовок и переделки. Усталости в конце смены больше, а выработка стоит на месте.</div>
+          <div class="cmp good"><b>✓ Работа через систему и порядок</b>Инструмент, крепёж и комплектующие находятся на расстоянии вытянутой руки. Вы работаете в спокойном ритме и успеваете сделать на 50% больше за то же время.</div>
         </div>
       </div>
       <div class="pic"><img src="assets/ill/ill3.jpg" alt="Мастер участка и сборщик ВЕЗА обсуждают работу у вентиляционной установки"></div>
