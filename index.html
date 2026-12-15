@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задание 1 — Пересекаемые территории в CRM — ВЕЗА Академия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8FAFC;
+  --card:#FFFFFF;
+  --green-dark:#0F5132;
+  --green:#198754;
+  --ink:#1E293B;
+  --ink-soft:#475569;
+  --line:#E2E8F0;
+  --g-bg:#DCFCE7; --g-tx:#15803D;
+  --a-bg:#FEF3C7; --a-tx:#B45309;
+  --b-bg:#DBEAFE; --b-tx:#1D4ED8;
+  --r-bg:#FEE2E2; --r-tx:#B91C1C;
+  --amber:#D97706;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16.5px;
+  line-height:1.65;
+}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#198754,#D97706);width:0;z-index:1000}
+/* верхняя панель: вкладки заданий */
+.topbar{
+  position:sticky;top:0;z-index:900;
+  background:var(--green-dark);
+}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:10px;height:56px}
+.topbar .brand{color:#fff;font-weight:700;font-size:14px;margin-right:18px;white-space:nowrap}
+.topbar .brand span{color:#7EE2A8}
+.tab-link{
+  text-decoration:none;color:rgba(255,255,255,.75);font-size:13px;font-weight:600;
+  padding:8px 16px;border-radius:8px;white-space:nowrap;transition:.2s;
+}
+.tab-link:hover{color:#fff;background:rgba(255,255,255,.12)}
+.tab-link.active{background:#fff;color:var(--green-dark)}
+.dl-btn{
+  margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+  background:var(--amber);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;
+  padding:9px 16px;border-radius:8px;white-space:nowrap;transition:.2s;
+}
+.dl-btn:hover{background:#B45309}
+/* внутренняя навигация по разделам */
+.subnav{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:56px;z-index:890}
+.subnav-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.subnav-inner::-webkit-scrollbar{display:none}
+.subnav a{
+  text-decoration:none;color:var(--ink-soft);font-size:12px;font-weight:600;
+  padding:12px 12px;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s;
+}
+.subnav a:hover{color:var(--green-dark);border-bottom-color:var(--green)}
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#0F5132 0%,#145c3a 55%,#198754 100%);
+  color:#fff;padding:72px 24px 84px;text-align:center;
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  font-size:13px;font-weight:600;letter-spacing:.04em;padding:7px 18px;border-radius:999px;margin-bottom:26px;
+}
+.hero h1{font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.25;max-width:860px;margin:0 auto 24px}
+.hero p{max-width:760px;margin:0 auto;font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.88)}
+.hero p+p{margin-top:14px}
+.learn{
+  max-width:760px;margin:-46px auto 0;background:var(--card);border-radius:14px;
+  box-shadow:0 4px 20px rgba(15,23,42,.10);padding:30px 34px;position:relative;z-index:5;
+}
+.learn h3{color:var(--green-dark);font-size:15px;font-weight:700;margin-bottom:12px}
+.learn p{margin-bottom:10px}
+.learn ol{margin-left:20px}
+.learn li{margin-bottom:6px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.wide{max-width:980px;margin:0 auto;padding:0 24px}
+section{padding:52px 0 8px}
+h2{color:var(--green-dark);font-size:26px;font-weight:700;line-height:1.3;margin-bottom:20px;scroll-margin-top:120px}
+h3{color:var(--green-dark);font-size:19px;font-weight:600;margin:34px 0 14px;scroll-margin-top:120px}
+p{margin-bottom:14px}
+ol,ul{margin:0 0 16px 22px}
+li{margin-bottom:7px}
+strong{font-weight:600}
+.tip,.warn,.danger{border-radius:12px;padding:18px 22px;margin:22px 0;font-size:15.5px}
+.tip{background:#ECFDF5;border:1px solid #A7F3D0;border-left:5px solid var(--green)}
+.warn{background:var(--a-bg);border:1px solid #FDE68A;border-left:5px solid var(--amber)}
+.danger{background:var(--r-bg);border:1px solid #FECACA;border-left:5px solid var(--r-tx)}
+.tip strong,.warn strong,.danger strong{display:block;margin-bottom:4px}
+.decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.decision{border-radius:14px;padding:22px 20px;background:var(--card);box-shadow:0 4px 20px rgba(15,23,42,.06)}
+.decision .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.decision.g .tag{background:var(--g-bg);color:var(--g-tx)}
+.decision.a .tag{background:var(--a-bg);color:var(--a-tx)}
+.decision.b .tag{background:var(--b-bg);color:var(--b-tx)}
+.decision p{font-size:13.5px;line-height:1.6;color:var(--ink-soft);margin:0}
+.decision.g{border-top:4px solid var(--g-tx)}
+.decision.a{border-top:4px solid var(--amber)}
+.decision.b{border-top:4px solid var(--b-tx)}
+.shot{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);padding:14px 14px 12px;margin:24px 0}
+.shot img{width:100%;border-radius:8px;display:block;cursor:zoom-in;border:1px solid var(--line)}
+.shot figcaption{font-size:13px;color:var(--ink-soft);padding:12px 8px 4px;line-height:1.55}
+details.video-accordion{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);margin:22px 0;overflow:hidden;border:1px solid var(--line)}
+details.video-accordion summary{cursor:pointer;list-style:none;padding:16px 22px;font-weight:600;font-size:15px;color:var(--green-dark);display:flex;align-items:center;gap:10px;user-select:none}
+details.video-accordion summary::-webkit-details-marker{display:none}
+details.video-accordion summary::after{content:'▸';margin-left:auto;color:var(--green);font-size:18px;transition:.25s}
+details.video-accordion[open] summary::after{transform:rotate(90deg)}
+details.video-accordion .vbody{padding:6px 18px 18px}
+details.video-accordion video{width:100%;border-radius:10px;background:#000;display:block}
+.tbl-wrap{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);overflow:hidden;margin:24px 0}
+table.cheat{width:100%;border-collapse:collapse;font-size:13.5px}
+.cheat th{background:var(--green-dark);color:#fff;text-align:left;padding:14px 16px;font-size:12.5px;font-weight:700;letter-spacing:.03em}
+.cheat td{padding:16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+.cheat tr:last-child td{border-bottom:none}
+.cheat tr:nth-child(even) td{background:#FAFBFC}
+.badge-c{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin:2px 0;line-height:1.4}
+.badge-c.g{background:var(--g-bg);color:var(--g-tx)}
+.badge-c.a{background:var(--a-bg);color:var(--a-tx)}
+.badge-c.b{background:var(--b-bg);color:var(--b-tx)}
+.h24{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);border-top:4px solid var(--amber);padding:26px 30px;margin:24px 0}
+.h24 h4{color:var(--a-tx);font-size:16px;font-weight:700;margin-bottom:10px}
+.quiz{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);padding:26px 28px;margin:22px 0}
+.quiz .qnum{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.06em;margin-bottom:8px}
+.quiz .q{font-size:15.5px;font-weight:600;line-height:1.55;margin-bottom:16px}
+.quiz button{display:block;width:100%;text-align:left;font-family:'Montserrat',sans-serif;font-size:14px;line-height:1.55;padding:13px 16px;margin-bottom:10px;cursor:pointer;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;color:var(--ink);transition:.15s}
+.quiz button:hover:not(:disabled){border-color:var(--green);background:#fff}
+.quiz button:disabled{cursor:default;opacity:.75}
+.quiz button.ok{background:var(--g-bg);border-color:var(--g-tx);color:var(--g-tx);font-weight:600;opacity:1}
+.quiz button.no{background:var(--r-bg);border-color:var(--r-tx);color:var(--r-tx);opacity:1}
+.fb{display:none;font-size:13.5px;line-height:1.6;border-radius:10px;padding:13px 16px;margin:4px 0 14px}
+.fb.show{display:block}
+.fb.ok{background:var(--g-bg);color:var(--g-tx)}
+.fb.no{background:var(--r-bg);color:var(--r-tx)}
+#lb{position:fixed;inset:0;background:rgba(15,23,42,.85);z-index:2000;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:30px}
+#lb.open{display:flex}
+#lb img{max-width:96%;max-height:94%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+footer{padding:44px 24px 60px;text-align:center;color:var(--ink-soft);font-size:13px}
+@media(max-width:820px){
+  .decisions{grid-template-columns:1fr}
+  .hero{padding:56px 20px 72px}
+  .learn{margin:-40px 16px 0;padding:24px}
+  .topbar-inner{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">ВЕЗА <span>•</span> Тестовое задание</div>
+    <a class="tab-link active" href="index.html">Задание 1. Лонгрид по 1С:CRM</a>
+    <a class="tab-link" href="3_Berejlivoe_Proizvodstvo.html">Задание 3. Бережливое производство</a>
+    <a class="dl-btn" href="2_Urok_Kontur_Focus.docx" download>⬇ Скачать Задание 2 (.docx)</a>
+  </div>
+</header>
+<div class="subnav">
+  <div class="subnav-inner">
+    <a href="#s1">Что такое пересечение</a>
+    <a href="#s2">Три сценария</a>
+    <a href="#s3">Правило 24 часов</a>
+    <a href="#s4">Кнопка «Перенаправить»</a>
+    <a href="#s5">Памятка</a>
+    <a href="#s6">Проверь себя</a>
+  </div>
+</div>
+
+<section class="hero" style="padding-top:64px">
+  <div class="badge">Курс по работе в 1С:CRM «ВЕЗА УТ+ВСК» • Урок 5</div>
+  <h1>Пересекаемые территории в CRM. Когда нужен запрос, а когда можно работать сразу</h1>
+  <p>Филиалы компании ВЕЗА работают по всей стране, а строительный рынок не имеет внутренних границ. Заказчик из вашего региона может возводить бизнес-центр в Москве, привлекать проектный институт из Краснодара и закупать вентиляционное оборудование через подрядчика из соседней области.</p>
+  <p>В подобных сделках интересы разных отделов продаж (ОП) пересекаются. Чтобы менеджеры не теряли клиентов, не наступали на чужую территорию и быстро договаривались с коллегами из других филиалов, в новой системе CRM действует механизм «Пересекаемые территории».</p>
+</section>
+
+<div class="learn">
+  <h3>Чему вы научитесь</h3>
+  <p>Изучив этот урок, вы за десять секунд определите по карточке проекта правильный порядок действий:</p>
+  <ol>
+    <li>Вы продолжите вести сделку самостоятельно без лишних согласований, если все участники относятся к вашему региону.</li>
+    <li>Вы нажмёте кнопку «Запрос пересекаемое» в карточке проекта, если объект или контрагент закреплён за другим филиалом.</li>
+    <li>Вы поставите обычное Поручение коллеге из другого подразделения, если на вашей территории работает чужой филиал проектного института.</li>
+  </ol>
+</div>
+
+<section id="s1">
+<div class="wrap">
+<h2>Что такое пересекаемый проект и когда запрос не нужен</h2>
+<p>Представьте, что вы работаете менеджером в отделе продаж «ВЕЗА-Нижний Новгород». К вам обратился местный клиент. Он строит складской комплекс в Нижегородской области, а рабочую документацию по вентиляции готовит нижегородский проектный институт. Возникает вопрос, нужно ли вам согласовывать такую сделку с другими филиалами. В этой ситуации никакие согласования не требуются.</p>
+<div class="tip">
+  <strong>💡 Главное правило регламента (п. 5.1)</strong>
+  Проект признаётся пересекаемым только в том случае, когда хотя бы один из его параметров (Территория ОП или Контрагент ОП) отличается от подразделения, регистрирующего этот проект.
+</div>
+<p>Если отдел продаж работает по заявке своего контрагента, а сам строительный объект и проектная организация находятся на территории вашего подразделения, создавать запросы и поручения по пересекаемым территориям не нужно. Вы самостоятельно ведёте проект с первой минуты.</p>
+
+<h3>Как за десять секунд выбрать правильное действие в CRM</h3>
+</div>
+<div class="wide">
+<div class="decisions">
+  <div class="decision g">
+    <div class="tag">🟢 Запрос не нужен</div>
+    <p>Первая ситуация возникает, когда объект, контрагент и проектировщик находятся на территории вашего отдела продаж. В таком случае запрос по пересекаемым территориям не создаётся, а менеджер сразу заполняет карточку и ведёт сделку.</p>
+  </div>
+  <div class="decision a">
+    <div class="tag">🟠 «Запрос пересекаемое»</div>
+    <p>Вторая ситуация наступает, когда сам объект строится на территории другого филиала либо обратившийся контрагент закреплён за другим подразделением. Здесь менеджер открывает карточку проекта и нажимает кнопку «Запрос пересекаемое».</p>
+  </div>
+  <div class="decision b">
+    <div class="tag">🔵 Обычное Поручение</div>
+    <p>Третья ситуация складывается, когда объект находится на вашей территории и вы выступаете Куратором проекта, но филиал проектного института относится к другому отделу продаж. В этом случае нажимать кнопку «Запрос пересекаемое» не нужно. Менеджер указывает проектировщика в карточке проекта и ставит обычное Поручение ответственному за этот проектный институт.</p>
+  </div>
+</div>
+</div>
+<div class="wrap">
+<div class="tip">
+  <strong>🔍 Подсказка по поиску проектов в базе</strong>
+  В разделе «Проекты» на левой панели расположены быстрые фильтры «Только мои», «Где участвую», «Пересекаемые» и «Мой регион». Если вы отметите галочкой пункт «Отображать только объекты, заведённые на других территориях», система сразу отфильтрует проекты других филиалов.
+</div>
+</div>
+<div class="wide">
+<figure class="shot">
+  <img src="assets/img/screen4b_filter.png" alt="Раздел Проекты с фильтром по чужим территориям">
+  <figcaption>Раздел «Проекты»: фильтр слева «Отображать только объекты, заведённые на других территориях» показывает проекты чужих филиалов.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="s2">
+<div class="wrap">
+<h2>Три рабочих сценария в 1С:CRM на примерах из практики</h2>
+<p>Разберём на реальных примерах из учебной базы ВЕЗА, какие кнопки нажимает менеджер, какие поля он заполняет и чем завершается согласование в каждом случае.</p>
+
+<h3>Сценарий 1. Объект расположен на территории чужого филиала</h3>
+<p>Рассмотрим первый пример. Менеджер нижегородского отдела продаж Дмитрий Смирнов открывает карточку Проекта «Бизнес-центр г. Москва, Ленинский пр-т, д. 33» под номером 26П-10845-ОПР. Территориально этот объект принадлежит подразделению «ВЕЗА-Москва». Поскольку проект относится к чужому филиалу, у нижегородского менеджера в карточке отображается статус доступа «Никто». Все поля карточки остаются серыми. Менеджер может просматривать информацию, но система не даёт ему редактировать участников сделки.</p>
+</div>
+<div class="wide">
+<figure class="shot">
+  <img src="assets/img/screen1.png" alt="Карточка чужого проекта с видом доступа Никто">
+  <figcaption>Карточка чужого проекта до согласования: статус «Вид доступа: Никто», поля неактивны. В верхней панели нажимаем кнопку «Запрос пересекаемое».</figcaption>
+</figure>
+</div>
+<div class="wrap">
+<p>Чтобы получить доступ к работе над проектом, менеджер выполняет последовательность шагов по Схемам 2 и 4 регламента:</p>
+<ol>
+  <li>Сначала сотрудник открывает существующий проект в базе или регистрирует новый.</li>
+  <li>Затем в верхней командной панели карточки проекта он нажимает кнопку «Запрос пересекаемое», расположенную рядом с кнопками отправки брендменеджеру и в ДО.</li>
+  <li>В открывшейся форме «Запросы по пересекаемым объектам» система автоматически подставляет название проекта и территорию «ВЕЗА-Москва».</li>
+  <li>В поле «Запрос от контрагента» менеджер выбирает организацию «ВПМ ООО», а в поле роли указывает значение «Генеральный подрядчик».</li>
+  <li>Далее сотрудник заполняет поле «Проектный институт» (если данных пока нет, выбирается вариант «НЕИЗВЕСТНЫЙ ПРОЕКТИРОВЩИК») и указывает филиал проектного института (в нашем примере выбран филиал «КРД» в Краснодаре, а при отсутствии сведений выбирается значение «нет проектного института», «переподбор» или «неизвестно»).</li>
+  <li>После этого менеджер выбирает исполнителя из московского отдела продаж и ответственного владельца территории, отмечает галочками нужные виды запроса (первичный запрос на КП с указанием наценки, вторичный запрос на заказ покупателя с бланк-заказами, согласование работы по объекту или с контрагентом) и пишет краткий комментарий.</li>
+  <li>В завершение сотрудник нажимает кнопку «Стартовать и закрыть», после чего задача уходит Куратору проекта.</li>
+</ol>
+</div>
+<div class="wide">
+<figure class="shot">
+  <img src="assets/img/screen2.png" alt="Форма Запросы по пересекаемым объектам">
+  <figcaption>Форма «Запросы по пересекаемым объектам» с заполненными полями и кнопкой «Стартовать и закрыть».</figcaption>
+</figure>
+</div>
+<div class="wrap">
+<p>Когда владелец территории рассматривает и согласует запрос, система добавляет автора запроса в рабочую группу проекта. Статус доступа в карточке проекта меняется со значения «Никто» на «Ответственный». Серые поля становятся активными, и менеджер вносит в карточку своих участников сделки.</p>
+</div>
+<div class="wide">
+<figure class="shot">
+  <img src="assets/img/screen3.png" alt="Карточка проекта после согласования">
+  <figcaption>Карточка проекта после согласования: «Вид доступа» сменился на «Ответственный», поля редактируются.</figcaption>
+</figure>
+<details class="video-accordion">
+  <summary>🎬 Посмотреть весь процесс в живой 1С:CRM на видео</summary>
+  <div class="vbody"><video controls preload="metadata"><source src="assets/video/video1_territoriya.mp4" type="video/mp4"></video></div>
+</details>
+</div>
+
+<div class="wrap">
+<h3>Сценарий 2. Контрагент закреплён за другим подразделением</h3>
+<p>Перейдём ко второму примеру. В рамках того же проекта «Бизнес-центр г. Москва» (26П-10845-ОПР) менеджеру необходимо провести продажу через компанию «ПРАЙМБИОМЕД ООО» в роли покупателя, однако это юридическое лицо числится за другим отделом продаж.</p>
+<p>В такой ситуации менеджер действует по Схеме 1 регламента:</p>
+<ol>
+  <li>Сотрудник открывает карточку проекта и нажимает на верхней панели кнопку «Запрос пересекаемое».</li>
+  <li>В поле «Запрос от контрагента» он выбирает компанию «ПРАЙМБИОМЕД ООО», а в выпадающем списке роли указывает вариант «Покупатель».</li>
+  <li>В полях проектного института менеджер выбирает значения «НЕИЗВЕСТНЫЙ ПРОЕКТИРОВЩИК» и «Нет проектного института / переподбор неизвестно», если проектировщик в запросе не участвует.</li>
+  <li>Далее сотрудник отмечает галочкой пункт «Согласование работы с контрагентом», выбирает исполнителя и нажимает кнопку «Стартовать и закрыть», отправляя задачу ответственному за данного контрагента.</li>
+</ol>
+<p>В этом сценарии итоговый результат выглядит иначе. Вместо простого открытия полей чужого объекта система фиксирует официальный ответ на вкладке «Резолюции» внутри карточки проекта. Там отображается обращение автора с просьбой согласовать разовую продажу и ответное решение ответственного сотрудника о согласовании сделки.</p>
+</div>
+<div class="wide">
+<figure class="shot">
+  <img src="assets/img/screen4.png" alt="Вкладка Резолюции">
+  <figcaption>Вкладка «Резолюции» в карточке проекта: ответственный записывает итоговое решение — «Разовую продажу согласовываю».</figcaption>
+</figure>
+<details class="video-accordion">
+  <summary>🎬 Посмотреть весь процесс в живой 1С:CRM на видео</summary>
+  <div class="vbody"><video controls preload="metadata"><source src="assets/video/video2_kontragent.mp4" type="video/mp4"></video></div>
+</details>
+</div>
+<div class="wrap">
+<div class="warn">
+  <strong>⚡ Важная заметка из практики № 1 (п. 5.5 и 5.7 регламента)</strong>
+  Если вы согласовали постоянную работу с контрагентом или в ходе реализации проекта покупатель предоставил новые реквизиты другого региона, останавливаться на получении резолюции нельзя. После согласования менеджер обязательно направляет из карточки Проекта обычное Поручение Куратору ОП, чтобы тот сменил Ответственного в карточке самого Контрагента.
+</div>
+<div class="warn">
+  <strong>⚡ Важная заметка из практики № 2 (п. 5.6 регламента)</strong>
+  Иногда менеджер давно и постоянно работает с клиентом, но программа CRM из-за технических ограничений автоматически привязывает контрагента к другому филиалу по КПП и юридическому адресу. В подобном случае нажимать кнопку «Запрос пересекаемое» не требуется. Достаточно прикрепить скан ранее полученного согласования в раздел файлов карточки Контрагента и оттуда же направить Поручение Куратору ОП для смены ответственного и территориальной принадлежности.
+</div>
+
+<h3>Сценарий 3. Объект находится на своей территории, но филиал проектного института относится к чужому ОП</h3>
+<p>Рассмотрим третий пример. Менеджер Маргарита Михайлова ведёт проект «Тест 10» (26П-6890-ИТ) в Нижегородской области. Территория принадлежит её родному подразделению «ВЕЗА-Нижний Новгород», и куратором проекта выступает её коллега Дмитрий Смирнов. Однако выбранная проектная организация закреплена за ответственным менеджером из другого филиала, у которого нужно запросить коммерческое предложение и бланк-заказы.</p>
+<p>Поскольку сам строительный объект находится на своей территории и доступ к карточке уже открыт, создавать запрос по пересекаемым территориям здесь не нужно. Вместо этого применяется порядок из пункта 5.4 и Схемы 3 регламента:</p>
+<ol>
+  <li>Менеджер открывает карточку своего проекта и в поле «Проектировщик» выбирает нужную проектную организацию из справочника контрагентов.</li>
+  <li>Затем из карточки Проекта или через «Личную доску» сотрудник создаёт обычное Поручение на имя Ответственного, который указан в карточке этого Проектировщика.</li>
+  <li>В текстовом описании поручения менеджер просит предоставить КП и бланк-заказы, выставляет срок и нажимает кнопку «Стартовать и закрыть».</li>
+</ol>
+<p>При таком взаимодействии Куратор проекта и Ответственный за проектировщика совместно ведут сделку и несут общую ответственность за то, чтобы предприятие не допустило упущенной выгоды.</p>
+</div>
+<div class="wide">
+<figure class="shot">
+  <img src="assets/img/screen5.png" alt="Постановка поручения проектировщику">
+  <figcaption>Обычное Поручение ответственному за проектировщика: «Прошу предоставить КП». Кнопку «Запрос пересекаемое» здесь не нажимают.</figcaption>
+</figure>
+<details class="video-accordion">
+  <summary>🎬 Посмотреть весь процесс в живой 1С:CRM на видео</summary>
+  <div class="vbody"><video controls preload="metadata"><source src="assets/video/video3_pi.mp4" type="video/mp4"></video></div>
+</details>
+</div>
+</section>
+
+<section id="s3">
+<div class="wrap">
+<h2>Жизненный цикл задачи и правило 24 часов</h2>
+<p>После отправки любой запрос попадает на канбан «Личная доска», где расположены колонки «Обработать», «В работе», «Доработка», «Проверка», «Выполнено» и «Задачи от меня». По мере обработки задача последовательно проходит стадии от создания и принятия к исполнению до проверки и финального выполнения.</p>
+<p>Завершающей стадией каждого запроса выступает Резолюция (п. 5.10). Она закрепляет проект или контрагента за конкретным подразделением, распределяет зоны ответственности между филиалами либо фиксирует обоснованный отказ. Принятая резолюция обязательна для всех отделов продаж и не подлежит пересмотру в одностороннем порядке.</p>
+<p>Нередко у менеджеров возникает опасение, что коллега из другого региона долго не будет брать запрос в работу и сделка зависнет. Для защиты интересов продавца в системе настроено автоматическое правило.</p>
+<div class="h24">
+  <h4>⏱️ Правило 24 часов (п. 5.3 регламента)</h4>
+  <p>Если в течение 24 часов следующих суток с момента отправки запроса ответственное лицо не приступило к его обработке, затягивает согласование или выдвигает дополнительные требования без фактической работы, система принимает решение без участия человека. Автор запроса автоматически включается в рабочую группу Проекта и получает доступ к дальнейшей работе, а в карточке проекта появляется запись о том, что запрос согласован автоматически по причине отсутствия ответа.</p>
+</div>
+</div>
+<div class="wide">
+<figure class="shot">
+  <img src="assets/img/screen3b_kanban.png" alt="Личная доска канбан">
+  <figcaption>«Личная доска» — канбан задач: «Обработать», «В работе», «Доработка», «Проверка», «Выполнено», «Задачи от меня».</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="s4">
+<div class="wrap">
+<h2>Опасная ошибка при работе с кнопкой «Перенаправить»</h2>
+<p>На карточке задачи в разделе «Личная доска» предусмотрены три быстрые команды, среди которых есть кнопка «Перенаправить». Начинающие пользователи иногда нажимают её, чтобы вернуть задачу инициатору с встречным вопросом или комментарием.</p>
+<div class="danger">
+  <strong>⚠️ Важное ограничение регламента (п. 5.8 и 5.9)</strong>
+  Кнопка «Перенаправить» предназначена только для смены Ответственного лица по запросу пересекаемых территорий. Возвращать задачу автору и вести переписку через переадресацию запрещено, поскольку такое действие сбивает маршрут согласования в 1С и блокирует корректное вынесение Резолюции. Кроме того, перед перенаправлением задачи другому сотруднику Куратор проекта обязан сначала включить этого человека в рабочую группу Проекта.
+</div>
+</div>
+</section>
+
+<section id="s5">
+<div class="wrap">
+<h2>Сводная памятка по выбору действия в CRM</h2>
+</div>
+<div class="wide">
+<div class="tbl-wrap">
+<table class="cheat">
+  <thead>
+    <tr><th>Рабочая ситуация</th><th>Где находятся объект и участники</th><th>Какое действие выполнить в CRM</th><th>Какой результат вы получаете</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Все участники в своём регионе</strong></td>
+      <td>Объект, контрагент и проектировщик относятся к вашему ОП</td>
+      <td><span class="badge-c g">Ничего не запрашивать</span> и вести проект самостоятельно</td>
+      <td>Полный доступ к редактированию карточки проекта с самого начала</td>
+    </tr>
+    <tr>
+      <td><strong>Чужая территория объекта</strong></td>
+      <td>Объект строится в регионе другого филиала (в карточке стоит доступ «Никто»)</td>
+      <td><span class="badge-c a">Нажать «Запрос пересекаемое»</span> в карточке Проекта</td>
+      <td>Включение в рабочую группу проекта и смена вида доступа на «Ответственный»</td>
+    </tr>
+    <tr>
+      <td><strong>Чужой контрагент или новые реквизиты</strong></td>
+      <td>Покупатель или подрядчик числится за другим ОП либо предоставил реквизиты другого региона</td>
+      <td><span class="badge-c a">«Запрос пересекаемое» по контрагенту</span>, а после одобрения <span class="badge-c b">Поручение Куратору ОП</span></td>
+      <td>Одобрение на вкладке «Резолюции» и последующая смена ответственного в карточке Контрагента</td>
+    </tr>
+    <tr>
+      <td><strong>Свой объект при чужом филиале ПИ</strong></td>
+      <td>Объект находится на вашей территории и вы Куратор, но филиал ПИ закреплён за другим ОП</td>
+      <td><span class="badge-c b">Выбрать организацию в поле «Проектировщик»</span> и поставить Поручение ответственному за ПИ</td>
+      <td>Получение коммерческого предложения, бланк-заказов и условий от коллеги</td>
+    </tr>
+    <tr>
+      <td><strong>Постоянный клиент с чужим КПП</strong></td>
+      <td>Сделки велись постоянно, но CRM автоматически привязала карточку к другому ОП по адресу</td>
+      <td><span class="badge-c b">Прикрепить скан прежнего согласования</span> в файлы Контрагента и поставить Поручение Куратору ОП</td>
+      <td>Корректировка территориальной принадлежности и ответственного менеджера</td>
+    </tr>
+    <tr>
+      <td><strong>Специальный или отраслевой объект</strong></td>
+      <td>Проект относится к контролируемому отраслевому направлению (п. 5.11)</td>
+      <td><span class="badge-c a">«Запрос пересекаемое»</span> профильному куратору Отрасли</td>
+      <td>Согласование специальных условий работы по отраслевому объекту</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="s6">
+<div class="wrap">
+<h2>Пора попрактиковаться. Проверьте свои решения на трёх кейсах</h2>
+
+<div class="quiz">
+  <div class="qnum">Кейс 1 из 3</div>
+  <div class="q">Вы работаете менеджером в филиале «ВЕЗА-Нижний Новгород». Строительный объект расположен в вашей области, и вы являетесь Куратором проекта. Однако раздел вентиляции проектирует филиал проектного института, закреплённый за подразделением «ВЕЗА-Краснодар». Вам необходимо получить от коллег КП и бланк-заказы. Какое действие вы выполните в CRM?</div>
+  <button data-ok="0" data-fb="Ответ неверный. Объект находится на вашей территории, и вы уже выступаете Куратором проекта. Запрос пересекаемых территорий в этом случае не формируется.">Нажму кнопку «Запрос пересекаемое» в верхней панели карточки проекта.</button>
+  <button data-ok="1" data-fb="Абсолютно верно. Согласно пункту 5.4 регламента и Схеме 3, при работе на своей территории запрос КП и бланков у чужого филиала ПИ оформляется через обычное Поручение ответственному за Проектировщика.">Внесу организацию в поле «Проектировщик» и поставлю обычное Поручение ответственному за этот проектный институт.</button>
+  <button data-ok="0" data-fb="Ответ неверный. Кнопка «Перенаправить» применяется только для смены ответственного внутри уже запущенного запроса.">Перешлю карточку коллеге через кнопку «Перенаправить».</button>
+</div>
+
+<div class="quiz">
+  <div class="qnum">Кейс 2 из 3</div>
+  <div class="q">Вы открыли карточку объекта на территории соседнего филиала, увидели статус доступа «Никто» и во вторник утром отправили «Запрос пересекаемое». Прошли все следующие сутки, наступил четверг, но ответственный сотрудник чужого филиала так и не приступил к обработке задачи. Как поведёт себя система?</div>
+  <button data-ok="0" data-fb="Ответ неверный. Повторно создавать запрос не требуется.">Запрос аннулируется, поэтому менеджеру придётся создавать и отправлять его заново.</button>
+  <button data-ok="1" data-fb="Абсолютно верно. Пункт 5.3 регламента защищает сделку от задержек и автоматически открывает автору запроса доступ к работе по истечении 24 часов следующих суток.">Сработает правило 24 часов, поэтому система автоматически включит вас в рабочую группу проекта и запишет авторезолюцию о согласовании.</button>
+  <button data-ok="0" data-fb="Ответ неверный. Система откроет доступ автоматически.">Карточка останется заблокированной до тех пор, пока куратор вручную не снимет ограничение.</button>
+</div>
+
+<div class="quiz">
+  <div class="qnum">Кейс 3 из 3</div>
+  <div class="q">В ходе работы над проектом покупатель прислал реквизиты юридического лица из другого региона. Вы направили из карточки Проекта «Запрос пересекаемое» на согласование работы с контрагентом и получили положительную резолюцию. Какой завершающий шаг необходимо выполнить по регламенту?</div>
+  <button data-ok="1" data-fb="Абсолютно верно. По пунктам 5.5 и 5.7 регламента после получения согласования необходимо поставить Поручение Куратору ОП, чтобы закрепить нового ответственного в карточке Контрагента.">Направить из карточки Проекта Поручение Куратору ОП для смены Ответственного в карточке Контрагента.</button>
+  <button data-ok="0" data-fb="Ответ неверный. Без постановки Поручения Куратору ОП в карточке Контрагента останется прежний ответственный.">Никаких дополнительных действий не требуется, так как ответственный в карточке Контрагента сменится сам.</button>
+  <button data-ok="0" data-fb="Ответ неверный. Обмен сообщениями и возврат задач через кнопку «Перенаправить» запрещены регламентом.">Нажать кнопку «Перенаправить» и вернуть задачу куратору с просьбой поменять карточку.</button>
+</div>
+</div>
+</section>
+
+<footer>ВЕЗА • Академия CRM — учебный лонгрид по регламенту пересекаемых территорий</footer>
+
+<div id="lb"><img src="" alt=""></div>
+
+<script>
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
+document.querySelectorAll('.shot img').forEach(im=>{
+  im.addEventListener('click',()=>{lbImg.src=im.src;lb.classList.add('open')});
+});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.querySelectorAll('.quiz').forEach(q=>{
+  q.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(q.dataset.done)return;
+      q.dataset.done='1';
+      const ok=btn.dataset.ok==='1';
+      q.querySelectorAll('button').forEach(b=>{
+        b.disabled=true;
+        if(b.dataset.ok==='1')b.classList.add('ok');else if(b===btn)b.classList.add('no');
+      });
+      const fb=document.createElement('div');
+      fb.className='fb show '+(ok?'ok':'no');
+      fb.textContent=btn.dataset.fb;
+      btn.after(fb);
+    });
+  });
+});
+</script>
+</body>
+</html>
