@@ -128,13 +128,10 @@ h1 .hl{background:linear-gradient(transparent 62%,rgba(166,214,58,.55) 62%,rgba(
 .cmp.good .ic{background:var(--lime);color:var(--lime-ink)}
 .cmp.good p{color:rgba(255,255,255,.86)}
 
-/* Фото в органичной фигуре-блобе на салатовой подложке */
-.pic{position:relative;overflow:hidden;background:linear-gradient(165deg,var(--em-700),var(--em-900))}
-.pic::before{content:"";position:absolute;inset:8% 4% 13% 13%;border-radius:var(--bb,50% 50% 46% 54% / 52% 48% 54% 46%);
-  background:linear-gradient(150deg,var(--lime-2),var(--lime));transform:rotate(-6deg);opacity:.9}
-.pic img{position:absolute;left:8%;top:11%;width:82%;height:79%;object-fit:cover;display:block;border-radius:var(--bb,50% 50% 46% 54% / 52% 48% 54% 46%);
-  transform-origin:var(--ox,50%) 55%;transform:scale(1.02);box-shadow:0 34px 60px -22px rgba(0,0,0,.55)}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(var(--z,1.15))}}
+/* Фото на всю правую колонку с плавным приближением */
+.pic{position:relative;overflow:hidden;background:var(--em-800)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:var(--ox,50%) 55%;transform:scale(1.02)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(var(--z,1.12))}}
 .slide.on .pic img{animation:kb 9s ease-in-out infinite alternate}
 .glass{position:absolute;z-index:2;color:#fff;border-radius:22px;background:rgba(8,40,30,.42);border:1px solid rgba(255,255,255,.28);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 50px -20px rgba(0,0,0,.55);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
@@ -238,7 +235,7 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
           <h1 class="rv" style="--d:1">Маленькие шаги со временем дают <span class="hl">большой рост</span></h1>
           <p class="para rv" style="--d:2">Не нужно менять всё за один день. Достаточно в этом месяце убрать одно мелкое неудобство и сэкономить 5 минут за смену. В следующем найди ещё 5 минут и закрепи этот подход в работе.</p>
           <p class="para rv" style="--d:3">Из таких мелочей постепенно складывается совсем другой темп работы.</p>
-          <div class="hero-line rv" style="--d:4"><div class="hn">×1,5</div><p>Меньше чем через три года ты будешь успевать в полтора раза больше. Без спешки и нервов, просто за счёт порядка на рабочем месте.</p></div>
+          <div class="hero-line rv" style="--d:4"><div class="hn">×1,5</div><p>Меньше чем через три года вы будете успевать значительно больше. Без спешки и нервов, просто за счёт порядка на рабочем месте.</p></div>
         </div>
         <div class="pic" style="--bb:52% 48% 42% 58% / 46% 52% 48% 54%">
           <img style="--z:1.1;--ox:50%" src="assets/ill/ill3c.jpg" alt="Мастер участка и сборщик ВЕЗА обсуждают работу у вентиляционной установки">
