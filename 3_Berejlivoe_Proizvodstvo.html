@@ -34,8 +34,6 @@ body{font-family:'Montserrat',sans-serif;color:var(--ink);display:flex;flex-dire
 .tab-link{text-decoration:none;color:rgba(255,255,255,.75);font-size:13px;font-weight:600;padding:8px 16px;border-radius:8px;white-space:nowrap;transition:.2s}
 .tab-link:hover{color:#fff;background:rgba(255,255,255,.12)}
 .tab-link.active{background:#fff;color:var(--em-600)}
-.dl-btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:8px;white-space:nowrap;transition:.2s}
-.dl-btn:hover{background:#B45309}
 
 /* Оболочка плеера курса */
 .player{flex:1;display:flex;flex-direction:column;align-items:center;padding:18px 20px 22px;gap:14px}
@@ -229,8 +227,8 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
   <div class="topbar-inner">
     <div class="brand">ВЕЗА <span>•</span> Тестовое задание</div>
     <a class="tab-link" href="index.html">Задание 1. Лонгрид по 1С:CRM</a>
+    <a class="tab-link" href="2_Urok_Kontur_Focus.docx" download>Скачать задание 2</a>
     <a class="tab-link active" href="3_Berejlivoe_Proizvodstvo.html">Задание 3. Бережливое производство</a>
-    <a class="dl-btn" href="2_Urok_Kontur_Focus.docx" download>⬇ Скачать Задание 2 (.docx)</a>
   </div>
 </header>
 
@@ -434,6 +432,8 @@ btnFs.addEventListener('click',()=>{
   else{setTheater(true);document.documentElement.requestFullscreen().catch(()=>{})}
 });
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('theater'))setTheater(false)});
+const armFs=()=>{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});document.removeEventListener('pointerdown',armFs)};
+document.addEventListener('pointerdown',armFs);
 window.addEventListener('resize',fit);
 setTheater(true);
 fit();go((parseInt(location.hash.slice(1))||1)-1);

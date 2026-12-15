@@ -46,12 +46,6 @@ body{
 }
 .tab-link:hover{color:#fff;background:rgba(255,255,255,.12)}
 .tab-link.active{background:#fff;color:var(--green-dark)}
-.dl-btn{
-  margin-left:auto;display:inline-flex;align-items:center;gap:8px;
-  background:var(--amber);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;
-  padding:9px 16px;border-radius:8px;white-space:nowrap;transition:.2s;
-}
-.dl-btn:hover{background:#B45309}
 /* внутренняя навигация по разделам */
 .subnav{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:56px;z-index:890}
 .subnav-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
@@ -157,8 +151,8 @@ footer{padding:44px 24px 60px;text-align:center;color:var(--ink-soft);font-size:
   <div class="topbar-inner">
     <div class="brand">ВЕЗА <span>•</span> Тестовое задание</div>
     <a class="tab-link active" href="index.html">Задание 1. Лонгрид по 1С:CRM</a>
+    <a class="tab-link" href="2_Urok_Kontur_Focus.docx" download>Скачать задание 2</a>
     <a class="tab-link" id="tabCourse" href="3_Berejlivoe_Proizvodstvo.html">Задание 3. Бережливое производство</a>
-    <a class="dl-btn" href="2_Urok_Kontur_Focus.docx" download>⬇ Скачать Задание 2 (.docx)</a>
   </div>
 </header>
 <div class="subnav">
@@ -480,10 +474,8 @@ document.querySelectorAll('.quiz').forEach(q=>{
 <script>
 document.getElementById('tabCourse').addEventListener('click',e=>{
   e.preventDefault();
-  const go=()=>{location.href='3_Berejlivoe_Proizvodstvo.html'};
-  if(document.documentElement.requestFullscreen){
-    document.documentElement.requestFullscreen().then(go).catch(go);
-  }else go();
+  try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}
+  location.href='3_Berejlivoe_Proizvodstvo.html';
 });
 </script>
 </body>
