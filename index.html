@@ -157,7 +157,7 @@ footer{padding:44px 24px 60px;text-align:center;color:var(--ink-soft);font-size:
   <div class="topbar-inner">
     <div class="brand">ВЕЗА <span>•</span> Тестовое задание</div>
     <a class="tab-link active" href="index.html">Задание 1. Лонгрид по 1С:CRM</a>
-    <a class="tab-link" href="3_Berejlivoe_Proizvodstvo.html">Задание 3. Бережливое производство</a>
+    <a class="tab-link" id="tabCourse" href="3_Berejlivoe_Proizvodstvo.html">Задание 3. Бережливое производство</a>
     <a class="dl-btn" href="2_Urok_Kontur_Focus.docx" download>⬇ Скачать Задание 2 (.docx)</a>
   </div>
 </header>
@@ -475,6 +475,15 @@ document.querySelectorAll('.quiz').forEach(q=>{
       btn.after(fb);
     });
   });
+});
+</script>
+<script>
+document.getElementById('tabCourse').addEventListener('click',e=>{
+  e.preventDefault();
+  const go=()=>{location.href='3_Berejlivoe_Proizvodstvo.html'};
+  if(document.documentElement.requestFullscreen){
+    document.documentElement.requestFullscreen().then(go).catch(go);
+  }else go();
 });
 </script>
 </body>
