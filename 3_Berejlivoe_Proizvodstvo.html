@@ -173,18 +173,20 @@ h1 .hl{background:linear-gradient(transparent 62%,rgba(166,214,58,.55) 62%,rgba(
 
 /* Нижняя панель */
 .navbar{width:calc(1280px * var(--s,1));display:flex;align-items:center;justify-content:space-between;gap:16px}
-.nav-btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;height:42px;padding:0 18px;border-radius:999px;transition:.25s var(--ease)}
-.nav-btn svg{width:16px;height:16px}
-.nav-btn.prev{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);padding:0 18px 0 13px}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.08em;height:36px;padding:0 15px;border-radius:999px;transition:.25s var(--ease)}
+.nav-btn svg{width:14px;height:14px}
+.nav-btn.prev{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);padding:0 15px 0 11px}
 .nav-btn.prev:hover:not(:disabled){background:rgba(255,255,255,.12)}
-.nav-btn.next{color:var(--lime-ink);background:linear-gradient(160deg,var(--lime-2),var(--lime));box-shadow:0 10px 22px -10px rgba(166,214,58,.7),inset 0 1px 0 rgba(255,255,255,.6);padding:0 13px 0 20px}
+.nav-btn.next{color:var(--lime-ink);background:linear-gradient(160deg,var(--lime-2),var(--lime));box-shadow:0 8px 18px -9px rgba(166,214,58,.7),inset 0 1px 0 rgba(255,255,255,.6);padding:0 11px 0 17px}
 .nav-btn.next:hover{transform:translateY(-1px)}
 .nav-btn:disabled{opacity:.3;cursor:default}
 .nav-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .nav-btn.fs{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);letter-spacing:.05em;text-transform:none;font-weight:700}
 .nav-btn.fs:hover{background:rgba(255,255,255,.12)}
-:fullscreen .topbar,:fullscreen footer{display:none}
-:fullscreen .player{justify-content:center}
+body.cb-compact .cb-title{display:none}
+body.theater{overflow:hidden}
+body.theater .player{position:fixed;inset:0;z-index:50;max-width:none;justify-content:center}
+body.theater .topbar,body.theater footer{display:none}
 footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-size:12.5px}
 
 /* Финал урока */
@@ -384,6 +386,7 @@ function fit(){
   const used=document.querySelector('.topbar').offsetHeight+document.getElementById('courseBar').offsetHeight+48+18+22+14*2+40;
   const s=Math.min((window.innerWidth-40)/1280,(window.innerHeight-used)/720,1.2);
   document.documentElement.style.setProperty('--s',Math.max(s,.28).toFixed(4));
+  document.body.classList.toggle('cb-compact',1280*s<1150);
 }
 let cur=0;const visited=new Set();
 const steps=[...document.querySelectorAll('.cb-step')];
@@ -415,13 +418,10 @@ document.getElementById('mAgain').addEventListener('click',()=>{modal.classList.
 document.getElementById('btnPrev').addEventListener('click',()=>go(cur-1));
 document.getElementById('btnNext').addEventListener('click',()=>cur===slides.length-1?openModal():go(cur+1));
 steps.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
-document.addEventListener('keydown',e=>{if(modal.classList.contains('open')){if(e.key==='Escape')modal.classList.remove('open');return}if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+document.addEventListener('keydown',e=>{if(modal.classList.contains('open')){if(e.key==='Escape')modal.classList.remove('open');return}if(e.key==='Escape')setTheater(false);if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 const btnFs=document.getElementById('btnFs'),fsLbl=document.getElementById('fsLbl');
-btnFs.addEventListener('click',()=>{
-  if(document.fullscreenElement)document.exitFullscreen();
-  else document.documentElement.requestFullscreen().catch(()=>{});
-});
-document.addEventListener('fullscreenchange',()=>{fsLbl.textContent=document.fullscreenElement?'Свернуть':'На весь экран';fit()});
+function setTheater(v){document.body.classList.toggle('theater',v);fsLbl.textContent=v?'Свернуть':'На весь экран';fit()}
+btnFs.addEventListener('click',()=>setTheater(!document.body.classList.contains('theater')));
 window.addEventListener('resize',fit);
 fit();go((parseInt(location.hash.slice(1))||1)-1);
 if(location.hash==='#quiz'){go(2);openModal()}
