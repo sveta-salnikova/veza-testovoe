@@ -476,10 +476,11 @@ document.querySelectorAll('.quiz').forEach(q=>{
   });
 });
 </script>
-<div id="courseOverlay"><iframe id="courseFrame" src="3_Berejlivoe_Proizvodstvo.html?v=2" allowfullscreen title="Курс. Бережливое производство"></iframe></div>
+<div id="courseOverlay"><iframe id="courseFrame" allowfullscreen title="Курс. Бережливое производство"></iframe></div>
 <script>
 document.getElementById('tabCourse').addEventListener('click',e=>{
   e.preventDefault();
+  document.getElementById('courseFrame').src='3_Berejlivoe_Proizvodstvo.html?v='+Date.now();
   document.body.classList.add('course-open');
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('course-open')});
