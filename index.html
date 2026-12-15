@@ -143,6 +143,11 @@ footer{padding:44px 24px 60px;text-align:center;color:var(--ink-soft);font-size:
   .learn{margin:-40px 16px 0;padding:24px}
   .topbar-inner{overflow-x:auto}
 }
+/* Курс поверх страницы */
+#courseOverlay{position:fixed;inset:0;z-index:2000;background:#07120C;display:none}
+#courseOverlay iframe{width:100%;height:100%;border:0;display:block}
+body.course-open{overflow:hidden}
+body.course-open #courseOverlay{display:block}
 </style>
 </head>
 <body>
@@ -471,12 +476,14 @@ document.querySelectorAll('.quiz').forEach(q=>{
   });
 });
 </script>
+<div id="courseOverlay"><iframe id="courseFrame" src="3_Berejlivoe_Proizvodstvo.html" allowfullscreen title="Курс. Бережливое производство"></iframe></div>
 <script>
 document.getElementById('tabCourse').addEventListener('click',e=>{
   e.preventDefault();
   try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}
-  location.href='3_Berejlivoe_Proizvodstvo.html';
+  document.body.classList.add('course-open');
 });
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('course-open')});
 </script>
 </body>
 </html>

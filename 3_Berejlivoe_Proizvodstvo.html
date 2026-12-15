@@ -82,9 +82,19 @@ body{font-family:'Montserrat',sans-serif;color:var(--ink);display:flex;flex-dire
 .kicker{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--em-500);margin-bottom:14px}
 .txt .kicker{align-self:flex-start;padding:8px 14px;border-radius:999px;background:#E3F2DA;border:1px solid #CFE7C0;line-height:1;letter-spacing:.12em}
 .kicker em{font-style:normal;color:var(--ink-3);letter-spacing:.12em}
-h1{font-size:33px;line-height:1.15;font-weight:800;letter-spacing:-.022em;color:var(--em-800);margin-bottom:12px}
+h1{font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.022em;color:var(--em-800);margin-bottom:16px}
 h1 .hl{background:linear-gradient(transparent 62%,rgba(166,214,58,.55) 62%,rgba(166,214,58,.55) 92%,transparent 92%)}
 .lead{font-size:17px;line-height:1.5;color:var(--ink-2);margin-bottom:22px}
+.para{font-size:17.5px;line-height:1.6;color:var(--ink-2);margin-bottom:16px}
+.pull{position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--lime);border-radius:14px;padding:18px 22px;font-size:18px;line-height:1.5;font-weight:700;color:var(--ink);box-shadow:0 12px 26px -18px rgba(15,34,25,.4)}
+.stat-row{display:flex;gap:12px;margin-top:14px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px 14px;box-shadow:0 10px 24px -18px rgba(15,34,25,.35)}
+.stat .sv{font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--em-700);line-height:1;margin-bottom:6px;white-space:nowrap}
+.stat .sv small{font-size:14px;font-weight:700;color:var(--ink-3);margin-left:3px}
+.stat p{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.hero-line{display:flex;align-items:center;gap:18px;background:linear-gradient(160deg,var(--em-600),var(--em-800));border-radius:16px;padding:18px 22px;box-shadow:0 18px 30px -16px rgba(8,50,38,.8);margin-top:14px}
+.hero-line .hn{font-size:44px;font-weight:900;letter-spacing:-.04em;color:var(--lime-2);line-height:1;flex:none;white-space:nowrap}
+.hero-line p{font-size:15.5px;line-height:1.45;font-weight:600;color:rgba(255,255,255,.92)}
 
 /* Экран 1. Шаги на вертикальной линии */
 .timeline{position:relative;display:flex;flex-direction:column;gap:14px}
@@ -239,14 +249,14 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
       <div class="cb-name">Бережливое производство в цеху</div>
     </div>
     <div class="cb-steps">
-      <button class="cb-step" data-i="0"><div class="bar"><i></i></div><div class="lbl"><span class="ck">1</span><span>Цена пяти минут</span></div></button>
-      <button class="cb-step" data-i="1"><div class="bar"><i></i></div><div class="lbl"><span class="ck">2</span><span>Эффект накопления</span></div></button>
-      <button class="cb-step" data-i="2"><div class="bar"><i></i></div><div class="lbl"><span class="ck">3</span><span>Плюс 50 % без спешки</span></div></button>
+      <button class="cb-step" data-i="0"><div class="bar"><i></i></div><div class="lbl"><span class="ck">1</span><span>Порядок экономит время</span></div></button>
+      <button class="cb-step" data-i="1"><div class="bar"><i></i></div><div class="lbl"><span class="ck">2</span><span>Разумный подход ко времени</span></div></button>
+      <button class="cb-step" data-i="2"><div class="bar"><i></i></div><div class="lbl"><span class="ck">3</span><span>Маленькие шаги, большой рост</span></div></button>
     </div>
     <div class="cb-meta">
       <span class="chip">≈ 3 мин</span>
       <span class="chip">Пройдено <b id="pct">0 %</b></span>
-      <a class="cb-exit" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>К заданиям</a>
+      <a class="cb-exit" href="index.html" target="_parent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>К заданиям</a>
     </div>
   </div>
 
@@ -258,22 +268,16 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
         <aside class="rail"></aside>
         <div class="txt">
           <div class="kicker rv" style="--d:0">Модуль 1 <em>· Рабочее место</em></div>
-          <h1 class="rv" style="--d:1">Маленькие улучшения на рабочем месте не отнимают время, а <span class="hl">возвращают его</span></h1>
-          <p class="lead rv" style="--d:2">Крупные перемены в цеху начинаются с мелких помех, которые незаметно съедают минуты каждой смены.</p>
-          <div class="timeline">
-            <div class="tl-item rv" style="--d:3"><div class="card"><div class="tl-num">01</div><div><h3>Вы замечаете потерю времени</h3><p>Каждую смену около <span class="n">5 минут</span> уходит на поиски ходового ключа или штангенциркуля, потому что у инструмента нет постоянного места.</p></div></div></div>
-            <div class="tl-item rv" style="--d:4"><div class="card"><div class="tl-num">02</div><div><h3>Вы наводите порядок за полчаса</h3><p>Вы обсуждаете идею с мастером участка и закрепляете инструмент на перфопанели над верстаком. Разговор и перестановка занимают <span class="n">30 минут</span>.</p></div></div></div>
-            <div class="tl-item rv" style="--d:5"><div class="card"><div class="tl-num">03</div><div><h3>Вы возвращаете себе 20 часов в год</h3><p>В году около 250 рабочих смен. Пять сбережённых минут в каждой из них складываются в <span class="n">20 с лишним часов</span> спокойной работы.</p></div></div></div>
-          </div>
+          <h1 class="rv" style="--d:1">Порядок на рабочем месте <span class="hl">экономит твоё время</span></h1>
+          <p class="para rv" style="--d:2">Чтобы работа шла легче, не нужно бегать быстрее всех и выкладываться до предела.</p>
+          <div class="pull rv" style="--d:3">Больше всего времени съедают мелкие неудобства, с которыми мы сталкиваемся каждую смену.</div>
         </div>
         <div class="pic">
           <img style="--z:1.32;--ox:58%" src="assets/ill/ill1.jpg" alt="Сборщик ВЕЗА и мастер участка у верстака с инструментом на перфопанели">
           <div class="glass place rv" style="--d:2"><span class="dot"></span>Участок сборки вентиляторов</div>
           <div class="glass widget rv" style="--d:5">
-            <div class="w-eyebrow">Вложение и отдача</div>
-            <div class="w-row"><div class="v">30<small>мин</small></div><div class="w-track"><div class="t"><i data-w="4%" style="background:rgba(255,255,255,.8)"></i></div><span>один раз на организацию</span></div></div>
-            <div class="w-row"><div class="v">20+<small>ч</small></div><div class="w-track"><div class="t"><i data-w="100%" style="background:linear-gradient(90deg,var(--lime-2),var(--lime))"></i></div><span>возвращаются за год</span></div></div>
-            <div class="w-note">Полчаса порядка у верстака работают на вас каждую смену в течение всего года.</div>
+            <div class="w-eyebrow">С чего начать</div>
+            <div class="hero-row"><div class="hero-num">1</div><p>неудобство в месяц. Больше для старта ничего не нужно.</p></div>
           </div>
         </div>
       </section>
@@ -282,26 +286,24 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
       <section class="slide" id="s2">
         <aside class="rail"></aside>
         <div class="txt">
-          <div class="kicker rv" style="--d:0">Модуль 1 <em>· Эффект накопления</em></div>
-          <h1 class="rv" style="--d:1">Улучшения не исчезают. Каждый месяц они <span class="hl">складываются</span> друг с другом</h1>
-          <p class="lead rv" style="--d:2">Достаточно раз в месяц убирать одну потерю на 5 минут. Прошлые решения продолжают работать, а новые прибавляются к ним.</p>
-          <div class="months">
-            <div class="card month rv" style="--d:3"><div><span class="tag">Месяц 1</span><h3>Вы вешаете ключи на перфопанель</h3><p>Ключи и штангенциркуль висят перед глазами, и первые 5 минут смены остаются у вас.</p></div>
-              <div class="gain"><div class="val">5<small>мин</small></div><div class="segs"><i class="f"></i><i></i><i></i></div></div></div>
-            <div class="card month rv" style="--d:4"><div><span class="tag">Месяц 2</span><h3>Вы ставите лотки с крепежом</h3><p>Подписанные ячейки стоят под рукой, и экономия вырастает до 10 минут в смену.</p></div>
-              <div class="gain"><div class="val">10<small>мин</small></div><div class="segs"><i class="f"></i><i class="f"></i><i></i></div></div></div>
-            <div class="card month rv" style="--d:5"><div><span class="tag">Месяц 3</span><h3>Вы подкатываете тележку</h3><p>Заготовки стоят у верстака, ходить через цех не нужно. В каждой смене освобождается четверть часа.</p></div>
-              <div class="gain"><div class="val">15<small>мин</small></div><div class="segs"><i class="f"></i><i class="f"></i><i class="f"></i></div></div></div>
+          <div class="kicker rv" style="--d:0">Модуль 1 <em>· Разумный подход</em></div>
+          <h1 class="rv" style="--d:1">Настоящее мастерство начинается с <span class="hl">разумного подхода ко времени</span></h1>
+          <p class="para rv" style="--d:2">Если каждую смену приходится по 5 минут искать нужный ключ, это легко исправить. Полчаса разговора с мастером, и инструмент переезжает поближе к твоему рабочему месту.</p>
+          <p class="para rv" style="--d:3">Теперь ключ всегда под рукой, а у тебя в запасе по 5 минут каждую смену. За год это даёт больше 20 часов сэкономленного времени.</p>
+          <div class="stat-row">
+            <div class="stat rv" style="--d:4"><div class="sv">5<small>мин</small></div><p>терялись на поиски ключа каждую смену</p></div>
+            <div class="stat rv" style="--d:5"><div class="sv">30<small>мин</small></div><p>один разговор с мастером участка</p></div>
+            <div class="stat rv" style="--d:6"><div class="sv">20+<small>ч</small></div><p>сэкономленного времени за год</p></div>
           </div>
         </div>
         <div class="pic">
           <img style="--z:1.3;--ox:55%" src="assets/ill/ill2.jpg" alt="Сборщик ВЕЗА берёт крепёж из подписанных лотков у верстака">
-          <div class="glass place rv" style="--d:2"><span class="dot"></span>Лотки и тележка у верстака</div>
+          <div class="glass place rv" style="--d:2"><span class="dot"></span>Инструмент всегда под рукой</div>
           <div class="glass widget rv" style="--d:5">
-            <div class="w-eyebrow">Через три месяца</div>
+            <div class="w-eyebrow">Цена одного разговора</div>
             <div class="ring-wrap">
-              <div class="ring" data-p="25"><b>15<small>МИН</small></b></div>
-              <div class="ring-txt"><strong>Четверть часа в каждой смене</strong>Если держать такой темп, к концу года освободится целый час смены.</div>
+              <div class="ring" data-p="20"><b>20+<small>Ч</small></b></div>
+              <div class="ring-txt"><strong>Больше 20 часов за год</strong>Полчаса на порядок возвращаются каждую смену весь год.</div>
             </div>
           </div>
         </div>
@@ -312,17 +314,10 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
         <aside class="rail"></aside>
         <div class="txt">
           <div class="kicker rv" style="--d:0">Модуль 1 <em>· Долгосрочный результат</em></div>
-          <h1 class="rv" style="--d:1">Плюс 50 % к выработке менее чем за 3 года за счёт <span class="hl">порядка, а не спешки</span></h1>
-          <div class="metrics">
-            <div class="metric rv" style="--d:2"><div class="big">1</div><p>улучшение на 5 минут в месяц</p></div>
-            <div class="metric rv" style="--d:3"><div class="big">2,5 ч</div><p>освобождаются в смене за 30 месяцев</p></div>
-            <div class="metric hero rv" style="--d:4"><div class="big">+50 %</div><p>к выработке за ту же смену</p></div>
-          </div>
-          <p class="body rv" style="--d:5">Тридцать улучшений по 5 минут освобождают два с половиной часа в смену. Раньше чистая работа занимала около пяти часов из восьми, теперь она занимает семь с половиной. Вы успеваете на 50 % больше и при этом не торопитесь.</p>
-          <div class="compare">
-            <div class="cmp bad rv" style="--d:6"><div class="hd"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Когда в работе царят спешка и суета</div><p>Смена уходит на переходы по цеху, поиск крепежа, ожидание заготовок и переделки. Усталость растёт, а выработка стоит на месте.</p></div>
-            <div class="cmp good rv" style="--d:7"><div class="hd"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Когда на участке действуют система и порядок</div><p>Инструмент, крепёж и заготовки лежат на расстоянии вытянутой руки. Вы работаете ровно и делаете больше за то же время.</p></div>
-          </div>
+          <h1 class="rv" style="--d:1">Маленькие шаги со временем дают <span class="hl">большой рост</span></h1>
+          <p class="para rv" style="--d:2">Не нужно менять всё за один день. Достаточно в этом месяце убрать одно мелкое неудобство и сэкономить 5 минут за смену. В следующем найди ещё 5 минут и закрепи этот подход в работе.</p>
+          <p class="para rv" style="--d:3">Из таких мелочей постепенно складывается совсем другой темп работы.</p>
+          <div class="hero-line rv" style="--d:4"><div class="hn">×1,5</div><p>Меньше чем через три года ты будешь успевать в полтора раза больше. Без спешки и нервов, просто за счёт порядка на рабочем месте.</p></div>
         </div>
         <div class="pic">
           <img style="--z:1.16;--ox:50%" src="assets/ill/ill3.jpg" alt="Мастер участка и сборщик ВЕЗА обсуждают работу у вентиляционной установки">
