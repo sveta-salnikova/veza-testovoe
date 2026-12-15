@@ -45,24 +45,26 @@ body{
 }
 .tab-link:hover{color:#fff;background:rgba(255,255,255,.22)}
 .tab-link.active{background:rgba(255,255,255,.92);color:var(--green-dark);border-color:transparent}
-/* боковая навигация по разделам — выступ слева, раскрывается при наведении */
-.secnav{
-  position:fixed;left:0;top:110px;z-index:800;
-  display:flex;flex-direction:column;gap:2px;width:202px;padding:12px 30px 12px 10px;
-  background:rgba(255,255,255,.5);backdrop-filter:blur(10px);
-  border:1px solid var(--line);border-left:0;border-radius:0 14px 14px 0;
+/* боковая навигация по разделам — жёлтая кнопка слева, меню по клику */
+.secnav{position:fixed;left:16px;top:110px;z-index:800}
+.secnav-btn{
+  width:44px;height:44px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(61,43,0,.12);background:rgba(250,222,74,.92);
+  box-shadow:0 4px 14px rgba(15,81,50,.18);
+  display:flex;align-items:center;justify-content:center;transition:.2s;
+}
+.secnav-btn:hover{background:#FADE4A;transform:scale(1.06)}
+.secnav-btn::before{
+  content:"";width:17px;height:12px;
+  background:repeating-linear-gradient(to bottom,#3D2B00 0 2px,transparent 2px 5px);
+}
+.secnav-list{
+  display:none;flex-direction:column;gap:2px;width:206px;margin-top:8px;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:14px;padding:8px 6px;
   box-shadow:0 8px 28px rgba(15,81,50,.10);
-  transform:translateX(-168px);opacity:.55;
-  transition:transform .3s ease,opacity .3s ease,background .3s ease;
 }
-.secnav::before{
-  content:"";position:absolute;right:9px;top:50%;transform:translateY(-50%);
-  width:14px;height:12px;
-  background:repeating-linear-gradient(to bottom,var(--green-dark) 0 2px,transparent 2px 5px);
-}
-.secnav:hover,.secnav:focus-within{
-  transform:none;opacity:1;background:rgba(255,255,255,.96);
-}
+.secnav.open .secnav-list{display:flex}
 .secnav a{
   text-decoration:none;color:var(--ink-soft);font-size:12px;font-weight:600;
   padding:8px 10px;border-radius:8px;border-left:3px solid transparent;transition:.15s;
@@ -71,13 +73,16 @@ body{
 /* узкое окно — полоса под шапкой */
 @media(max-width:1210px){
   .secnav{
-    position:sticky;top:56px;left:0;z-index:890;flex-direction:row;gap:0;
-    width:auto;padding:0 10px;border-radius:0;border:0;border-bottom:1px solid var(--line);
-    box-shadow:none;overflow-x:auto;scrollbar-width:none;
-    transform:none;opacity:1;background:rgba(255,255,255,.94);
+    position:sticky;top:56px;left:0;z-index:890;
+    border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);
   }
-  .secnav::before{display:none}
-  .secnav::-webkit-scrollbar{display:none}
+  .secnav-btn{display:none}
+  .secnav-list{
+    display:flex;flex-direction:row;gap:0;width:auto;margin:0;padding:0 10px;
+    border:0;border-radius:0;box-shadow:none;background:none;backdrop-filter:none;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .secnav-list::-webkit-scrollbar{display:none}
   .secnav a{border-left:0;border-bottom:2px solid transparent;border-radius:0;padding:11px 10px;white-space:nowrap}
   .secnav a:hover{background:none;border-bottom-color:var(--green)}
 }
@@ -188,12 +193,15 @@ body.course-open #courseOverlay{display:block}
   </div>
 </header>
 <nav class="secnav" aria-label="Разделы урока">
-  <a href="#s1">Что такое пересечение</a>
-  <a href="#s2">Три сценария</a>
-  <a href="#s3">Правило 24 часов</a>
-  <a href="#s4">Кнопка «Перенаправить»</a>
-  <a href="#s5">Памятка</a>
-  <a href="#s6">Проверь себя</a>
+  <button class="secnav-btn" type="button" aria-label="Разделы урока"></button>
+  <div class="secnav-list">
+    <a href="#s1">Что такое пересечение</a>
+    <a href="#s2">Три сценария</a>
+    <a href="#s3">Правило 24 часов</a>
+    <a href="#s4">Кнопка «Перенаправить»</a>
+    <a href="#s5">Памятка</a>
+    <a href="#s6">Проверь себя</a>
+  </div>
 </nav>
 
 <section class="hero" style="padding-top:64px">
@@ -481,6 +489,16 @@ const prog=document.getElementById('progress');
 addEventListener('scroll',()=>{
   const h=document.documentElement;
   prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+const secnav=document.querySelector('.secnav');
+secnav.querySelector('.secnav-btn').addEventListener('click',e=>{
+  e.stopPropagation();secnav.classList.toggle('open');
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.secnav'))secnav.classList.remove('open');
+});
+secnav.querySelectorAll('.secnav-list a').forEach(a=>{
+  a.addEventListener('click',()=>secnav.classList.remove('open'));
 });
 const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
 document.querySelectorAll('.shot img').forEach(im=>{
