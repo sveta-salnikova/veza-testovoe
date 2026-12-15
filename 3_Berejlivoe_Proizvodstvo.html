@@ -42,16 +42,16 @@ body{font-family:'Montserrat',sans-serif;color:var(--ink);display:flex;flex-dire
 .course-bar{width:calc(1280px * var(--s,1));display:flex;align-items:center;gap:22px;padding:12px 14px 12px 20px;border-radius:20px;
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
-.cb-title{display:flex;flex-direction:column;gap:3px;min-width:0}
-.cb-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.cb-title{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:200px;overflow:hidden}
+.cb-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);white-space:nowrap}
 .cb-name{font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cb-steps{display:flex;gap:6px;margin-left:auto}
-.cb-step{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;width:186px;padding:6px 4px;border-radius:10px}
+.cb-steps{display:flex;gap:6px;margin-left:auto;flex:1;min-width:0}
+.cb-step{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;padding:6px 4px;border-radius:10px}
 .cb-step:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .cb-step .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
 .cb-step .bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--lime-2),var(--lime));transition:width .6s var(--ease)}
 .cb-step.done .bar i,.cb-step.cur .bar i{width:100%}
-.cb-step .lbl{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.55);white-space:nowrap;transition:color .3s}
+.cb-step .lbl{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
 .cb-step.cur .lbl,.cb-step.done .lbl{color:#fff}
 .cb-step .ck{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35);font-size:9.5px;font-weight:800;flex:none;line-height:1}
 .cb-step.cur .ck{border-color:var(--lime);color:var(--lime)}
@@ -173,14 +173,18 @@ h1 .hl{background:linear-gradient(transparent 62%,rgba(166,214,58,.55) 62%,rgba(
 
 /* Нижняя панель */
 .navbar{width:calc(1280px * var(--s,1));display:flex;align-items:center;justify-content:space-between;gap:16px}
-.nav-btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.09em;height:50px;padding:0 22px;border-radius:999px;transition:.25s var(--ease)}
-.nav-btn svg{width:18px;height:18px}
-.nav-btn.prev{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);padding:0 22px 0 16px}
+.nav-btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;height:42px;padding:0 18px;border-radius:999px;transition:.25s var(--ease)}
+.nav-btn svg{width:16px;height:16px}
+.nav-btn.prev{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);padding:0 18px 0 13px}
 .nav-btn.prev:hover:not(:disabled){background:rgba(255,255,255,.12)}
-.nav-btn.next{color:var(--lime-ink);background:linear-gradient(160deg,var(--lime-2),var(--lime));box-shadow:0 14px 30px -12px rgba(166,214,58,.7),inset 0 1px 0 rgba(255,255,255,.6);padding:0 16px 0 24px}
+.nav-btn.next{color:var(--lime-ink);background:linear-gradient(160deg,var(--lime-2),var(--lime));box-shadow:0 10px 22px -10px rgba(166,214,58,.7),inset 0 1px 0 rgba(255,255,255,.6);padding:0 13px 0 20px}
 .nav-btn.next:hover{transform:translateY(-1px)}
 .nav-btn:disabled{opacity:.3;cursor:default}
 .nav-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nav-btn.fs{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);letter-spacing:.05em;text-transform:none;font-weight:700}
+.nav-btn.fs:hover{background:rgba(255,255,255,.12)}
+:fullscreen .topbar,:fullscreen footer{display:none}
+:fullscreen .player{justify-content:center}
 footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-size:12.5px}
 
 /* Финал урока */
@@ -350,6 +354,7 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
 
   <nav class="navbar">
     <button class="nav-btn prev" id="btnPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>Назад</button>
+    <button class="nav-btn fs" id="btnFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="fsLbl">На весь экран</span></button>
     <button class="nav-btn next" id="btnNext"><span id="nextLbl">Далее</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>
   </nav>
 </main>
@@ -411,6 +416,12 @@ document.getElementById('btnPrev').addEventListener('click',()=>go(cur-1));
 document.getElementById('btnNext').addEventListener('click',()=>cur===slides.length-1?openModal():go(cur+1));
 steps.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
 document.addEventListener('keydown',e=>{if(modal.classList.contains('open')){if(e.key==='Escape')modal.classList.remove('open');return}if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const btnFs=document.getElementById('btnFs'),fsLbl=document.getElementById('fsLbl');
+btnFs.addEventListener('click',()=>{
+  if(document.fullscreenElement)document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(()=>{});
+});
+document.addEventListener('fullscreenchange',()=>{fsLbl.textContent=document.fullscreenElement?'Свернуть':'На весь экран';fit()});
 window.addEventListener('resize',fit);
 fit();go((parseInt(location.hash.slice(1))||1)-1);
 if(location.hash==='#quiz'){go(2);openModal()}
