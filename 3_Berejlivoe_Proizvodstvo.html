@@ -201,7 +201,7 @@ footer{padding:4px 24px 22px;text-align:center;color:rgba(255,255,255,.45);font-
       <section class="slide" id="s1">
         <div class="txt">
           <h1 class="rv" style="--d:1">Порядок на рабочем месте <span class="hl">экономит твоё время</span></h1>
-          <p class="para rv" style="--d:2">Чтобы работа шла легче, не нужно бегать быстрее всех и выкладываться до предела.</p>
+          <p class="para rv" style="--d:2">Чтобы успевать больше и меньше уставать, не нужно работать на пределе сил.</p>
           <div class="pull rv" style="--d:3">Больше всего времени съедают мелкие неудобства, с которыми мы сталкиваемся каждую смену.</div>
         </div>
         <div class="pic">
@@ -284,14 +284,16 @@ document.getElementById('btnPrev').addEventListener('click',()=>go(cur-1));
 document.getElementById('btnNext').addEventListener('click',()=>go(cur+1));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setTheater(false);if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 const btnFs=document.getElementById('btnFs'),fsLbl=document.getElementById('fsLbl');
-function setTheater(v){document.body.classList.toggle('theater',v);fsLbl.textContent=v?'Свернуть':'На весь экран';fit()}
+function setTheater(v){document.body.classList.toggle('theater',v);fsLbl.textContent=v?'Свернуть':'На весь экран';fit();
+  if(!v&&window.self!==window.top){try{window.parent.document.body.classList.remove('course-open')}catch(_){}}
+}
 btnFs.addEventListener('click',()=>{
-  if(document.fullscreenElement)document.exitFullscreen();
-  else{setTheater(true);document.documentElement.requestFullscreen().catch(()=>{})}
+  if(document.body.classList.contains('theater')){
+    if(document.fullscreenElement)document.exitFullscreen();
+    setTheater(false);
+  }else{setTheater(true);document.documentElement.requestFullscreen().catch(()=>{})}
 });
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('theater'))setTheater(false)});
-const armFs=()=>{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});document.removeEventListener('pointerdown',armFs)};
-document.addEventListener('pointerdown',armFs);
 window.addEventListener('resize',fit);
 setTheater(true);
 fit();go((parseInt(location.hash.slice(1))||1)-1);
