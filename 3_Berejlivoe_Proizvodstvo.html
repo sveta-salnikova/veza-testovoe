@@ -162,11 +162,11 @@ h1 .hl{background:linear-gradient(transparent 62%,rgba(166,214,58,.55) 62%,rgba(
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* Нижняя панель */
-.nav-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;height:38px;padding:0 17px;border-radius:999px;transition:.25s var(--ease)}
-.nav-btn svg{width:15px;height:15px}
-.nav-btn.prev{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);padding:0 17px 0 12px}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.07em;height:40px;padding:0 20px;border-radius:999px;transition:.25s var(--ease)}
+.nav-btn svg{width:16px;height:16px}
+.nav-btn.prev{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);padding:0 20px 0 14px}
 .nav-btn.prev:hover:not(:disabled){background:rgba(255,255,255,.12)}
-.nav-btn.next{color:var(--lime-ink);background:linear-gradient(160deg,var(--lime-2),var(--lime));box-shadow:0 8px 18px -9px rgba(166,214,58,.7),inset 0 1px 0 rgba(255,255,255,.6);padding:0 12px 0 19px}
+.nav-btn.next{color:var(--lime-ink);background:linear-gradient(160deg,var(--lime-2),var(--lime));box-shadow:0 8px 18px -9px rgba(166,214,58,.7),inset 0 1px 0 rgba(255,255,255,.6);padding:0 14px 0 22px}
 .nav-btn.next:hover{transform:translateY(-1px)}
 .nav-btn:disabled{opacity:.3;cursor:default}
 .nav-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -284,7 +284,7 @@ const SHORT=/(^|[\s(«\u00A0])(в|во|к|ко|с|со|у|о|об|и|а|но|н�
 
 function fit(){
   const used=document.querySelector('.topbar').offsetHeight+18+22+40;
-  const s=Math.min((window.innerWidth-40)/1280,(window.innerHeight-used)/720,1);
+  const s=Math.min((window.innerWidth-40)/1280,(window.innerHeight-used)/720,0.8);
   document.documentElement.style.setProperty('--s',Math.max(s,.28).toFixed(4));
 }
 let cur=0;const visited=new Set();
