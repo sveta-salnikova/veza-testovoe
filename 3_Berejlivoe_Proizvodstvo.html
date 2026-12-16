@@ -113,8 +113,8 @@ h1 .hl{color:var(--g)}
 /* Обложка */
 #s0{display:block}
 .c-txt{position:absolute;left:72px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;z-index:3}
-.c-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;color:var(--g-dk);box-shadow:0 10px 24px -18px rgba(20,60,30,.5);margin-bottom:26px}
-.c-badge i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(128,191,34,.22)}
+.c-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--g-dk);box-shadow:0 10px 24px -18px rgba(20,60,30,.5);margin-bottom:24px}
+.c-badge i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(128,191,34,.22)}
 .c-title{font-size:66px;line-height:1.02;font-weight:900;letter-spacing:-.04em;color:var(--g-ink);margin-bottom:24px}
 .c-title span{display:block;background:linear-gradient(100deg,var(--g) 10%,#4FA31A 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
 .c-lead{font-size:21px;line-height:1.5;color:var(--ink-2);margin-bottom:40px;max-width:520px}
@@ -130,6 +130,13 @@ h1 .hl{color:var(--g)}
   background:radial-gradient(closest-side at 50% 42%,#D9F0AE 0%,rgba(203,235,150,.65) 46%,rgba(203,235,150,0) 74%)}
 .c-glow::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side at 58% 36%,rgba(255,255,255,.85),transparent 55%)}
 .c-people{position:absolute;left:50%;bottom:0;height:660px;width:auto;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 24px 30px rgba(20,60,30,.22))}
+.c-sheen{position:absolute;left:50%;bottom:0;height:660px;width:660px;transform:translateX(-50%);z-index:4;pointer-events:none;
+  -webkit-mask-image:url(assets/ill/task3-cover-people.webp);mask-image:url(assets/ill/task3-cover-people.webp);
+  -webkit-mask-size:auto 660px;mask-size:auto 660px;-webkit-mask-position:center bottom;mask-position:center bottom;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 45%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.4) 55%,transparent 70%);
+  background-size:260% 100%;background-position:130% 0}
+.slide.on .c-sheen{animation:c-sheen 1.6s var(--ease) .6s both}
+@keyframes c-sheen{from{background-position:130% 0}to{background-position:-30% 0}}
 
 /* Появление */
 .rv{opacity:0;transform:translateY(16px)}
@@ -138,6 +145,7 @@ h1 .hl{color:var(--g)}
 .slide.on .c-people{animation:pop 1.2s ease .2s both}
 @keyframes pop{from{opacity:0}to{opacity:1}}
 .slide.on .c-glow{animation:pop 1s ease both}
+#s3 .pic img{transform:scale(1.15);transform-origin:43% 40%}
 
 body.theater{overflow:hidden}
 body.theater .player{position:fixed;inset:0;z-index:50;max-width:none;justify-content:center}
@@ -166,7 +174,7 @@ body.theater .topbar,body.theater>footer{display:none}
       <!-- ОБЛОЖКА -->
       <section class="slide" id="s0">
         <div class="c-txt">
-          <div class="c-badge rv" style="--d:0"><i></i>Обучающий курс ВЕЗА</div>
+          <div class="c-badge rv" style="--d:0"><i></i>Обучающий курс</div>
           <h1 class="c-title rv" style="--d:1">Бережливое <span>производство</span></h1>
           <p class="c-lead rv" style="--d:2">Как порядок на рабочем месте помогает успевать больше и меньше уставать.</p>
           <button class="btn-start rv" style="--d:3" id="btnStart">Начать</button>
@@ -174,6 +182,7 @@ body.theater .topbar,body.theater>footer{display:none}
         <div class="c-art">
           <div class="c-glow"></div>
           <img class="c-people" src="assets/ill/task3-cover-people.webp?v=4" alt="Мастер участка и сборщик ВЕЗА">
+          <div class="c-sheen"></div>
         </div>
       </section>
 
