@@ -67,13 +67,13 @@ a{color:var(--green-ink)}
 
 /* шапка */
 .topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.78);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(227,230,222,.9)}
-.topbar-inner{max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;height:68px}
+.topbar-inner{max-width:1440px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:68px}
 .topbar-logo{height:24px;width:auto;display:block;flex:none}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;justify-self:center;min-width:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;justify-self:center;min-width:0;padding:2px}
 .tabs::-webkit-scrollbar{display:none}
-.tab-link{text-decoration:none;color:var(--ink-2);font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
-.tab-link:hover{background:var(--line-2);color:var(--ink)}
-.tab-link.active{background:var(--mint);color:var(--green-ink);box-shadow:inset 0 0 0 1px var(--mint-2)}
+.tab-link{text-decoration:none;color:var(--ink-2);font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:999px;white-space:nowrap;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s,box-shadow .2s}
+.tab-link:hover{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #CFD5CB}
+.tab-link.active{background:var(--mint);color:var(--green-ink);box-shadow:inset 0 0 0 1px #BFE3CC}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding:84px 28px 150px}
@@ -163,7 +163,7 @@ p{margin-bottom:18px;color:var(--ink-2)}
 .note.tip{background:var(--mint);color:#22402D;border:1px solid var(--mint-2)}
 .note.tip .ic{background:#fff;color:var(--green)}
 .note.tip b{color:var(--green-deep)}
-.note.key{background:linear-gradient(135deg,#fff 0%,var(--lime-soft) 100%);border:1px solid #DDEBC6;color:var(--ink-2);padding:26px 30px 26px 26px}
+.note.key{background:linear-gradient(135deg,#fff 0%,var(--lime-soft) 100%);border:1px solid #DDEBC6;color:var(--ink-2);padding:26px 30px 26px 26px;align-items:center}
 .note.key .ic{background:var(--lime);color:#fff}
 .note.key p{font-size:17px;font-weight:500;color:var(--ink)}
 .note.warn{background:var(--amber-soft);color:#5C3B0B;border:1px solid var(--amber-line)}
@@ -206,7 +206,7 @@ details.video{margin:22px 0 0;background:var(--paper);border-radius:22px;box-sha
 details.video summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:16px 22px 16px 16px;user-select:none}
 details.video summary::-webkit-details-marker{display:none}
 .play{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),#2DA75A);box-shadow:0 8px 18px rgba(0,146,71,.28);transition:transform .25s}
-.play svg{width:18px;height:18px;margin-left:2px}
+.play svg{width:18px;height:18px}
 details.video summary:hover .play{transform:scale(1.06)}
 .v-t{font-weight:700;font-size:15.5px;color:var(--ink);line-height:1.35}
 .v-s{display:block;font-weight:500;font-size:13px;color:var(--muted)}
@@ -289,6 +289,15 @@ footer p{color:var(--muted);margin:0}
   .terr .blob{animation:none}
 }
 
+@media(max-width:1300px){
+  .tab-link{font-size:12.5px;padding:8px 13px}
+  .tabs{gap:6px}
+  .topbar-inner{gap:16px}
+}
+@media(max-width:1180px){
+  .topbar-inner{grid-template-columns:auto minmax(0,1fr)}
+  .tabs{justify-self:stretch;justify-content:safe center}
+}
 @media(max-width:960px){
   .hero{padding:56px 22px 130px}
   .hero-inner{grid-template-columns:minmax(0,1fr);gap:28px;padding:0}
@@ -302,7 +311,7 @@ footer p{color:var(--muted);margin:0}
   .hero h1{font-size:clamp(28px,8.4vw,40px)}
   .hero h1 .hl{white-space:normal}
   .topbar-inner{gap:18px;padding:0 18px;grid-template-columns:auto minmax(0,1fr)}
-  .tabs{justify-self:start}
+  .tabs{justify-self:stretch;justify-content:flex-start}
   .wrap,.wide,.learn{padding:0 18px}
   section{padding-top:72px}
   .quiz{padding:24px 20px}
@@ -323,7 +332,7 @@ body.course-open #courseOverlay{display:block}
     <img class="topbar-logo" src="assets/img/veza-logo.png" alt="ВЕЗА">
     <nav class="tabs">
       <a class="tab-link active" href="index.html">Задание 1. Лонгрид по 1С:CRM</a>
-      <a class="tab-link" href="2_Urok_Kontur_Focus.docx" download>Задание 2. Урок по Контур.Фокусу</a>
+      <a class="tab-link" href="2_Urok_Kontur_Focus.docx" download="Задание 2. Анализ клиента в Контур.Фокусе до звонка.docx">Задание 2. Анализ клиента в Контур.Фокусе до звонка</a>
       <a class="tab-link" id="tabCourse" href="3_Berejlivoe_Proizvodstvo.html">Задание 3. Бережливое производство</a>
     </nav>
   </div>
@@ -406,7 +415,7 @@ body.course-open #courseOverlay{display:block}
   </div>
   <p>Представьте, что вы работаете менеджером в отделе продаж «ВЕЗА-Нижний Новгород». К вам обратился местный клиент. Он строит складской комплекс в Нижегородской области, а рабочую документацию по вентиляции готовит нижегородский проектный институт. Возникает вопрос, нужно ли вам согласовывать такую сделку с другими филиалами. В этой ситуации никакие согласования не требуются.</p>
   <div class="note key rv">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 17l.9-5.4L4.2 7.7l5.4-.8z"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 2.5)" d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 17l.9-5.4L4.2 7.7l5.4-.8z"/></svg></div>
     <p>Проект признаётся пересекаемым только в том случае, когда хотя бы один из его параметров (Территория ОП или Контрагент ОП) отличается от подразделения, регистрирующего этот проект.</p>
   </div>
   <p>Если отдел продаж работает по заявке своего контрагента, а сам строительный объект и проектная организация находятся на территории вашего подразделения, создавать запросы и поручения по пересекаемым территориям не нужно. Вы просто ведёте сделку самостоятельно без лишних согласований.</p>
@@ -415,7 +424,7 @@ body.course-open #courseOverlay{display:block}
 <div class="wide">
   <div class="decisions">
     <div class="decision g rv">
-      <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 .5)" d="M20 6L9 17l-5-5"/></svg></div>
       <div class="tag"><i>Свой регион</i>Запрос не нужен</div>
       <dl>
         <dt>Ситуация</dt><dd>Объект, заказчик и проектировщик относятся к вашему отделу продаж.</dd>
@@ -442,7 +451,7 @@ body.course-open #courseOverlay{display:block}
 </div>
 <div class="wrap">
   <div class="note tip rv">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-.5 -.5)"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></g></svg></div>
     <div><b>Как быстро найти нужные проекты в базе</b><p>В разделе «Проекты» на левой панели есть быстрые фильтры «Только мои», «Где участвую», «Пересекаемые» и «Мой регион». А чтобы сразу увидеть сделки других филиалов, просто поставьте галочку «Отображать только объекты, заведённые на других территориях».</p></div>
   </div>
 </div>
@@ -497,7 +506,7 @@ body.course-open #courseOverlay{display:block}
     <figcaption><span>Рис. 4</span>После согласования карточки проекта вид доступа меняется на значение «Ответственный», а поля карточки открываются для редактирования.</figcaption>
   </figure>
   <details class="video rv">
-    <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 1</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path transform="translate(.67 0)" d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 1</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
     <div class="vbody"><video controls preload="metadata"><source src="assets/video/video1_territoriya.mp4" type="video/mp4"></video></div>
   </details>
 </div>
@@ -521,7 +530,7 @@ body.course-open #courseOverlay{display:block}
     <figcaption><span>Рис. 5</span>На вкладке «Резолюции» в карточке проекта ответственный менеджер оставляет отметку «Разовую продажу согласовываю».</figcaption>
   </figure>
   <details class="video rv">
-    <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 2</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path transform="translate(.67 0)" d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 2</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
     <div class="vbody"><video controls preload="metadata"><source src="assets/video/video2_kontragent.mp4" type="video/mp4"></video></div>
   </details>
 </div>
@@ -531,7 +540,7 @@ body.course-open #courseOverlay{display:block}
     <div><b>Когда нужно дополнительно сменить ответственного</b><p>Если вы договорились о постоянной работе с клиентом или покупатель прислал реквизиты другого региона, не останавливайтесь на получении резолюции. Направьте из карточки проекта обычное Поручение куратору ОП, чтобы он обновил ответственного в карточке контрагента.</p></div>
   </div>
   <div class="note warn rv">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(.33 .26)" d="M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5"/></svg></div>
     <div><b>Если постоянный клиент автоматически привязался к чужому филиалу</b><p>Бывает, что вы давно работаете с клиентом на постоянной основе, но CRM автоматически привязывает его к другому филиалу по КПП и юридическому адресу. Нажимать кнопку «Запрос пересекаемое» здесь не нужно. Просто прикрепите скан прежнего согласования в раздел файлов карточки контрагента и оттуда же отправьте Поручение куратору ОП, чтобы сменить ответственного и территорию.</p></div>
   </div>
 
@@ -552,7 +561,7 @@ body.course-open #courseOverlay{display:block}
     <figcaption><span>Рис. 6</span>Если объект на вашей территории, а проектный институт закреплён за другим филиалом, просто поставьте обычное Поручение ответственному за проектировщика с просьбой подготовить КП.</figcaption>
   </figure>
   <details class="video rv">
-    <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 3</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path transform="translate(.67 0)" d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 3</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
     <div class="vbody"><video controls preload="metadata"><source src="assets/video/video3_pi.mp4" type="video/mp4"></video></div>
   </details>
 </div>
