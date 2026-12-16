@@ -97,9 +97,20 @@ a{color:var(--green-ink)}
 .hero p{font-size:17.5px;line-height:1.75;color:var(--ink-2);max-width:580px}
 .hero p+p{margin-top:14px}
 .terr{width:100%;max-width:440px;justify-self:end;transform:scale(1.2);transform-origin:right center;filter:drop-shadow(0 30px 50px rgba(22,74,44,.12))}
-.terr .blob{animation:float 9s ease-in-out infinite}
-.terr .b2{animation-delay:-3s}.terr .b3{animation-delay:-6s}
-@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-6px)}}
+.terr .orb{transform-box:view-box;animation:6.5s cubic-bezier(.45,0,.55,1) infinite alternate}
+.terr .o1{animation-name:o1}.terr .o2{animation-name:o2;animation-delay:-2.2s}.terr .o3{animation-name:o3;animation-delay:-4.4s}
+@keyframes o1{from{transform:translate(-7px,-4px)}to{transform:translate(4px,3px)}}
+@keyframes o2{from{transform:translate(7px,-4px)}to{transform:translate(-4px,3px)}}
+@keyframes o3{from{transform:translate(0,8px)}to{transform:translate(0,-4px)}}
+.terr .ring{stroke-width:1.5;stroke-dasharray:3 6;stroke-linecap:round;animation:dash 14s linear infinite}
+.terr .o2 .ring{animation-direction:reverse}
+@keyframes dash{to{stroke-dashoffset:-180}}
+.terr .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3s cubic-bezier(.2,.7,.3,1) infinite;opacity:0}
+.terr .p2{animation-delay:1.5s}
+@keyframes pulse{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.6);opacity:0}}
+.terr .dots circle{transform-box:fill-box;transform-origin:center;animation:tw 4s ease-in-out infinite}
+.terr .dots circle:nth-child(2n){animation-delay:-2s}.terr .dots circle:nth-child(3n){animation-delay:-1s}
+@keyframes tw{50%{opacity:.25;transform:scale(.6)}}
 
 /* карточка «Как читать» */
 .learn{position:relative;z-index:5;max-width:1060px;margin:-96px auto 0;padding:0 28px}
@@ -163,7 +174,7 @@ p{margin-bottom:18px;color:var(--ink-2)}
 .note.tip{background:var(--mint);color:#22402D;border:1px solid var(--mint-2)}
 .note.tip .ic{background:#fff;color:var(--green)}
 .note.tip b{color:var(--green-deep)}
-.note.key{background:linear-gradient(135deg,#fff 0%,var(--lime-soft) 100%);border:1px solid #DDEBC6;color:var(--ink-2);padding:26px 30px 26px 26px;align-items:center}
+.note.key{background:#F1F8E3;border:1.5px solid #9CCF5F;color:var(--ink-2);padding:26px 30px 26px 26px;align-items:center;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
 .note.key .ic{background:var(--lime);color:#fff}
 .note.key p{font-size:17px;font-weight:500;color:var(--ink)}
 .note.warn{background:var(--amber-soft);color:#5C3B0B;border:1px solid var(--amber-line)}
@@ -286,7 +297,7 @@ footer p{color:var(--muted);margin:0}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .rv{opacity:1;transform:none;transition:none}
-  .terr .blob{animation:none}
+  .terr .orb,.terr .ring,.terr .pulse,.terr .dots circle{animation:none}
 }
 
 @media(max-width:1300px){
@@ -346,35 +357,29 @@ body.course-open #courseOverlay{display:block}
       <p>Филиалы ВЕЗА работают по всей стране, а строительный рынок не знает границ. Заказчик из вашего региона может строить объект в Москве, заказывать проект в Краснодаре, а вентиляцию закупать через подрядчика из соседней области.</p>
       <p>В таких сделках интересы разных отделов продаж пересекаются. Чтобы менеджеры не путались, не мешали друг другу и быстро договаривались с коллегами из других филиалов, в CRM работает правило пересекаемых территорий.</p>
     </div>
-    <svg class="terr rv" viewBox="0 0 480 440" role="img" aria-label="Схема: территория объекта, контрагент и проектный институт пересекаются в проекте">
+    <svg class="terr rv" viewBox="0 0 480 440" role="img" aria-label="Схема: территория объекта, контрагент и проектный институт пересекаются в проекте">
       <defs>
         <radialGradient id="ga" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C9EBD5"/><stop offset="1" stop-color="#8FD3A9"/></radialGradient>
         <radialGradient id="gb" cx="60%" cy="35%" r="70%"><stop offset="0" stop-color="#E4F3C8"/><stop offset="1" stop-color="#BCDF86"/></radialGradient>
         <radialGradient id="gc" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#FFE9C2"/><stop offset="1" stop-color="#FCCB79"/></radialGradient>
       </defs>
-      <g style="mix-blend-mode:multiply">
-        <circle class="blob b1" cx="178" cy="168" r="128" fill="url(#ga)" fill-opacity=".85"/>
-        <circle class="blob b2" cx="302" cy="168" r="128" fill="url(#gb)" fill-opacity=".85"/>
-        <circle class="blob b3" cx="240" cy="276" r="128" fill="url(#gc)" fill-opacity=".8"/>
-      </g>
-      <g fill="none" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round">
-        <circle cx="178" cy="168" r="128" stroke="#009247" stroke-opacity=".55"/>
-        <circle cx="302" cy="168" r="128" stroke="#5E9A16" stroke-opacity=".6"/>
-        <circle cx="240" cy="276" r="128" stroke="#D98700" stroke-opacity=".6"/>
-      </g>
+      <g class="orb o1"><circle cx="178" cy="168" r="128" fill="url(#ga)" fill-opacity=".85"/><circle class="ring" cx="178" cy="168" r="128" fill="none" stroke="#009247" stroke-opacity=".55"/></g>
+      <g class="orb o2"><circle cx="302" cy="168" r="128" fill="url(#gb)" fill-opacity=".85"/><circle class="ring" cx="302" cy="168" r="128" fill="none" stroke="#5E9A16" stroke-opacity=".6"/></g>
+      <g class="orb o3"><circle cx="240" cy="276" r="128" fill="url(#gc)" fill-opacity=".8"/><circle class="ring" cx="240" cy="276" r="128" fill="none" stroke="#D98700" stroke-opacity=".6"/></g>
       <g font-family="Montserrat,sans-serif" font-weight="700" font-size="14" fill="#164A2C" text-anchor="middle">
         <text x="112" y="150">Территория</text><text x="112" y="168">объекта</text>
         <text x="368" y="159">Контрагент</text>
         <text x="240" y="340">Проектный</text><text x="240" y="358">институт</text>
       </g>
-      <g transform="translate(240 206)">
-        <circle r="34" fill="#fff"/>
-        <circle r="34" fill="none" stroke="#009247" stroke-width="2"/>
-        <path d="M0-15c-6.6 0-12 5.1-12 11.5C-12 5 0 16 0 16S12 5 12-3.5C12-9.9 6.6-15 0-15z" fill="#009247"/>
-        <circle cy="-3.5" r="4.4" fill="#fff"/>
+      <g transform="translate(240 200)">
+        <circle class="pulse" r="24" fill="none" stroke="#009247" stroke-width="2"/>
+        <circle class="pulse p2" r="24" fill="none" stroke="#009247" stroke-width="2"/>
+        <circle r="24" fill="#fff"/>
+        <circle r="24" fill="none" stroke="#009247" stroke-width="2"/>
+        <g transform="scale(.72)"><path d="M0-15c-6.6 0-12 5.1-12 11.5C-12 5 0 16 0 16S12 5 12-3.5C12-9.9 6.6-15 0-15z" fill="#009247"/><circle cy="-3.5" r="4.4" fill="#fff"/></g>
       </g>
-      <text x="240" y="262" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#0A6A36" text-anchor="middle" letter-spacing="1">ПРОЕКТ</text>
-      <g fill="#164A2C" fill-opacity=".35">
+      <text x="240" y="244" font-family="Montserrat,sans-serif" font-weight="800" font-size="10.5" fill="#0A6A36" text-anchor="middle" letter-spacing="1.2">ПРОЕКТ</text>
+      <g class="dots" fill="#164A2C" fill-opacity=".35">
         <circle cx="96" cy="230" r="3"/><circle cx="392" cy="92" r="3"/><circle cx="410" cy="250" r="3"/><circle cx="70" cy="70" r="2.5"/><circle cx="350" cy="380" r="2.5"/>
       </g>
     </svg>
