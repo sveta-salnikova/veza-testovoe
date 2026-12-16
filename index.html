@@ -3,146 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Задание 1. Пересекаемые территории в CRM. ВЕЗА Академия</title>
+<title>Задание 1. Пересекаемые территории в CRM. ВЕЗА Академия</title>
+<meta name="description" content="Лонгрид для менеджеров ВЕЗА: как работать с пересекаемыми территориями в 1С:CRM.">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F6F6F3;
-  --card:#FFFFFF;
-  --green-dark:#3F593E;
+  --paper:#FFFFFF;
+  --ink:#1B2A21;
+  --ink-2:#465449;
+  --muted:#5C6960;
+  --line:#E3E6DE;
+  --line-2:#EEF0EA;
   --green:#009247;
-  --green-map:#207812;
+  --green-ink:#0A6A36;
+  --green-deep:#164A2C;
   --lime:#80BF22;
-  --ink:#1E293B;
-  --ink-soft:#475569;
-  --line:#E2E8F0;
-  --g-bg:#DCFCE7; --g-tx:#15803D;
-  --a-bg:#FFF0D4; --a-tx:#B45309;
-  --b-bg:#DBEAFE; --b-tx:#1D4ED8;
-  --r-bg:#FEE2E2; --r-tx:#B91C1C;
-  --amber:#F89A00;
+  --olive:#3F593E;
+  --orange:#F89A00;
+  --mint:#E9F6EE;
+  --mint-2:#D5EEDD;
+  --lime-soft:#F1F8E4;
+  --amber-soft:#FFF5E3;
+  --amber-line:#FBD9A0;
+  --amber-ink:#8F5300;
+  --red-soft:#FDEEEC;
+  --red-line:#F6C9C3;
+  --red-ink:#A8261B;
+  --shadow-sm:0 1px 2px rgba(22,74,44,.05),0 4px 14px rgba(22,74,44,.05);
+  --shadow:0 2px 4px rgba(22,74,44,.04),0 12px 32px rgba(22,74,44,.08);
+  --shadow-lg:0 4px 8px rgba(22,74,44,.05),0 24px 60px rgba(22,74,44,.12);
+  --text:700px;
+  --wide:1000px;
+  --r:20px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{
-  font-family:'Montserrat',sans-serif;
+  font-family:'Montserrat',system-ui,sans-serif;
   background:var(--bg);
   color:var(--ink);
-  font-size:16.5px;
-  line-height:1.65;
+  font-size:17px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"lnum","pnum";
 }
-#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green),var(--lime));width:0;z-index:1000}
-/* верхняя панель: логотип ВЕЗА + вкладки заданий */
-.topbar{
-  position:sticky;top:0;z-index:900;
-  background:#fff;
-  border-bottom:1px solid var(--line);
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.topbar-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:26px;height:64px}
-.topbar-logo{height:26px;width:auto;display:block;flex:none;margin-left:-12px}
-.tab-link{
-  text-decoration:none;color:var(--green-map);font-size:13px;font-weight:600;
-  padding:8px 2px;white-space:nowrap;transition:.2s;
-  border-bottom:3px solid transparent;
-}
-.tab-link:hover{color:var(--green)}
-.tab-link.active{border-bottom-color:var(--green)}
+main,header,footer{position:relative;z-index:1}
+p,li,figcaption,td{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+strong{font-weight:600;color:var(--ink)}
+a{color:var(--green-ink)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+
+/* бегунок прокрутки */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1000;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:0 3px 3px 0}
+
+/* шапка */
+.topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.78);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(227,230,222,.9)}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:36px;height:68px}
+.topbar-logo{height:24px;width:auto;display:block;flex:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-link{text-decoration:none;color:var(--ink-2);font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.tab-link:hover{background:var(--line-2);color:var(--ink)}
+.tab-link.active{background:var(--mint);color:var(--green-ink);box-shadow:inset 0 0 0 1px var(--mint-2)}
+
 /* hero */
-.hero{
+.hero{position:relative;overflow:hidden;padding:84px 28px 150px}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
   background:
-    radial-gradient(900px 420px at 88% -10%,rgba(128,191,34,.35),transparent 60%),
-    linear-gradient(135deg,#2E5433 0%,#207812 55%,#009247 100%);
-  color:#fff;padding:72px 24px 84px;text-align:left;
+    radial-gradient(620px 420px at 82% 30%,rgba(128,191,34,.20),transparent 70%),
+    radial-gradient(520px 380px at 62% 80%,rgba(0,146,71,.12),transparent 70%),
+    radial-gradient(700px 500px at 0% 0%,rgba(255,255,255,.9),transparent 70%);
 }
-.hero .badge{
-  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
-  font-size:13px;font-weight:600;letter-spacing:.04em;padding:7px 18px;border-radius:999px;margin-bottom:26px;
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.55;
+  background-image:radial-gradient(rgba(22,74,44,.13) 1px,transparent 1.2px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(700px 420px at 75% 45%,#000 20%,transparent 75%);
+  mask-image:radial-gradient(700px 420px at 75% 45%,#000 20%,transparent 75%);
 }
-.hero-inner{max-width:712px;margin:0 auto}
-.hero h1{font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.25;margin:0 0 24px}
-.hero p{margin:0;font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.88)}
+.hero-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,4.2vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.025em;color:var(--green-deep);margin-bottom:28px}
+.hero h1 .hl{position:relative;white-space:nowrap;color:var(--green)}
+.hero h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.06em;height:.26em;background:rgba(128,191,34,.28);border-radius:6px;z-index:-1}
+.hero p{font-size:17.5px;line-height:1.75;color:var(--ink-2);max-width:560px}
 .hero p+p{margin-top:14px}
-.learn{
-  max-width:760px;margin:-46px auto 0;background:var(--card);border-radius:14px;
-  box-shadow:0 4px 20px rgba(15,23,42,.10);padding:30px 34px;position:relative;z-index:5;
+.terr{width:100%;max-width:470px;justify-self:center;filter:drop-shadow(0 30px 50px rgba(22,74,44,.12))}
+.terr .blob{animation:float 9s ease-in-out infinite}
+.terr .b2{animation-delay:-3s}.terr .b3{animation-delay:-6s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-6px)}}
+
+/* карточка «Как читать» */
+.learn{position:relative;z-index:5;max-width:1060px;margin:-96px auto 0;padding:0 28px}
+.learn-card{background:var(--paper);border-radius:28px;box-shadow:var(--shadow-lg);padding:40px 44px 44px;border:1px solid rgba(227,230,222,.7)}
+.learn-head{margin-bottom:28px}
+.learn h2{font-size:24px;line-height:1.25;letter-spacing:-.01em;color:var(--green-deep);margin:0}
+.learn-head p{font-size:16px;color:var(--ink-2);max-width:640px;margin:10px 0 0}
+.learn ol{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:l}
+.learn li{counter-increment:l;position:relative;background:linear-gradient(180deg,var(--bg),#fff);border:1px solid var(--line-2);border-radius:18px;padding:22px 22px 24px;font-size:15px;line-height:1.6;color:var(--ink-2);margin:0}
+.learn li::before{content:"0" counter(l);display:block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--green-ink);margin-bottom:10px}
+.learn li strong{font-size:15.5px;color:var(--ink)}
+
+/* раскладка с оглавлением */
+.page{position:relative;padding-bottom:40px}
+.toc{display:none}
+@media(min-width:1440px){
+  .toc{display:block;position:fixed;top:120px;left:max(28px,calc(50% - 700px));width:190px;z-index:50}
+  .toc-title{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;padding-left:16px}
+  .toc a{display:block;position:relative;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;line-height:1.4;padding:8px 0 8px 16px;border-left:2px solid var(--line);transition:color .2s,border-color .2s}
+  .toc a:hover{color:var(--ink)}
+  .toc a.on{color:var(--green-ink);font-weight:600;border-left-color:var(--green)}
+  .toc{opacity:0;pointer-events:none;transition:opacity .3s}
+  .toc.show{opacity:1;pointer-events:auto}
 }
-.learn h3{color:var(--green-dark);font-size:15px;font-weight:700;margin-bottom:12px}
-.learn p{margin-bottom:10px}
-.learn ol{margin-left:20px}
-.learn li{margin-bottom:6px}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px}
-.wide{max-width:980px;margin:0 auto;padding:0 24px}
-section{padding:52px 0 8px}
-h2{color:var(--green-dark);font-size:26px;font-weight:700;line-height:1.3;margin-bottom:20px;scroll-margin-top:120px}
-.lede{color:var(--ink-soft);font-size:16px;font-weight:600;margin:-8px 0 20px}
-h3{color:var(--green-dark);font-size:19px;font-weight:600;margin:34px 0 14px;scroll-margin-top:120px}
-p{margin-bottom:14px}
-ol,ul{margin:0 0 16px 22px}
-li{margin-bottom:7px}
-strong{font-weight:600}
-.tip,.warn,.danger{border-radius:12px;padding:18px 22px;margin:22px 0;font-size:15.5px}
-.tip{background:#ECFDF5;border:1px solid #A7F3D0;border-left:5px solid var(--green)}
-.warn{background:var(--a-bg);border:1px solid #FDE68A;border-left:5px solid var(--amber)}
-.danger{background:var(--r-bg);border:1px solid #FECACA;border-left:5px solid var(--r-tx)}
-.tip strong,.warn strong,.danger strong{display:block;margin-bottom:4px}
-.decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
-.decision{border-radius:14px;padding:22px 20px;background:var(--card);box-shadow:0 4px 20px rgba(15,23,42,.06)}
-.decision .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:5px 12px;border-radius:999px;margin-bottom:12px}
-.decision.g .tag{background:var(--g-bg);color:var(--g-tx)}
-.decision.a .tag{background:var(--a-bg);color:var(--a-tx)}
-.decision.b .tag{background:var(--b-bg);color:var(--b-tx)}
-.decision p{font-size:13.5px;line-height:1.6;color:var(--ink-soft);margin:0}
-.decision.g{border-top:4px solid var(--g-tx)}
-.decision.a{border-top:4px solid var(--amber)}
-.decision.b{border-top:4px solid var(--b-tx)}
-.shot{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);padding:14px 14px 12px;margin:24px 0}
-.shot img{width:100%;border-radius:8px;display:block;cursor:zoom-in;border:1px solid var(--line)}
-.shot figcaption{font-size:13px;color:var(--ink-soft);padding:12px 8px 4px;line-height:1.55}
-details.video-accordion{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);margin:22px 0;overflow:hidden;border:1px solid var(--line)}
-details.video-accordion summary{cursor:pointer;list-style:none;padding:16px 22px;font-weight:600;font-size:15px;color:var(--green-dark);display:flex;align-items:center;gap:10px;user-select:none}
-details.video-accordion summary::-webkit-details-marker{display:none}
-details.video-accordion summary::after{content:'▸';margin-left:auto;color:var(--green);font-size:18px;transition:.25s}
-details.video-accordion[open] summary::after{transform:rotate(90deg)}
-details.video-accordion .vbody{padding:6px 18px 18px}
-details.video-accordion video{width:100%;border-radius:10px;background:#000;display:block}
-.tbl-wrap{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);overflow:hidden;margin:24px 0}
-table.cheat{width:100%;border-collapse:collapse;font-size:13.5px}
-.cheat th{background:var(--green-dark);color:#fff;text-align:left;padding:14px 16px;font-size:12.5px;font-weight:700;letter-spacing:.03em}
-.cheat td{padding:16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+.wrap{max-width:calc(var(--text) + 56px);margin:0 auto;padding:0 28px}
+.wide{max-width:calc(var(--wide) + 56px);margin:0 auto;padding:0 28px}
+section{padding:96px 0 0;scroll-margin-top:72px}
+
+/* заголовки разделов */
+.sec-head{margin-bottom:30px}
+.sec-num{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--green-ink);margin-bottom:14px}
+.sec-num::before{content:"";width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--lime))}
+h2{font-size:clamp(27px,3vw,36px);font-weight:800;line-height:1.18;letter-spacing:-.02em;color:var(--green-deep)}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);font-weight:500;margin-top:14px}
+h3{font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--green-deep);margin:44px 0 16px;scroll-margin-top:90px}
+p{margin-bottom:18px;color:var(--ink-2)}
+.wrap>p:last-child{margin-bottom:0}
+.sub{font-size:17px;font-weight:700;color:var(--ink);margin:30px 0 10px}
+
+/* сценарий */
+.scn{margin:72px 0 22px;padding-top:40px;border-top:1px solid var(--line)}
+.scn-n{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--green-ink);background:var(--mint);border:1px solid var(--mint-2);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.scn h3{margin:0;font-size:clamp(22px,2.4vw,27px);font-weight:800;line-height:1.25;letter-spacing:-.015em}
+#s2 .scn:first-of-type{margin-top:36px}
+
+/* шаги-таймлайн */
+.steps{list-style:none;margin:26px 0 30px;counter-reset:s;position:relative}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 58px;margin:0;color:var(--ink-2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--green-ink);background:var(--paper);border:1.5px solid var(--mint-2);box-shadow:var(--shadow-sm)}
+.steps li::after{content:"";position:absolute;left:17px;top:40px;bottom:2px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--mint-2),transparent)}
+.steps li:last-child{padding-bottom:0}
+.steps li:last-child::after{display:none}
+.steps li strong{display:block;color:var(--ink);margin-bottom:2px}
+
+/* выноски */
+.note{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;border-radius:var(--r);padding:22px 26px 22px 22px;margin:28px 0;font-size:16px;line-height:1.7}
+.note .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.note .ic svg{width:20px;height:20px}
+.note p{margin:0;color:inherit}
+.note b{display:block;font-size:16.5px;font-weight:700;line-height:1.4;margin-bottom:4px}
+.note.tip{background:var(--mint);color:#22402D;border:1px solid var(--mint-2)}
+.note.tip .ic{background:#fff;color:var(--green)}
+.note.tip b{color:var(--green-deep)}
+.note.key{background:linear-gradient(135deg,#fff 0%,var(--lime-soft) 100%);border:1px solid #DDEBC6;color:var(--ink-2);padding:26px 30px 26px 26px}
+.note.key .ic{background:var(--lime);color:#fff}
+.note.key p{font-size:17px;font-weight:500;color:var(--ink)}
+.note.warn{background:var(--amber-soft);color:#5C3B0B;border:1px solid var(--amber-line)}
+.note.warn .ic{background:#fff;color:var(--orange)}
+.note.warn b{color:var(--amber-ink)}
+.note.danger{background:var(--red-soft);color:#5E1F19;border:1px solid var(--red-line)}
+.note.danger .ic{background:#fff;color:var(--red-ink)}
+.note.danger b{color:var(--red-ink)}
+
+/* три решения */
+.decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:8px 0 10px}
+.decision{position:relative;background:var(--paper);border-radius:24px;padding:26px 24px 26px;box-shadow:var(--shadow);border:1px solid rgba(227,230,222,.7);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.decision:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.decision::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:var(--tint);opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+.decision>*{position:relative}
+.decision .d-ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow-sm);color:var(--c);margin-bottom:18px}
+.decision .d-ic svg{width:24px;height:24px}
+.decision .tag{font-size:17px;font-weight:700;line-height:1.3;color:var(--ink);margin-bottom:16px}
+.decision .tag i{display:block;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ci);margin-bottom:6px}
+.decision dl{margin:0}
+.decision dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.decision dd{font-size:14.5px;line-height:1.6;color:var(--ink-2);margin:4px 0 0}
+.decision.g{--c:var(--green);--ci:var(--green-ink);--tint:linear-gradient(135deg,#DDF2E5,#F3FAF5)}
+.decision.a{--c:var(--orange);--ci:var(--amber-ink);--tint:linear-gradient(135deg,#FFECC9,#FFF8EC)}
+.decision.b{--c:var(--olive);--ci:var(--olive);--tint:linear-gradient(135deg,#E5EFD2,#F5F9EE)}
+
+/* скриншоты */
+.shot{margin:34px 0 10px}
+.shot-frame{background:var(--paper);border-radius:22px;padding:10px;box-shadow:var(--shadow-lg);border:1px solid rgba(227,230,222,.8);position:relative}
+.shot-frame::before{content:"";display:block;height:22px;margin:0 6px 8px;background:radial-gradient(circle at 7px 50%,#E6E9E2 4.5px,transparent 5px),radial-gradient(circle at 23px 50%,#E6E9E2 4.5px,transparent 5px),radial-gradient(circle at 39px 50%,#E6E9E2 4.5px,transparent 5px);background-repeat:no-repeat}
+.shot img{width:100%;height:auto;border-radius:12px;display:block;cursor:zoom-in;border:1px solid var(--line-2)}
+.zoom{position:absolute;right:20px;top:42px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);color:var(--green-ink);box-shadow:var(--shadow-sm);opacity:0;transform:translateY(-4px);transition:.25s;pointer-events:none}
+.zoom svg{width:18px;height:18px}
+.shot-frame:hover .zoom{opacity:1;transform:none}
+.shot figcaption{display:flex;gap:12px;font-size:14px;line-height:1.6;color:var(--muted);padding:16px 8px 0;max-width:calc(var(--text) + 40px)}
+.shot figcaption span{flex:none;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--green-ink);background:var(--mint);border-radius:8px;padding:2px 8px;height:fit-content;margin-top:1px}
+
+/* видео */
+details.video{margin:22px 0 0;background:var(--paper);border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(227,230,222,.7);overflow:hidden}
+details.video summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:16px 22px 16px 16px;user-select:none}
+details.video summary::-webkit-details-marker{display:none}
+.play{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),#2DA75A);box-shadow:0 8px 18px rgba(0,146,71,.28);transition:transform .25s}
+.play svg{width:18px;height:18px;margin-left:2px}
+details.video summary:hover .play{transform:scale(1.06)}
+.v-t{font-weight:700;font-size:15.5px;color:var(--ink);line-height:1.35}
+.v-s{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.chev{margin-left:auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--bg);color:var(--ink-2);transition:transform .3s}
+.chev svg{width:16px;height:16px}
+details.video[open] .chev{transform:rotate(180deg)}
+details.video .vbody{padding:0 16px 16px}
+details.video video{width:100%;border-radius:14px;background:#E9ECE6;display:block}
+
+/* правило 24 часов */
+.h24{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;background:linear-gradient(135deg,#FFF9EE 0%,#FFF1D6 100%);border:1px solid var(--amber-line);border-radius:28px;padding:34px 38px;margin:34px 0;position:relative;overflow:hidden}
+.h24::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(248,154,0,.18),transparent 70%)}
+.h24-dial{position:relative;width:132px;height:132px;flex:none}
+.h24-dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.h24-dial b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:40px;font-weight:800;line-height:1;color:var(--amber-ink);letter-spacing:-.03em}
+.h24-dial b small{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;margin-top:4px}
+.h24 h4{font-size:21px;font-weight:800;color:#5C3B0B;margin-bottom:8px;letter-spacing:-.01em}
+.h24 p{margin:0;font-size:16px;line-height:1.7;color:#5C3B0B}
+
+/* доска этапов */
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 24px}
+.flow span{font-size:13px;font-weight:600;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;display:inline-flex;align-items:center;gap:8px}
+.flow span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}
+
+/* памятка */
+.tbl-wrap{background:var(--paper);border-radius:24px;box-shadow:var(--shadow);border:1px solid rgba(227,230,222,.7);overflow:hidden;margin:8px 0 0}
+.tbl-scroll{overflow-x:auto}
+table.cheat{width:100%;border-collapse:collapse;font-size:14.5px;min-width:780px}
+.cheat th{background:var(--mint);color:var(--green-deep);text-align:left;padding:18px 20px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--mint-2)}
+.cheat td{padding:20px;border-bottom:1px solid var(--line-2);vertical-align:top;line-height:1.6;color:var(--ink-2)}
+.cheat td:first-child{width:22%;color:var(--ink);font-weight:600}
 .cheat tr:last-child td{border-bottom:none}
-.cheat tr:nth-child(even) td{background:#FAFBFC}
-.badge-c{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin:2px 0;line-height:1.4}
-.badge-c.g{background:var(--g-bg);color:var(--g-tx)}
-.badge-c.a{background:var(--a-bg);color:var(--a-tx)}
-.badge-c.b{background:var(--b-bg);color:var(--b-tx)}
-.h24{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);border-top:4px solid var(--amber);padding:26px 30px;margin:24px 0}
-.h24 h4{color:var(--a-tx);font-size:16px;font-weight:700;margin-bottom:10px}
-.quiz{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);padding:26px 28px;margin:22px 0}
-.quiz .qnum{font-size:12px;font-weight:700;color:var(--green-map);letter-spacing:.06em;margin-bottom:8px}
-.quiz .q{font-size:15.5px;font-weight:600;line-height:1.55;margin-bottom:16px}
-.quiz button{display:block;width:100%;text-align:left;font-family:'Montserrat',sans-serif;font-size:14px;line-height:1.55;padding:13px 16px;margin-bottom:10px;cursor:pointer;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;color:var(--ink);transition:.15s}
-.quiz button:hover:not(:disabled){border-color:var(--green);background:#fff}
-.quiz button:disabled{cursor:default;opacity:.75}
-.quiz button.ok{background:var(--g-bg);border-color:var(--g-tx);color:var(--g-tx);font-weight:600;opacity:1}
-.quiz button.no{background:var(--r-bg);border-color:var(--r-tx);color:var(--r-tx);opacity:1}
-.fb{display:none;font-size:13.5px;line-height:1.6;border-radius:10px;padding:13px 16px;margin:4px 0 14px}
-.fb.show{display:block}
-.fb.ok{background:var(--g-bg);color:var(--g-tx)}
-.fb.no{background:var(--r-bg);color:var(--r-tx)}
-#lb{position:fixed;inset:0;background:rgba(15,23,42,.85);z-index:2000;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:30px}
-#lb.open{display:flex}
-#lb img{max-width:96%;max-height:94%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-footer{padding:44px 24px 60px;text-align:center;color:var(--ink-soft);font-size:13px}
-@media(max-width:820px){
-  .decisions{grid-template-columns:1fr}
-  .hero{padding:56px 20px 72px}
-  .learn{margin:-40px 16px 0;padding:24px}
-  .topbar-inner{overflow-x:auto}
+.cheat tbody tr{transition:background .2s}
+.cheat tbody tr:hover td{background:#FAFBF8}
+.badge-c{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:8px;margin:2px 0;line-height:1.5}
+.badge-c.g{background:var(--mint);color:var(--green-ink)}
+.badge-c.a{background:var(--amber-soft);color:var(--amber-ink);box-shadow:inset 0 0 0 1px var(--amber-line)}
+.badge-c.b{background:var(--lime-soft);color:var(--olive);box-shadow:inset 0 0 0 1px #DDEBC6}
+
+/* кейсы */
+.quiz{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);border:1px solid rgba(227,230,222,.7);padding:32px 34px;margin:22px 0}
+.qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.qnum{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--green-ink);text-transform:uppercase}
+.qdots{display:flex;gap:6px}
+.qdots i{width:22px;height:5px;border-radius:5px;background:var(--line)}
+.qdots i.on{background:var(--green)}
+.quiz .q{font-size:17px;font-weight:600;line-height:1.6;color:var(--ink);margin-bottom:22px}
+.quiz button{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;width:100%;text-align:left;font-family:inherit;font-size:15px;line-height:1.55;padding:15px 18px 15px 16px;margin-bottom:10px;cursor:pointer;background:var(--bg);border:1.5px solid transparent;border-radius:16px;color:var(--ink);transition:background .2s,border-color .2s,transform .15s}
+.quiz button::before{content:"";width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #C9D0C6;font-weight:700;font-size:13px;line-height:1;color:#fff;box-sizing:border-box;transition:.2s}
+.quiz button span{padding-top:1px}
+.quiz button:hover:not(:disabled){background:#fff;border-color:var(--mint-2)}
+.quiz button:hover:not(:disabled)::before{border-color:var(--green);box-shadow:0 0 0 4px var(--mint)}
+.quiz button:active:not(:disabled){transform:scale(.99)}
+.quiz button:disabled{cursor:default;opacity:.55}
+.quiz button.ok{background:var(--mint);border-color:#9ED5B2;opacity:1}
+.quiz button.ok::before{content:"✓";background:var(--green);border-color:var(--green)}
+.quiz button.no{background:var(--red-soft);border-color:var(--red-line);opacity:1}
+.quiz button.no::before{content:"✕";background:var(--red-ink);border-color:var(--red-ink)}
+.fb{display:none;font-size:14.5px;line-height:1.65;border-radius:14px;padding:14px 18px;margin:2px 0 12px}
+.fb.show{display:block;animation:fbIn .35s ease}
+@keyframes fbIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.fb.ok{background:#F3FAF5;color:#1E4A2E;border:1px solid var(--mint-2)}
+.fb.no{background:#FFF7F6;color:#6E241C;border:1px solid var(--red-line)}
+
+/* подвал */
+footer{padding:80px 28px 64px;text-align:center;color:var(--muted);font-size:13.5px}
+footer p{color:var(--muted);margin:0}
+
+/* лайтбокс */
+#lb{position:fixed;inset:0;background:rgba(246,246,243,.94);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:32px}
+#lb.open{display:flex;animation:fbIn .25s ease}
+#lb img{max-width:96%;max-height:94%;border-radius:14px;box-shadow:var(--shadow-lg);background:#fff}
+
+/* появление при прокрутке */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .terr .blob{animation:none}
 }
-/* Курс поверх страницы */
+
+@media(max-width:960px){
+  .hero{padding:56px 22px 130px}
+  .hero-inner{grid-template-columns:minmax(0,1fr);gap:28px}
+  .terr{max-width:340px;order:-1}
+  .learn ol,.decisions{grid-template-columns:1fr}
+  .learn-card{padding:28px 24px}
+  .h24{grid-template-columns:1fr;gap:20px;padding:28px 24px}
+}
+@media(max-width:640px){
+  body{font-size:16.5px}
+  .hero h1{font-size:clamp(28px,8.4vw,40px)}
+  .hero h1 .hl{white-space:normal}
+  .topbar-inner{gap:18px;padding:0 18px}
+  .wrap,.wide,.learn{padding:0 18px}
+  section{padding-top:72px}
+  .quiz{padding:24px 20px}
+  .note{grid-template-columns:1fr;gap:12px}
+}
+
+/* курс поверх страницы */
 #courseOverlay{position:fixed;inset:0;z-index:2000;background:#07120C;display:none}
 #courseOverlay iframe{width:100%;height:100%;border:0;display:block}
 body.course-open{overflow:hidden}
@@ -154,248 +321,335 @@ body.course-open #courseOverlay{display:block}
 <header class="topbar">
   <div class="topbar-inner">
     <img class="topbar-logo" src="assets/img/veza-logo.png" alt="ВЕЗА">
-    <a class="tab-link active" href="index.html">Задание 1. Лонгрид по 1С:CRM</a>
-    <a class="tab-link" href="2_Urok_Kontur_Focus.docx" download>Задание 2. Урок по Контур.Фокусу</a>
-    <a class="tab-link" id="tabCourse" href="3_Berejlivoe_Proizvodstvo.html">Задание 3. Бережливое производство</a>
+    <nav class="tabs">
+      <a class="tab-link active" href="index.html">Задание 1. Лонгрид по 1С:CRM</a>
+      <a class="tab-link" href="2_Urok_Kontur_Focus.docx" download>Задание 2. Урок по Контур.Фокусу</a>
+      <a class="tab-link" id="tabCourse" href="3_Berejlivoe_Proizvodstvo.html">Задание 3. Бережливое производство</a>
+    </nav>
   </div>
 </header>
-<section class="hero" style="padding-top:64px">
+
+<main>
+<section class="hero" style="padding-top:84px">
   <div class="hero-inner">
-    <h1>Как работать на пересекаемых территориях в CRM</h1>
-    <p>Филиалы ВЕЗА работают по всей стране, а строительный рынок не знает границ. Заказчик из вашего региона может строить объект в Москве, заказывать проект в Краснодаре, а вентиляцию закупать через подрядчика из соседней области.</p>
-    <p>В таких сделках интересы разных отделов продаж пересекаются. Чтобы менеджеры не путались, не мешали друг другу и быстро договаривались с коллегами из других филиалов, в CRM работает правило пересекаемых территорий.</p>
+    <div class="rv">
+      <h1>Как работать на <span class="hl">пересекаемых</span> территориях в CRM</h1>
+      <p>Филиалы ВЕЗА работают по всей стране, а строительный рынок не знает границ. Заказчик из вашего региона может строить объект в Москве, заказывать проект в Краснодаре, а вентиляцию закупать через подрядчика из соседней области.</p>
+      <p>В таких сделках интересы разных отделов продаж пересекаются. Чтобы менеджеры не путались, не мешали друг другу и быстро договаривались с коллегами из других филиалов, в CRM работает правило пересекаемых территорий.</p>
+    </div>
+    <svg class="terr rv" viewBox="0 0 480 440" role="img" aria-label="Схема: территория объекта, контрагент и проектный институт пересекаются в проекте">
+      <defs>
+        <radialGradient id="ga" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C9EBD5"/><stop offset="1" stop-color="#8FD3A9"/></radialGradient>
+        <radialGradient id="gb" cx="60%" cy="35%" r="70%"><stop offset="0" stop-color="#E4F3C8"/><stop offset="1" stop-color="#BCDF86"/></radialGradient>
+        <radialGradient id="gc" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#FFE9C2"/><stop offset="1" stop-color="#FCCB79"/></radialGradient>
+      </defs>
+      <g style="mix-blend-mode:multiply">
+        <circle class="blob b1" cx="178" cy="168" r="128" fill="url(#ga)" fill-opacity=".85"/>
+        <circle class="blob b2" cx="302" cy="168" r="128" fill="url(#gb)" fill-opacity=".85"/>
+        <circle class="blob b3" cx="240" cy="276" r="128" fill="url(#gc)" fill-opacity=".8"/>
+      </g>
+      <g fill="none" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round">
+        <circle cx="178" cy="168" r="128" stroke="#009247" stroke-opacity=".55"/>
+        <circle cx="302" cy="168" r="128" stroke="#5E9A16" stroke-opacity=".6"/>
+        <circle cx="240" cy="276" r="128" stroke="#D98700" stroke-opacity=".6"/>
+      </g>
+      <g font-family="Montserrat,sans-serif" font-weight="700" font-size="14" fill="#164A2C" text-anchor="middle">
+        <text x="112" y="150">Территория</text><text x="112" y="168">объекта</text>
+        <text x="368" y="159">Контрагент</text>
+        <text x="240" y="340">Проектный</text><text x="240" y="358">институт</text>
+      </g>
+      <g transform="translate(240 206)">
+        <circle r="34" fill="#fff"/>
+        <circle r="34" fill="none" stroke="#009247" stroke-width="2"/>
+        <path d="M0-15c-6.6 0-12 5.1-12 11.5C-12 5 0 16 0 16S12 5 12-3.5C12-9.9 6.6-15 0-15z" fill="#009247"/>
+        <circle cy="-3.5" r="4.4" fill="#fff"/>
+      </g>
+      <text x="240" y="262" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#0A6A36" text-anchor="middle" letter-spacing="1">ПРОЕКТ</text>
+      <g fill="#164A2C" fill-opacity=".35">
+        <circle cx="96" cy="230" r="3"/><circle cx="392" cy="92" r="3"/><circle cx="410" cy="250" r="3"/><circle cx="70" cy="70" r="2.5"/><circle cx="350" cy="380" r="2.5"/>
+      </g>
+    </svg>
   </div>
 </section>
 
-<div class="learn">
-  <h3>Как читать карточку проекта</h3>
-  <p>После прочтения вы с первого взгляда определите правильный маршрут сделки, чтобы не терять время на лишние согласования.</p>
-  <ol>
-    <li><strong>Вести клиента самостоятельно</strong>, если все участники относятся к вашему региону.</li>
-    <li><strong>Запускать «Запрос пересекаемое»</strong>, когда объект или контрагент закреплены за другим филиалом.</li>
-    <li><strong>Передавать задачи коллегам через обычное поручение</strong>, если на вашей территории работает чужой филиал проектного института.</li>
-  </ol>
+<div class="learn rv">
+  <div class="learn-card">
+    <div class="learn-head">
+      <h2>Как читать карточку проекта</h2>
+      <p>После прочтения вы с первого взгляда определите правильный маршрут сделки, чтобы не терять время на лишние согласования.</p>
+    </div>
+    <ol>
+      <li><strong>Вести клиента самостоятельно</strong>, если все участники относятся к вашему региону.</li>
+      <li><strong>Запускать «Запрос пересекаемое»</strong>, когда объект или контрагент закреплены за другим филиалом.</li>
+      <li><strong>Передавать задачи коллегам через обычное поручение</strong>, если на вашей территории работает чужой филиал проектного института.</li>
+    </ol>
+  </div>
 </div>
 
+<nav class="toc" aria-label="Содержание">
+  <div class="toc-title">Содержание</div>
+  <a href="#s1">Что такое пересекаемый проект</a>
+  <a href="#s2">Как оформлять сделки</a>
+  <a href="#s3">Правило 24 часов</a>
+  <a href="#s4">Кнопка «Перенаправить»</a>
+  <a href="#s5">Памятка</a>
+  <a href="#s6">Проверьте себя</a>
+</nav>
+
+<div class="page">
 <section id="s1">
 <div class="wrap">
-<h2>Что такое пересекаемый проект и когда запрос не нужен</h2>
-<p class="lede">В каких случаях проект считается пересекаемым, а когда согласование не требуется</p>
-<p>Представьте, что вы работаете менеджером в отделе продаж «ВЕЗА-Нижний Новгород». К вам обратился местный клиент. Он строит складской комплекс в Нижегородской области, а рабочую документацию по вентиляции готовит нижегородский проектный институт. Возникает вопрос, нужно ли вам согласовывать такую сделку с другими филиалами. В этой ситуации никакие согласования не требуются.</p>
-<div class="tip">
-  Проект признаётся пересекаемым только в том случае, когда хотя бы один из его параметров (Территория ОП или Контрагент ОП) отличается от подразделения, регистрирующего этот проект.
-</div>
-<p>Если отдел продаж работает по заявке своего контрагента, а сам строительный объект и проектная организация находятся на территории вашего подразделения, создавать запросы и поручения по пересекаемым территориям не нужно. Вы просто ведёте сделку самостоятельно без лишних согласований.</p>
-
-<h3>Порядок действий в зависимости от участников проекта</h3>
+  <div class="sec-head rv">
+    <div class="sec-num">01</div>
+    <h2>Что такое пересекаемый проект и когда запрос не нужен</h2>
+    <p class="lede">В каких случаях проект считается пересекаемым, а когда согласование не требуется</p>
+  </div>
+  <p>Представьте, что вы работаете менеджером в отделе продаж «ВЕЗА-Нижний Новгород». К вам обратился местный клиент. Он строит складской комплекс в Нижегородской области, а рабочую документацию по вентиляции готовит нижегородский проектный институт. Возникает вопрос, нужно ли вам согласовывать такую сделку с другими филиалами. В этой ситуации никакие согласования не требуются.</p>
+  <div class="note key rv">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 17l.9-5.4L4.2 7.7l5.4-.8z"/></svg></div>
+    <p>Проект признаётся пересекаемым только в том случае, когда хотя бы один из его параметров (Территория ОП или Контрагент ОП) отличается от подразделения, регистрирующего этот проект.</p>
+  </div>
+  <p>Если отдел продаж работает по заявке своего контрагента, а сам строительный объект и проектная организация находятся на территории вашего подразделения, создавать запросы и поручения по пересекаемым территориям не нужно. Вы просто ведёте сделку самостоятельно без лишних согласований.</p>
+  <h3>Порядок действий в зависимости от участников проекта</h3>
 </div>
 <div class="wide">
-<div class="decisions">
-  <div class="decision g">
-    <div class="tag">🟢 Запрос не нужен</div>
-    <p><strong>Ситуация.</strong> Объект, заказчик и проектировщик относятся к вашему отделу продаж.</p>
-    <p><strong>Ваши действия.</strong> Заполняйте карточку проекта и спокойно ведёте сделку сами.</p>
+  <div class="decisions">
+    <div class="decision g rv">
+      <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div class="tag"><i>Свой регион</i>Запрос не нужен</div>
+      <dl>
+        <dt>Ситуация</dt><dd>Объект, заказчик и проектировщик относятся к вашему отделу продаж.</dd>
+        <dt>Ваши действия</dt><dd>Заполняйте карточку проекта и спокойно ведите сделку сами.</dd>
+      </dl>
+    </div>
+    <div class="decision a rv">
+      <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
+      <div class="tag"><i>Чужая территория</i>«Запрос пересекаемое»</div>
+      <dl>
+        <dt>Ситуация</dt><dd>Объект строится в чужом регионе или клиент закреплён за другим филиалом.</dd>
+        <dt>Ваши действия</dt><dd>Откройте карточку проекта и нажмите кнопку «Запрос пересекаемое», чтобы согласовать работу с коллегами.</dd>
+      </dl>
+    </div>
+    <div class="decision b rv">
+      <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div>
+      <div class="tag"><i>Чужой проектировщик</i>Обычное Поручение</div>
+      <dl>
+        <dt>Ситуация</dt><dd>Объект на вашей территории и вы ведёте проект, но проектировщик закреплён за другим отделом.</dd>
+        <dt>Ваши действия</dt><dd>Укажите проектировщика в карточке и поставьте обычное Поручение менеджеру, который за него отвечает.</dd>
+      </dl>
+    </div>
   </div>
-  <div class="decision a">
-    <div class="tag">🟠 «Запрос пересекаемое»</div>
-    <p><strong>Ситуация.</strong> Объект строится в чужом регионе или клиент закреплён за другим филиалом.</p>
-    <p><strong>Ваши действия.</strong> Откройте карточку проекта и нажмите кнопку «Запрос пересекаемое», чтобы согласовать работу с коллегами.</p>
-  </div>
-  <div class="decision b">
-    <div class="tag">🔵 Обычное Поручение</div>
-    <p><strong>Ситуация.</strong> Объект на вашей территории и вы ведёте проект, но проектировщик закреплён за другим отделом.</p>
-    <p><strong>Ваши действия.</strong> Укажите проектировщика в карточке и поставьте обычное Поручение менеджеру, который за него отвечает.</p>
-  </div>
-</div>
 </div>
 <div class="wrap">
-<div class="tip">
-  <strong>🔍 Как быстро найти нужные проекты в базе</strong>
-  В разделе «Проекты» на левой панели есть быстрые фильтры «Только мои», «Где участвую», «Пересекаемые» и «Мой регион». А чтобы сразу увидеть сделки других филиалов, просто поставьте галочку «Отображать только объекты, заведённые на других территориях».
-</div>
+  <div class="note tip rv">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+    <div><b>Как быстро найти нужные проекты в базе</b><p>В разделе «Проекты» на левой панели есть быстрые фильтры «Только мои», «Где участвую», «Пересекаемые» и «Мой регион». А чтобы сразу увидеть сделки других филиалов, просто поставьте галочку «Отображать только объекты, заведённые на других территориях».</p></div>
+  </div>
 </div>
 <div class="wide">
-<figure class="shot">
-  <img src="assets/img/screen4b_filter.png?v=2" alt="Раздел Проекты с фильтром по чужим территориям">
-  <figcaption>На левой панели раздела «Проекты» используйте переключатели «Где участвую» и «Пересекаемые», чтобы быстро отфильтровать нужные сделки в общей базе.</figcaption>
-</figure>
+  <figure class="shot rv">
+    <div class="shot-frame"><img src="assets/img/screen4b_filter.png?v=2" alt="Раздел Проекты с фильтром по чужим территориям" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
+    <figcaption><span>Рис. 1</span>На левой панели раздела «Проекты» используйте переключатели «Где участвую» и «Пересекаемые», чтобы быстро отфильтровать нужные сделки в общей базе.</figcaption>
+  </figure>
 </div>
 </section>
 
 <section id="s2">
 <div class="wrap">
-<h2>Как оформлять сделки в 1С:CRM</h2>
-<p>Посмотрим на конкретных сделках, как правильно оформить карточку проекта в каждой ситуации. Вы увидите весь путь от проверки участников до финального статуса согласования.</p>
+  <div class="sec-head rv">
+    <div class="sec-num">02</div>
+    <h2>Как оформлять сделки в 1С:CRM</h2>
+  </div>
+  <p>Посмотрим на конкретных сделках, как правильно оформить карточку проекта в каждой ситуации. Вы увидите весь путь от проверки участников до финального статуса согласования.</p>
 
-<h3>Сценарий 1. Объект расположен на территории чужого филиала</h3>
-<p>Менеджер из Нижнего Новгорода Дмитрий Смирнов открывает проект «Бизнес-центр г. Москва, Ленинский пр-т, д. 33» (номер 26П-10845-ОПР). Этот объект закреплён за филиалом «ВЕЗА-Москва».</p>
-<p>Поскольку территория чужая, в карточке стоит статус доступа <strong>«Никто»</strong>, а все поля подсвечены серым. Дмитрий видит данные по проекту, но система не даёт ему редактировать участников сделки.</p>
+  <div class="scn rv"><div class="scn-n">Сценарий 1</div><h3>Объект расположен на территории чужого филиала</h3></div>
+  <p>Менеджер из Нижнего Новгорода Дмитрий Смирнов открывает проект «Бизнес-центр г. Москва, Ленинский пр-т, д. 33» (номер 26П-10845-ОПР). Этот объект закреплён за филиалом «ВЕЗА-Москва».</p>
+  <p>Поскольку территория чужая, в карточке стоит статус доступа <strong>«Никто»</strong>, а все поля подсвечены серым. Дмитрий видит данные по проекту, но система не даёт ему редактировать участников сделки.</p>
 </div>
 <div class="wide">
-<figure class="shot">
-  <img src="assets/img/screen1.png?v=2" alt="Карточка чужого проекта с видом доступа Никто">
-  <figcaption>Чтобы запустить согласование и открыть доступ к редактированию, нажмите кнопку «Запрос пересекаемое» на верхней панели карточки.</figcaption>
-</figure>
+  <figure class="shot rv">
+    <div class="shot-frame"><img src="assets/img/screen1.png?v=2" alt="Карточка чужого проекта с видом доступа Никто" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
+    <figcaption><span>Рис. 2</span>Чтобы запустить согласование и открыть доступ к редактированию, нажмите кнопку «Запрос пересекаемое» на верхней панели карточки.</figcaption>
+  </figure>
 </div>
 <div class="wrap">
-<p>Чтобы запросить доступ к проекту «ВЕЗА-Москва», выполните пять простых шагов в карточке сделки.</p>
-<ol>
-  <li><strong>Откройте карточку и нажмите кнопку «Запрос пересекаемое».</strong> Она находится на верхней панели рядом с кнопками отправки бренд-менеджеру и в ДО. Если проекта ещё нет в базе, сначала зарегистрируйте его.</li>
-  <li><strong>Проверьте автозаполнение.</strong> В открывшейся форме «Запросы по пересекаемым объектам» система сама подставит название проекта и территорию «ВЕЗА-Москва».</li>
-  <li><strong>Укажите контрагента и его роль.</strong> В поле «Запрос от контрагента» выберите организацию «ВПМ ООО», а в поле роли укажите «Генеральный подрядчик».</li>
-  <li><strong>Заполните данные по проектировщику.</strong> В поле «Проектный институт» укажите организацию или выберите «НЕИЗВЕСТНЫЙ ПРОЕКТИРОВЩИК», если данных пока нет. Ниже выберите филиал института (в нашем примере это «КРД» в Краснодаре). Если сведений нет, укажите «нет проектного института», «переподбор» или «неизвестно».</li>
-  <li><strong>Выберите получателей, цель запроса и отправьте форму.</strong> Укажите исполнителя из московского отдела продаж и ответственного владельца территории. Отметьте галочками нужный вид запроса (первичный запрос на КП с наценкой, вторичный запрос на заказ покупателя с бланк-заказами, согласование работы по объекту или с контрагентом), добавьте комментарий и нажмите <strong>«Стартовать и закрыть»</strong>. Задача сразу уйдёт куратору проекта.</li>
-</ol>
+  <p style="margin-top:34px">Чтобы запросить доступ к проекту «ВЕЗА-Москва», выполните пять простых шагов в карточке сделки.</p>
+  <ol class="steps">
+    <li><strong>Откройте карточку и нажмите кнопку «Запрос пересекаемое».</strong> Она находится на верхней панели рядом с кнопками отправки бренд-менеджеру и в ДО. Если проекта ещё нет в базе, сначала зарегистрируйте его.</li>
+    <li><strong>Проверьте автозаполнение.</strong> В открывшейся форме «Запросы по пересекаемым объектам» система сама подставит название проекта и территорию «ВЕЗА-Москва».</li>
+    <li><strong>Укажите контрагента и его роль.</strong> В поле «Запрос от контрагента» выберите организацию «ВПМ ООО», а в поле роли укажите «Генеральный подрядчик».</li>
+    <li><strong>Заполните данные по проектировщику.</strong> В поле «Проектный институт» укажите организацию или выберите «НЕИЗВЕСТНЫЙ ПРОЕКТИРОВЩИК», если данных пока нет. Ниже выберите филиал института (в нашем примере это «КРД» в Краснодаре). Если сведений нет, укажите «нет проектного института», «переподбор» или «неизвестно».</li>
+    <li><strong>Выберите получателей, цель запроса и отправьте форму.</strong> Укажите исполнителя из московского отдела продаж и ответственного владельца территории. Отметьте галочками нужный вид запроса (первичный запрос на КП с наценкой, вторичный запрос на заказ покупателя с бланк-заказами, согласование работы по объекту или с контрагентом), добавьте комментарий и нажмите «Стартовать и закрыть». Задача сразу уйдёт куратору проекта.</li>
+  </ol>
 </div>
 <div class="wide">
-<figure class="shot">
-  <img src="assets/img/screen2.png?v=2" alt="Форма Запросы по пересекаемым объектам">
-  <figcaption>В открывшейся форме «Запросы по пересекаемым объектам» менеджер заполняет обязательные поля и нажимает кнопку «Стартовать и закрыть».</figcaption>
-</figure>
+  <figure class="shot rv">
+    <div class="shot-frame"><img src="assets/img/screen2.png?v=2" alt="Форма Запросы по пересекаемым объектам" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
+    <figcaption><span>Рис. 3</span>В открывшейся форме «Запросы по пересекаемым объектам» менеджер заполняет обязательные поля и нажимает кнопку «Стартовать и закрыть».</figcaption>
+  </figure>
 </div>
 <div class="wrap">
-<p>Как только владелец территории согласует запрос, система автоматически добавит вас в рабочую группу. Статус доступа в карточке сменится с <strong>«Никто»</strong> на <strong>«Ответственный»</strong>, серые поля разблокируются, и вы сможете внести в сделку своих участников.</p>
+  <p style="margin-top:34px">Как только владелец территории согласует запрос, система автоматически добавит вас в рабочую группу. Статус доступа в карточке сменится с <strong>«Никто»</strong> на <strong>«Ответственный»</strong>, серые поля разблокируются, и вы сможете внести в сделку своих участников.</p>
 </div>
 <div class="wide">
-<figure class="shot">
-  <img src="assets/img/screen3.png?v=2" alt="Карточка проекта после согласования">
-  <figcaption>После согласования карточки проекта вид доступа меняется на значение «Ответственный», а поля карточки открываются для редактирования.</figcaption>
-</figure>
-<details class="video-accordion">
-  <summary>🎬 Посмотреть весь процесс в 1С:CRM</summary>
-  <div class="vbody"><video controls preload="metadata"><source src="assets/video/video1_territoriya.mp4" type="video/mp4"></video></div>
-</details>
-</div>
-
-<div class="wrap">
-<h3>Сценарий 2. Контрагент закреплён за другим подразделением</h3>
-<p>Представим другую ситуацию по тому же проекту «Бизнес-центр г. Москва» (26П-10845-ОПР). Вам нужно провести сделку через компанию «ПРАЙМБИОМЕД ООО» в роли покупателя, но этот клиент закреплён за другим отделом продаж.</p>
-<p>Чтобы согласовать работу с чужим контрагентом, сделайте четыре шага.</p>
-<ol>
-  <li><strong>Откройте карточку проекта и запустите запрос.</strong> Нажмите кнопку <strong>«Запрос пересекаемое»</strong> на верхней панели.</li>
-  <li><strong>Укажите контрагента и его роль.</strong> В поле «Запрос от контрагента» выберите «ПРАЙМБИОМЕД ООО», а в поле роли укажите <strong>«Покупатель»</strong>.</li>
-  <li><strong>Заполните блок проектного института.</strong> Если проектировщик в этом запросе не участвует, выберите в полях значения <strong>«НЕИЗВЕСТНЫЙ ПРОЕКТИРОВЩИК»</strong> и <strong>«Нет проектного института / переподбор неизвестно»</strong>.</li>
-  <li><strong>Выберите цель запроса и отправьте задачу.</strong> Поставьте галочку <strong>«Согласование работы с контрагентом»</strong>, укажите исполнителя (ответственного за этого клиента) и нажмите <strong>«Стартовать и закрыть»</strong>.</li>
-</ol>
-<p><strong>Что происходит в системе после согласования</strong></p>
-<p>Итог здесь отличается от первого сценария. Вместо простого открытия доступа к полям объекта 1С:CRM фиксирует официальное разрешение на вкладке <strong>«Резолюции»</strong> в карточке проекта. Там сохраняется ваша просьба разрешить разовую продажу и ответное согласие менеджера, за которым закреплён контрагент.</p>
-</div>
-<div class="wide">
-<figure class="shot">
-  <img src="assets/img/screen4.png?v=2" alt="Вкладка Резолюции">
-  <figcaption>На вкладке «Резолюции» в карточке проекта ответственный менеджер оставляет отметку «Разовую продажу согласовываю».</figcaption>
-</figure>
-<details class="video-accordion">
-  <summary>🎬 Посмотреть весь процесс в 1С:CRM</summary>
-  <div class="vbody"><video controls preload="metadata"><source src="assets/video/video2_kontragent.mp4" type="video/mp4"></video></div>
-</details>
-</div>
-<div class="wrap">
-<div class="warn">
-  <strong>Когда нужно дополнительно сменить ответственного</strong>
-  Если вы договорились о постоянной работе с клиентом или покупатель прислал реквизиты другого региона, не останавливайтесь на получении резолюции. Направьте из карточки проекта обычное Поручение куратору ОП, чтобы он обновил ответственного в карточке контрагента.
-</div>
-<div class="warn">
-  <strong>Если постоянный клиент автоматически привязался к чужому филиалу</strong>
-  Бывает, что вы давно работаете с клиентом на постоянной основе, но CRM автоматически привязывает его к другому филиалу по КПП и юридическому адресу. Нажимать кнопку «Запрос пересекаемое» здесь не нужно. Просто прикрепите скан прежнего согласования в раздел файлов карточки контрагента и оттуда же отправьте Поручение куратору ОП, чтобы сменить ответственного и территорию.
+  <figure class="shot rv">
+    <div class="shot-frame"><img src="assets/img/screen3.png?v=2" alt="Карточка проекта после согласования" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
+    <figcaption><span>Рис. 4</span>После согласования карточки проекта вид доступа меняется на значение «Ответственный», а поля карточки открываются для редактирования.</figcaption>
+  </figure>
+  <details class="video rv">
+    <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 1</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <div class="vbody"><video controls preload="metadata"><source src="assets/video/video1_territoriya.mp4" type="video/mp4"></video></div>
+  </details>
 </div>
 
-<h3>Сценарий 3. Объект находится на своей территории, но филиал проектного института относится к чужому ОП</h3>
-<p>Разберём третью ситуацию. Менеджер Маргарита Михайлова ведёт проект «Тест 10» (26П-6890-ИТ) в Нижегородской области. Территория относится к её подразделению «ВЕЗА-Нижний Новгород», а куратором проекта выступает коллега Дмитрий Смирнов. Но выбранный проектный институт закреплён за менеджером из другого филиала, и у него нужно запросить коммерческое предложение и бланк-заказы.</p>
-<p>Так как сам строительный объект находится на вашей территории и доступ к карточке уже открыт, создавать запрос по пересекаемым территориям не нужно. Достаточно сделать три шага.</p>
-<ol>
-  <li><strong>Укажите проектировщика в карточке проекта.</strong> Откройте свой проект и выберите нужную проектную организацию в поле «Проектировщик» из справочника контрагентов.</li>
-  <li><strong>Создайте обычное Поручение.</strong> Прямо из карточки проекта или через «Личную доску» оформите Поручение на имя ответственного менеджера, который указан в карточке этого проектировщика.</li>
-  <li><strong>Опишите задачу и отправьте её в работу.</strong> В тексте поручения попросите подготовить КП и бланк-заказы, укажите срок выполнения и нажмите <strong>«Стартовать и закрыть»</strong>.</li>
-</ol>
-<p><strong>Как строится дальнейшая работа</strong></p>
-<p>После постановки задачи куратор проекта и ответственный за проектировщика ведут сделку совместно. Такой порядок помогает быстро согласовать расчёты с коллегами из другого филиала и не упустить заказ.</p>
+<div class="wrap">
+  <div class="scn rv"><div class="scn-n">Сценарий 2</div><h3>Контрагент закреплён за другим подразделением</h3></div>
+  <p>Представим другую ситуацию по тому же проекту «Бизнес-центр г. Москва» (26П-10845-ОПР). Вам нужно провести сделку через компанию «ПРАЙМБИОМЕД ООО» в роли покупателя, но этот клиент закреплён за другим отделом продаж.</p>
+  <p>Чтобы согласовать работу с чужим контрагентом, сделайте четыре шага.</p>
+  <ol class="steps">
+    <li><strong>Откройте карточку проекта и запустите запрос.</strong> Нажмите кнопку «Запрос пересекаемое» на верхней панели.</li>
+    <li><strong>Укажите контрагента и его роль.</strong> В поле «Запрос от контрагента» выберите «ПРАЙМБИОМЕД ООО», а в поле роли укажите «Покупатель».</li>
+    <li><strong>Заполните блок проектного института.</strong> Если проектировщик в этом запросе не участвует, выберите в полях значения «НЕИЗВЕСТНЫЙ ПРОЕКТИРОВЩИК» и «Нет проектного института / переподбор неизвестно».</li>
+    <li><strong>Выберите цель запроса и отправьте задачу.</strong> Поставьте галочку «Согласование работы с контрагентом», укажите исполнителя (ответственного за этого клиента) и нажмите «Стартовать и закрыть».</li>
+  </ol>
+  <p class="sub">Что происходит в системе после согласования</p>
+  <p>Итог здесь отличается от первого сценария. Вместо простого открытия доступа к полям объекта 1С:CRM фиксирует официальное разрешение на вкладке <strong>«Резолюции»</strong> в карточке проекта. Там сохраняется ваша просьба разрешить разовую продажу и ответное согласие менеджера, за которым закреплён контрагент.</p>
 </div>
 <div class="wide">
-<figure class="shot">
-  <img src="assets/img/screen5.png?v=2" alt="Постановка поручения проектировщику">
-  <figcaption>Если объект на вашей территории, а проектный институт закреплён за другим филиалом, просто поставьте обычное <strong>Поручение</strong> ответственному за проектировщика с просьбой подготовить КП.</figcaption>
-</figure>
-<details class="video-accordion">
-  <summary>🎬 Посмотреть весь процесс в 1С:CRM</summary>
-  <div class="vbody"><video controls preload="metadata"><source src="assets/video/video3_pi.mp4" type="video/mp4"></video></div>
-</details>
+  <figure class="shot rv">
+    <div class="shot-frame"><img src="assets/img/screen4.png?v=2" alt="Вкладка Резолюции" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
+    <figcaption><span>Рис. 5</span>На вкладке «Резолюции» в карточке проекта ответственный менеджер оставляет отметку «Разовую продажу согласовываю».</figcaption>
+  </figure>
+  <details class="video rv">
+    <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 2</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <div class="vbody"><video controls preload="metadata"><source src="assets/video/video2_kontragent.mp4" type="video/mp4"></video></div>
+  </details>
+</div>
+<div class="wrap">
+  <div class="note warn rv" style="margin-top:34px">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+    <div><b>Когда нужно дополнительно сменить ответственного</b><p>Если вы договорились о постоянной работе с клиентом или покупатель прислал реквизиты другого региона, не останавливайтесь на получении резолюции. Направьте из карточки проекта обычное Поручение куратору ОП, чтобы он обновил ответственного в карточке контрагента.</p></div>
+  </div>
+  <div class="note warn rv">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5"/></svg></div>
+    <div><b>Если постоянный клиент автоматически привязался к чужому филиалу</b><p>Бывает, что вы давно работаете с клиентом на постоянной основе, но CRM автоматически привязывает его к другому филиалу по КПП и юридическому адресу. Нажимать кнопку «Запрос пересекаемое» здесь не нужно. Просто прикрепите скан прежнего согласования в раздел файлов карточки контрагента и оттуда же отправьте Поручение куратору ОП, чтобы сменить ответственного и территорию.</p></div>
+  </div>
+
+  <div class="scn rv"><div class="scn-n">Сценарий 3</div><h3>Объект находится на своей территории, но филиал проектного института относится к чужому ОП</h3></div>
+  <p>Разберём третью ситуацию. Менеджер Маргарита Михайлова ведёт проект «Тест 10» (26П-6890-ИТ) в Нижегородской области. Территория относится к её подразделению «ВЕЗА-Нижний Новгород», а куратором проекта выступает коллега Дмитрий Смирнов. Но выбранный проектный институт закреплён за менеджером из другого филиала, и у него нужно запросить коммерческое предложение и бланк-заказы.</p>
+  <p>Так как сам строительный объект находится на вашей территории и доступ к карточке уже открыт, создавать запрос по пересекаемым территориям не нужно. Достаточно сделать три шага.</p>
+  <ol class="steps">
+    <li><strong>Укажите проектировщика в карточке проекта.</strong> Откройте свой проект и выберите нужную проектную организацию в поле «Проектировщик» из справочника контрагентов.</li>
+    <li><strong>Создайте обычное Поручение.</strong> Прямо из карточки проекта или через «Личную доску» оформите Поручение на имя ответственного менеджера, который указан в карточке этого проектировщика.</li>
+    <li><strong>Опишите задачу и отправьте её в работу.</strong> В тексте поручения попросите подготовить КП и бланк-заказы, укажите срок выполнения и нажмите «Стартовать и закрыть».</li>
+  </ol>
+  <p class="sub">Как строится дальнейшая работа</p>
+  <p>После постановки задачи куратор проекта и ответственный за проектировщика ведут сделку совместно. Такой порядок помогает быстро согласовать расчёты с коллегами из другого филиала и не упустить заказ.</p>
+</div>
+<div class="wide">
+  <figure class="shot rv">
+    <div class="shot-frame"><img src="assets/img/screen5.png?v=2" alt="Постановка поручения проектировщику" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
+    <figcaption><span>Рис. 6</span>Если объект на вашей территории, а проектный институт закреплён за другим филиалом, просто поставьте обычное Поручение ответственному за проектировщика с просьбой подготовить КП.</figcaption>
+  </figure>
+  <details class="video rv">
+    <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 3</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <div class="vbody"><video controls preload="metadata"><source src="assets/video/video3_pi.mp4" type="video/mp4"></video></div>
+  </details>
 </div>
 </section>
 
 <section id="s3">
 <div class="wrap">
-<h2>Этапы согласования запроса и правило 24 часов</h2>
-<p>После отправки любой запрос попадает на «Личную доску» с колонками «Обработать», «В работе», «Доработка», «Проверка», «Выполнено» и «Задачи от меня». По мере согласования задача проходит путь от создания и принятия в работу до проверки и финального закрытия.</p>
-<p>Итогом каждого запроса становится <strong>Резолюция</strong>. Она закрепляет проект или контрагента за нужным подразделением, разграничивает зоны ответственности между филиалами или фиксирует обоснованный отказ. Принятая резолюция обязательна для всех отделов продаж, и изменить её в одностороннем порядке нельзя.</p>
-<p>Многие менеджеры переживают, что коллега из другого региона затянет с ответом и сделка зависнет. Чтобы этого не произошло, в 1С:CRM работает автоматическое правило контроля сроков.</p>
-<div class="h24">
-  <h4>⏱️ Правило 24 часов</h4>
-  <p>Когда ответственный коллега не берет запрос в работу в течение 24 часов, затягивает ответ или тормозит процесс лишними требованиями, срабатывает автоматическое согласование. Система сама включит вас в рабочую группу проекта, откроет доступ к карточке и зафиксирует запись о том, что запрос одобрен автоматически из-за отсутствия ответа.</p>
-</div>
+  <div class="sec-head rv">
+    <div class="sec-num">03</div>
+    <h2>Этапы согласования запроса и правило 24 часов</h2>
+  </div>
+  <p>После отправки любой запрос попадает на «Личную доску» с колонками «Обработать», «В работе», «Доработка», «Проверка», «Выполнено» и «Задачи от меня». По мере согласования задача проходит путь от создания и принятия в работу до проверки и финального закрытия.</p>
+  <div class="flow rv" aria-hidden="true">
+    <span style="--dot:#4FC3E8">Обработать</span><span style="--dot:#E8453C">В работе</span><span style="--dot:#F89A00">Доработка</span><span style="--dot:#A98BE0">Проверка</span><span style="--dot:#009247">Выполнено</span><span style="--dot:#8A948D">Задачи от меня</span>
+  </div>
+  <p>Итогом каждого запроса становится <strong>Резолюция</strong>. Она закрепляет проект или контрагента за нужным подразделением, разграничивает зоны ответственности между филиалами или фиксирует обоснованный отказ. Принятая резолюция обязательна для всех отделов продаж, и изменить её в одностороннем порядке нельзя.</p>
+  <p>Многие менеджеры переживают, что коллега из другого региона затянет с ответом и сделка зависнет. Чтобы этого не произошло, в 1С:CRM работает автоматическое правило контроля сроков.</p>
+  <div class="h24 rv">
+    <div class="h24-dial">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#FBD9A0" stroke-width="8"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F89A00" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="0"/></svg>
+      <b><span>24<small>ЧАСА</small></span></b>
+    </div>
+    <div>
+      <h4>Правило 24 часов</h4>
+      <p>Когда ответственный коллега не берёт запрос в работу в течение 24 часов, затягивает ответ или тормозит процесс лишними требованиями, срабатывает автоматическое согласование. Система сама включит вас в рабочую группу проекта, откроет доступ к карточке и зафиксирует запись о том, что запрос одобрен автоматически из-за отсутствия ответа.</p>
+    </div>
+  </div>
 </div>
 <div class="wide">
-<figure class="shot">
-  <img src="assets/img/screen3b_kanban.png?v=2" alt="Личная доска канбан">
-  <figcaption>На «Личной доске» удобно отслеживать статус каждого отправленного запроса и видеть, на каком этапе согласования он сейчас находится.</figcaption>
-</figure>
+  <figure class="shot rv">
+    <div class="shot-frame"><img src="assets/img/screen3b_kanban.png?v=2" alt="Личная доска канбан" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
+    <figcaption><span>Рис. 7</span>На «Личной доске» удобно отслеживать статус каждого отправленного запроса и видеть, на каком этапе согласования он сейчас находится.</figcaption>
+  </figure>
 </div>
 </section>
 
 <section id="s4">
 <div class="wrap">
-<h2>Правила работы с кнопкой «Перенаправить»</h2>
-<p>На карточке задачи в разделе «Личная доска» есть три быстрые команды, и одна из них называется <strong>«Перенаправить»</strong>. Иногда менеджеры нажимают её по ошибке, чтобы вернуть задачу автору с уточняющим вопросом или комментарием.</p>
-<div class="danger">
-  <strong>⚠️ Важное правило при передаче задачи</strong>
-  Кнопка <strong>«Перенаправить»</strong> нужна только для того, чтобы передать запрос другому ответственному менеджеру. Возвращать через неё задачу автору или вести переписку нельзя, потому что это сбивает маршрут согласования в 1С и не дает оформить Резолюцию. Если вы действительно передаете задачу другому коллеге, сначала добавьте этого сотрудника в рабочую группу проекта.
-</div>
+  <div class="sec-head rv">
+    <div class="sec-num">04</div>
+    <h2>Правила работы с кнопкой «Перенаправить»</h2>
+  </div>
+  <p>На карточке задачи в разделе «Личная доска» есть три быстрые команды, и одна из них называется <strong>«Перенаправить»</strong>. Иногда менеджеры нажимают её по ошибке, чтобы вернуть задачу автору с уточняющим вопросом или комментарием.</p>
+  <div class="note danger rv">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+    <div><b>Важное правило при передаче задачи</b><p>Кнопка «Перенаправить» нужна только для того, чтобы передать запрос другому ответственному менеджеру. Возвращать через неё задачу автору или вести переписку нельзя, потому что это сбивает маршрут согласования в 1С и не даёт оформить Резолюцию. Если вы действительно передаёте задачу другому коллеге, сначала добавьте этого сотрудника в рабочую группу проекта.</p></div>
+  </div>
 </div>
 </section>
 
 <section id="s5">
 <div class="wrap">
-<h2>Памятка по работе с проектами в CRM</h2>
+  <div class="sec-head rv">
+    <div class="sec-num">05</div>
+    <h2>Памятка по работе с проектами в CRM</h2>
+  </div>
 </div>
 <div class="wide">
-<div class="tbl-wrap">
+<div class="tbl-wrap rv">
+<div class="tbl-scroll">
 <table class="cheat">
   <thead>
     <tr><th>Рабочая ситуация</th><th>Где находятся объект и участники</th><th>Что сделать в CRM</th><th>Какой результат вы получите</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Все участники в своём регионе</strong></td>
+      <td>Все участники в своём регионе</td>
       <td>Объект, контрагент и проектировщик относятся к вашему ОП</td>
       <td><span class="badge-c g">Ничего не запрашивать</span>, вести проект самостоятельно</td>
       <td>Полный доступ к редактированию карточки проекта сразу после создания</td>
     </tr>
     <tr>
-      <td><strong>Чужая территория объекта</strong></td>
+      <td>Чужая территория объекта</td>
       <td>Объект строится в регионе другого филиала (в карточке стоит доступ «Никто»)</td>
       <td><span class="badge-c a">Нажать «Запрос пересекаемое»</span> в карточке проекта</td>
       <td>Добавление в рабочую группу проекта и смена доступа на «Ответственный»</td>
     </tr>
     <tr>
-      <td><strong>Чужой контрагент или новые реквизиты</strong></td>
+      <td>Чужой контрагент или новые реквизиты</td>
       <td>Покупатель или подрядчик закреплён за другим ОП либо сменил реквизиты на другой регион</td>
       <td><span class="badge-c a">Отправить «Запрос пересекаемое»</span> по контрагенту, а после одобрения поставить <span class="badge-c b">Поручение куратору ОП</span> (при постоянной работе)</td>
       <td>Разрешение на вкладке «Резолюции» и смена ответственного в карточке контрагента</td>
     </tr>
     <tr>
-      <td><strong>Свой объект и чужой проектный институт</strong></td>
+      <td>Свой объект и чужой проектный институт</td>
       <td>Объект на вашей территории и вы куратор, но филиал проектного института относится к другому ОП</td>
       <td><span class="badge-c b">Указать организацию в поле «Проектировщик»</span> и поставить <span class="badge-c b">Поручение</span> ответственному за неё менеджеру</td>
       <td>Получение коммерческого предложения, бланк-заказов и условий от коллеги</td>
     </tr>
     <tr>
-      <td><strong>Постоянный клиент с чужим КПП</strong></td>
+      <td>Постоянный клиент с чужим КПП</td>
       <td>Сделки велись постоянно, но CRM автоматически привязала карточку к другому ОП по адресу</td>
       <td><span class="badge-c b">Прикрепить скан прежнего согласования</span> в файлы контрагента и поставить <span class="badge-c b">Поручение куратору ОП</span></td>
       <td>Перевод карточки контрагента на ваш филиал и смена ответственного менеджера</td>
     </tr>
     <tr>
-      <td><strong>Специальный или отраслевой объект</strong></td>
+      <td>Специальный или отраслевой объект</td>
       <td>Проект относится к контролируемому отраслевому направлению</td>
       <td><span class="badge-c a">Отправить «Запрос пересекаемое»</span> профильному куратору отрасли</td>
       <td>Согласование специальных условий работы по отраслевому объекту</td>
@@ -404,38 +658,43 @@ body.course-open #courseOverlay{display:block}
 </table>
 </div>
 </div>
+</div>
 </section>
 
 <section id="s6">
 <div class="wrap">
-<h2>Проведите три реальные сделки без единой ошибки</h2>
+  <div class="sec-head rv">
+    <div class="sec-num">06</div>
+    <h2>Проведите три реальные сделки без единой ошибки</h2>
+  </div>
 
-<div class="quiz">
-  <div class="qnum">Кейс 1 из 3</div>
-  <div class="q">Вы работаете менеджером в филиале «ВЕЗА-Нижний Новгород». Строительный объект находится в вашей области, и вы ведёте этот проект как куратор. Но раздел вентиляции проектирует филиал института, закреплённый за подразделением «ВЕЗА-Краснодар». Вам нужно получить от коллег КП и бланк-заказы. Как вы поступите в CRM?</div>
-  <button data-ok="0" data-fb="Ответ неверный. Объект находится на вашей территории, и вы уже выступаете Куратором проекта. Запрос пересекаемых территорий в этом случае не формируется.">Нажму кнопку «Запрос пересекаемое» на верхней панели карточки проекта.</button>
-  <button data-ok="1" data-fb="Абсолютно верно. Согласно пункту 5.4 регламента и Схеме 3, при работе на своей территории запрос КП и бланков у чужого филиала ПИ оформляется через обычное Поручение ответственному за Проектировщика.">Внесу организацию в поле «Проектировщик» и поставлю обычное Поручение ответственному за этот проектный институт.</button>
-  <button data-ok="0" data-fb="Ответ неверный. Кнопка «Перенаправить» применяется только для смены ответственного внутри уже запущенного запроса.">Перешлю карточку коллеге через кнопку «Перенаправить».</button>
-</div>
+  <div class="quiz rv">
+    <div class="qhead"><div class="qnum">Кейс 1 из 3</div><div class="qdots"><i class="on"></i><i></i><i></i></div></div>
+    <div class="q">Вы работаете менеджером в филиале «ВЕЗА-Нижний Новгород». Строительный объект находится в вашей области, и вы ведёте этот проект как куратор. Но раздел вентиляции проектирует филиал института, закреплённый за подразделением «ВЕЗА-Краснодар». Вам нужно получить от коллег КП и бланк-заказы. Как вы поступите в CRM?</div>
+    <button data-ok="0" data-fb="Ответ неверный. Объект находится на вашей территории, и вы уже выступаете Куратором проекта. Запрос пересекаемых территорий в этом случае не формируется."><span>Нажму кнопку «Запрос пересекаемое» на верхней панели карточки проекта.</span></button>
+    <button data-ok="1" data-fb="Верно. Согласно пункту 5.4 регламента и Схеме 3, при работе на своей территории запрос КП и бланков у чужого филиала ПИ оформляется через обычное Поручение ответственному за Проектировщика."><span>Внесу организацию в поле «Проектировщик» и поставлю обычное Поручение ответственному за этот проектный институт.</span></button>
+    <button data-ok="0" data-fb="Ответ неверный. Кнопка «Перенаправить» применяется только для смены ответственного внутри уже запущенного запроса."><span>Перешлю карточку коллеге через кнопку «Перенаправить».</span></button>
+  </div>
 
-<div class="quiz">
-  <div class="qnum">Кейс 2 из 3</div>
-  <div class="q">Вы открыли карточку объекта на территории соседнего филиала, увидели статус доступа «Никто» и во вторник утром отправили «Запрос пересекаемое». Прошло больше 24 часов, наступил четверг, но ответственный сотрудник чужого филиала так и не взял задачу в работу. Как поведёт себя система?</div>
-  <button data-ok="0" data-fb="Ответ неверный. Повторно создавать запрос не требуется.">Запрос аннулируется, поэтому вам придётся создавать и отправлять его заново.</button>
-  <button data-ok="1" data-fb="Абсолютно верно. Пункт 5.3 регламента защищает сделку от задержек и автоматически открывает автору запроса доступ к работе по истечении 24 часов следующих суток.">Сработает правило 24 часов, поэтому система автоматически включит вас в рабочую группу проекта и запишет авторезолюцию о согласовании.</button>
-  <button data-ok="0" data-fb="Ответ неверный. Система откроет доступ автоматически.">Карточка останется заблокированной до тех пор, пока куратор вручную не снимет ограничение.</button>
-</div>
+  <div class="quiz rv">
+    <div class="qhead"><div class="qnum">Кейс 2 из 3</div><div class="qdots"><i class="on"></i><i class="on"></i><i></i></div></div>
+    <div class="q">Вы открыли карточку объекта на территории соседнего филиала, увидели статус доступа «Никто» и во вторник утром отправили «Запрос пересекаемое». Прошло больше 24 часов, наступил четверг, но ответственный сотрудник чужого филиала так и не взял задачу в работу. Как поведёт себя система?</div>
+    <button data-ok="0" data-fb="Ответ неверный. Повторно создавать запрос не требуется."><span>Запрос аннулируется, поэтому вам придётся создавать и отправлять его заново.</span></button>
+    <button data-ok="1" data-fb="Верно. Пункт 5.3 регламента защищает сделку от задержек и автоматически открывает автору запроса доступ к работе по истечении 24 часов следующих суток."><span>Сработает правило 24 часов, поэтому система автоматически включит вас в рабочую группу проекта и запишет авторезолюцию о согласовании.</span></button>
+    <button data-ok="0" data-fb="Ответ неверный. Система откроет доступ автоматически."><span>Карточка останется заблокированной до тех пор, пока куратор вручную не снимет ограничение.</span></button>
+  </div>
 
-<div class="quiz">
-  <div class="qnum">Кейс 3 из 3</div>
-  <div class="q">Во время работы над проектом покупатель прислал реквизиты компании из другого региона. Вы отправили из карточки Проекта «Запрос пересекаемое» на согласование работы с контрагентом и получили положительную резолюцию. Что нужно сделать дальше?</div>
-  <button data-ok="1" data-fb="Абсолютно верно. По пунктам 5.5 и 5.7 регламента после получения согласования необходимо поставить Поручение Куратору ОП, чтобы закрепить нового ответственного в карточке Контрагента.">Направить из карточки Проекта Поручение Куратору ОП для смены Ответственного в карточке Контрагента.</button>
-  <button data-ok="0" data-fb="Ответ неверный. Без постановки Поручения Куратору ОП в карточке Контрагента останется прежний ответственный.">Никаких дополнительных действий не требуется, так как ответственный в карточке Контрагента сменится сам.</button>
-  <button data-ok="0" data-fb="Ответ неверный. Обмен сообщениями и возврат задач через кнопку «Перенаправить» запрещены регламентом.">Нажать кнопку «Перенаправить» и вернуть задачу куратору с просьбой поменять карточку.</button>
-</div>
+  <div class="quiz rv">
+    <div class="qhead"><div class="qnum">Кейс 3 из 3</div><div class="qdots"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="q">Во время работы над проектом покупатель прислал реквизиты компании из другого региона. Вы отправили из карточки Проекта «Запрос пересекаемое» на согласование работы с контрагентом и получили положительную резолюцию. Что нужно сделать дальше?</div>
+    <button data-ok="1" data-fb="Верно. По пунктам 5.5 и 5.7 регламента после получения согласования необходимо поставить Поручение Куратору ОП, чтобы закрепить нового ответственного в карточке Контрагента."><span>Направить из карточки Проекта Поручение Куратору ОП для смены Ответственного в карточке Контрагента.</span></button>
+    <button data-ok="0" data-fb="Ответ неверный. Без постановки Поручения Куратору ОП в карточке Контрагента останется прежний ответственный."><span>Никаких дополнительных действий не требуется, так как ответственный в карточке Контрагента сменится сам.</span></button>
+    <button data-ok="0" data-fb="Ответ неверный. Обмен сообщениями и возврат задач через кнопку «Перенаправить» запрещены регламентом."><span>Нажать кнопку «Перенаправить» и вернуть задачу куратору с просьбой поменять карточку.</span></button>
+  </div>
 </div>
 </section>
-
+</div>
+</main>
 
 <footer>
   <p>Тестовое задание · ВЕЗА</p>
@@ -444,14 +703,25 @@ body.course-open #courseOverlay{display:block}
 <div id="lb"><img src="" alt=""></div>
 
 <script>
+document.documentElement.classList.add('js');
 const prog=document.getElementById('progress');
+const toc=document.querySelector('.toc');
+const learn=document.querySelector('.learn');
 addEventListener('scroll',()=>{
   const h=document.documentElement;
   prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-});
+  if(toc)toc.classList.toggle('show',learn.getBoundingClientRect().bottom<80);
+},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('.toc a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.page section').forEach(s=>so.observe(s));
 const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
 document.querySelectorAll('.shot img').forEach(im=>{
-  im.addEventListener('click',()=>{lbImg.src=im.src;lb.classList.add('open')});
+  im.addEventListener('click',()=>{lbImg.src=im.src;lbImg.alt=im.alt;lb.classList.add('open')});
 });
 lb.addEventListener('click',()=>lb.classList.remove('open'));
 document.querySelectorAll('.quiz').forEach(q=>{
@@ -479,7 +749,7 @@ document.getElementById('tabCourse').addEventListener('click',e=>{
   document.getElementById('courseFrame').src='3_Berejlivoe_Proizvodstvo.html?v='+Date.now();
   document.body.classList.add('course-open');
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('course-open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('course-open');lb.classList.remove('open')}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('course-open')});
 </script>
 </body>
