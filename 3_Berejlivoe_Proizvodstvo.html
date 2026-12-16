@@ -54,10 +54,10 @@ body{font-family:'Montserrat',sans-serif;color:var(--ink);display:flex;flex-dire
 .nav-btn.prev,.nav-btn.fs{background:#fff;color:var(--ink-2);border:1px solid #D6DED2}
 .nav-btn.prev{padding:0 20px 0 14px}
 .nav-btn.prev:hover:not(:disabled),.nav-btn.fs:hover{border-color:var(--g);color:var(--g-dk)}
-.nav-btn.next{position:relative;color:#fff;padding:0 15px 0 21px;background:linear-gradient(110deg,#207812 0%,#00873F 45%,#1E9E3A 60%,#207812 100%);background-size:240% 100%;background-position:0 0;
-  box-shadow:0 10px 20px -10px rgba(0,146,71,.8),inset 0 1px 0 rgba(255,255,255,.25);transition:background-position .6s var(--ease),transform .25s var(--ease),box-shadow .3s var(--ease)}
-.nav-btn.next:hover:not(:disabled){background-position:100% 0;transform:translateY(-2px);box-shadow:0 16px 26px -12px rgba(0,146,71,.9),0 0 0 4px rgba(128,191,34,.25),inset 0 1px 0 rgba(255,255,255,.3)}
-.nav-btn.next:active:not(:disabled){transform:none;background-position:100% 0;box-shadow:0 6px 14px -8px rgba(0,146,71,.9),inset 0 3px 10px rgba(0,40,15,.4)}
+.nav-btn.next{position:relative;color:#fff;padding:0 15px 0 21px;background:linear-gradient(110deg,#207812 0%,#00873F 40%,#6FBE2C 58%,#009247 72%,#207812 100%);background-size:240% 100%;background-position:0 0;
+  box-shadow:0 10px 20px -10px rgba(0,90,40,.7),inset 0 1px 0 rgba(255,255,255,.25);transition:background-position .7s var(--ease),transform .25s var(--ease),box-shadow .3s var(--ease),filter .3s var(--ease)}
+.nav-btn.next:hover:not(:disabled){background-position:100% 0;filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 14px 24px -12px rgba(0,90,40,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.nav-btn.next:active:not(:disabled){transform:none;background-position:100% 0;filter:brightness(.92);box-shadow:inset 0 3px 10px rgba(0,40,15,.4)}
 .nav-btn.next svg{transition:transform .3s var(--ease)}
 .nav-btn.next:hover:not(:disabled) svg{transform:translateX(3px)}
 .nav-btn.prev:active:not(:disabled),.nav-btn.fs:active{background:var(--mint);box-shadow:inset 0 2px 6px rgba(20,60,30,.15)}
@@ -114,12 +114,10 @@ h1 .hl{color:var(--g)}
 .c-title span{display:block;background:linear-gradient(100deg,var(--g) 10%,#4FA31A 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
 .c-lead{font-size:21px;line-height:1.5;color:var(--ink-2);margin-bottom:40px;max-width:520px}
 .btn-start{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;font-size:21px;font-weight:800;letter-spacing:.01em;color:#fff;
-  background:linear-gradient(110deg,#207812 0%,#00873F 45%,#1E9E3A 60%,#207812 100%);background-size:240% 100%;background-position:0 0;height:66px;padding:0 56px;border-radius:999px;position:relative;
-  box-shadow:0 22px 40px -18px rgba(0,120,50,.9),inset 0 1px 0 rgba(255,255,255,.25);transition:background-position .8s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
-.btn-start:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 30px 50px -18px rgba(0,120,50,.95),0 0 0 6px rgba(128,191,34,.28),inset 0 1px 0 rgba(255,255,255,.3)}
-.btn-start:active{transform:none;background-position:100% 0;box-shadow:0 10px 20px -10px rgba(0,120,50,.9),inset 0 3px 12px rgba(0,40,15,.45)}
-.btn-start::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(0,146,71,.35);animation:pulse 2.4s var(--ease) infinite;pointer-events:none}
-@keyframes pulse{0%{opacity:.9;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.12)}}
+  background:linear-gradient(110deg,#207812 0%,#00873F 40%,#6FBE2C 58%,#009247 72%,#207812 100%);background-size:240% 100%;background-position:0 0;height:66px;padding:0 56px;border-radius:999px;position:relative;
+  box-shadow:0 22px 40px -18px rgba(0,100,45,.85),inset 0 1px 0 rgba(255,255,255,.25);transition:background-position .8s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease),filter .3s var(--ease)}
+.btn-start:hover{background-position:100% 0;filter:brightness(1.07);transform:translateY(-3px);box-shadow:0 28px 46px -18px rgba(0,100,45,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-start:active{transform:none;background-position:100% 0;filter:brightness(.92);box-shadow:inset 0 3px 12px rgba(0,40,15,.45)}
 .btn-start:focus-visible{outline:3px solid var(--lime);outline-offset:6px}
 
 .c-art{position:absolute;right:48px;bottom:0;width:600px;height:720px;z-index:2}
@@ -182,7 +180,7 @@ body.theater .topbar,body.theater>footer{display:none}
           <div class="pull rv" style="--d:3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Больше всего времени съедают мелкие неудобства, с которыми мы сталкиваемся каждую смену.</span></div>
         </div>
         <div class="pic"><div class="card">
-          <img style="--z:1.1;--op:50% 35%" src="assets/ill/task3-s1.jpg?v=4" alt="Сборщик ВЕЗА берёт крепёж из подписанных лотков у верстака">
+          <img style="--z:1.1;--op:50% 35%" src="assets/ill/task3-s1.jpg?v=5" alt="Сборщик ВЕЗА берёт крепёж из подписанных лотков у верстака">
         </div></div>
       </section>
 
@@ -207,12 +205,12 @@ body.theater .topbar,body.theater>footer{display:none}
       <section class="slide" id="s3">
         <div class="txt">
           <h1 class="rv" style="--d:1">Маленькие шаги со временем дают <span class="hl">большой рост</span></h1>
-          <p class="para rv" style="--d:2">Не нужно менять всё за один день. Достаточно в этом месяце убрать одно мелкое неудобство и <mark class="mk">сэкономить 5 минут за смену</mark>. В следующем найди ещё 5 минут и закрепи этот подход в работе.</p>
+          <p class="para rv" style="--d:2">Не нужно менять всё за один день. Достаточно в этом месяце убрать одно мелкое неудобство и сэкономить 5 минут за смену. В следующем найди ещё 5 минут и закрепи этот подход в работе.</p>
           <p class="para rv" style="--d:3">Из таких мелочей постепенно складывается совсем другой темп работы.</p>
           <div class="hero-line rv" style="--d:4"><div class="hn">×1,5</div><p>Меньше чем через три года вы будете успевать значительно больше. Без спешки и нервов, просто за счёт порядка на рабочем месте.</p></div>
         </div>
         <div class="pic"><div class="card">
-          <img style="--z:1.08;--op:60% 35%" src="assets/ill/task3-s3.jpg?v=5" alt="Сборщик ВЕЗА и мастер участка у верстака с инструментом на перфопанели">
+          <img style="--z:1.08;--op:60% 35%" src="assets/ill/task3-s3.jpg?v=6" alt="Сборщик ВЕЗА и мастер участка у верстака с инструментом на перфопанели">
         </div></div>
       </section>
 
