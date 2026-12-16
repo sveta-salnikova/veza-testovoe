@@ -102,8 +102,9 @@ a{color:var(--green-ink)}
 @keyframes o1{from{transform:translate(-7px,-4px)}to{transform:translate(4px,3px)}}
 @keyframes o2{from{transform:translate(7px,-4px)}to{transform:translate(-4px,3px)}}
 @keyframes o3{from{transform:translate(0,8px)}to{transform:translate(0,-4px)}}
-.terr .ring{stroke-width:1.5;stroke-dasharray:3 6;stroke-linecap:round;animation:dash 14s linear infinite}
-.terr .o2 .ring{animation-direction:reverse}
+.terr .ring{stroke-width:1.5;stroke-dasharray:3 6;stroke-linecap:round;animation-name:o1,dash;animation-duration:6.5s,14s;animation-timing-function:cubic-bezier(.45,0,.55,1),linear;animation-direction:alternate,normal;animation-iteration-count:infinite}
+.terr .ring.o2{animation-name:o2,dash;animation-direction:alternate,reverse;animation-delay:-2.2s,0s}
+.terr .ring.o3{animation-name:o3,dash;animation-delay:-4.4s,0s}
 @keyframes dash{to{stroke-dashoffset:-180}}
 .terr .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3s cubic-bezier(.2,.7,.3,1) infinite;opacity:0}
 .terr .p2{animation-delay:1.5s}
@@ -152,7 +153,7 @@ p{margin-bottom:18px;color:var(--ink-2)}
 
 /* сценарий */
 .scn{margin:72px 0 22px;padding-top:40px;border-top:1px solid var(--line)}
-.scn-n{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--green-ink);background:var(--mint);border:1px solid var(--mint-2);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.scn-n{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--green-ink);background:rgba(255,255,255,.65);backdrop-filter:blur(6px);border:1px solid var(--mint-2);padding:6px 14px;border-radius:999px;margin-bottom:14px}
 .scn h3{margin:0;font-size:clamp(22px,2.4vw,27px);font-weight:800;line-height:1.25;letter-spacing:-.015em}
 #s2 .scn:first-of-type{margin-top:36px}
 
@@ -166,7 +167,7 @@ p{margin-bottom:18px;color:var(--ink-2)}
 .steps li strong{display:block;color:var(--ink);margin-bottom:2px}
 
 /* выноски */
-.note{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;border-radius:var(--r);padding:22px 26px 22px 22px;margin:28px 0;font-size:16px;line-height:1.7}
+.note{position:relative;display:grid;grid-template-columns:40px 1fr;align-items:center;gap:16px;border-radius:var(--r);padding:22px 26px 22px 22px;margin:28px 0;font-size:16px;line-height:1.7}
 .note .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
 .note .ic svg{width:20px;height:20px}
 .note p{margin:0;color:inherit}
@@ -188,7 +189,6 @@ p{margin-bottom:18px;color:var(--ink-2)}
 .decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:8px 0 10px}
 .decision{position:relative;background:var(--paper);border-radius:24px;padding:26px 24px 26px;box-shadow:var(--shadow);border:1px solid rgba(227,230,222,.7);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .decision:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.decision::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:var(--tint);opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
 .decision>*{position:relative}
 .decision .d-ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow-sm);color:var(--c);margin-bottom:18px}
 .decision .d-ic svg{width:24px;height:24px}
@@ -209,8 +209,7 @@ p{margin-bottom:18px;color:var(--ink-2)}
 .zoom{position:absolute;right:20px;top:42px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);color:var(--green-ink);box-shadow:var(--shadow-sm);opacity:0;transform:translateY(-4px);transition:.25s;pointer-events:none}
 .zoom svg{width:18px;height:18px}
 .shot-frame:hover .zoom{opacity:1;transform:none}
-.shot figcaption{display:flex;gap:12px;font-size:14px;line-height:1.6;color:var(--muted);padding:16px 8px 0;max-width:calc(var(--text) + 40px)}
-.shot figcaption span{flex:none;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--green-ink);background:var(--mint);border-radius:8px;padding:2px 8px;height:fit-content;margin-top:1px}
+.shot figcaption{font-size:14.5px;line-height:1.65;color:var(--muted);text-align:center;max-width:640px;margin:0 auto;padding:18px 16px 0}
 
 /* видео */
 details.video{margin:22px 0 0;background:var(--paper);border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(227,230,222,.7);overflow:hidden}
@@ -359,22 +358,27 @@ body.course-open #courseOverlay{display:block}
     </div>
     <svg class="terr rv" viewBox="0 0 480 440" role="img" aria-label="Схема: территория объекта, контрагент и проектный институт пересекаются в проекте">
       <defs>
-        <radialGradient id="ga" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C9EBD5"/><stop offset="1" stop-color="#8FD3A9"/></radialGradient>
-        <radialGradient id="gb" cx="60%" cy="35%" r="70%"><stop offset="0" stop-color="#E4F3C8"/><stop offset="1" stop-color="#BCDF86"/></radialGradient>
-        <radialGradient id="gc" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#FFE9C2"/><stop offset="1" stop-color="#FCCB79"/></radialGradient>
+        <radialGradient id="ga" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#BFE8CF"/><stop offset="1" stop-color="#7FCB9C"/></radialGradient>
+        <radialGradient id="gb" cx="60%" cy="35%" r="70%"><stop offset="0" stop-color="#E0F2BF"/><stop offset="1" stop-color="#B2DB72"/></radialGradient>
+        <radialGradient id="gc" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#FFE6B8"/><stop offset="1" stop-color="#FBC468"/></radialGradient>
       </defs>
-      <g class="orb o1"><circle cx="178" cy="168" r="128" fill="url(#ga)" fill-opacity=".85"/><circle class="ring" cx="178" cy="168" r="128" fill="none" stroke="#009247" stroke-opacity=".55"/></g>
-      <g class="orb o2"><circle cx="302" cy="168" r="128" fill="url(#gb)" fill-opacity=".85"/><circle class="ring" cx="302" cy="168" r="128" fill="none" stroke="#5E9A16" stroke-opacity=".6"/></g>
-      <g class="orb o3"><circle cx="240" cy="276" r="128" fill="url(#gc)" fill-opacity=".8"/><circle class="ring" cx="240" cy="276" r="128" fill="none" stroke="#D98700" stroke-opacity=".6"/></g>
+      <g style="isolation:isolate">
+        <circle class="orb o1 fill" cx="178" cy="168" r="128" fill="url(#ga)" fill-opacity=".5"/>
+        <circle class="orb o2 fill" cx="302" cy="168" r="128" fill="url(#gb)" fill-opacity=".5"/>
+        <circle class="orb o3 fill" cx="240" cy="276" r="128" fill="url(#gc)" fill-opacity=".5"/>
+      </g>
+      <g fill="none">
+        <circle class="orb o1 ring" cx="178" cy="168" r="128" stroke="#009247" stroke-opacity=".55"/>
+        <circle class="orb o2 ring r2" cx="302" cy="168" r="128" stroke="#5E9A16" stroke-opacity=".6"/>
+        <circle class="orb o3 ring" cx="240" cy="276" r="128" stroke="#D98700" stroke-opacity=".6"/>
+      </g>
       <g font-family="Montserrat,sans-serif" font-weight="700" font-size="14" fill="#164A2C" text-anchor="middle">
         <text x="112" y="150">Территория</text><text x="112" y="168">объекта</text>
         <text x="368" y="159">Контрагент</text>
         <text x="240" y="340">Проектный</text><text x="240" y="358">институт</text>
       </g>
       <g transform="translate(240 200)">
-        <circle class="pulse" r="24" fill="none" stroke="#009247" stroke-width="2"/>
-        <circle class="pulse p2" r="24" fill="none" stroke="#009247" stroke-width="2"/>
-        <circle r="24" fill="#fff"/>
+        <circle r="24" fill="#fff" style="filter:drop-shadow(0 4px 10px rgba(22,74,44,.18))"/>
         <circle r="24" fill="none" stroke="#009247" stroke-width="2"/>
         <g transform="scale(.72)"><path d="M0-15c-6.6 0-12 5.1-12 11.5C-12 5 0 16 0 16S12 5 12-3.5C12-9.9 6.6-15 0-15z" fill="#009247"/><circle cy="-3.5" r="4.4" fill="#fff"/></g>
       </g>
@@ -463,7 +467,7 @@ body.course-open #courseOverlay{display:block}
 <div class="wide">
   <figure class="shot rv">
     <div class="shot-frame"><img src="assets/img/screen4b_filter.png?v=3" alt="Раздел Проекты с фильтром по чужим территориям" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
-    <figcaption><span>Рис. 1</span>На левой панели раздела «Проекты» используйте переключатели «Где участвую» и «Пересекаемые», чтобы быстро отфильтровать нужные сделки в общей базе.</figcaption>
+    <figcaption>На левой панели раздела «Проекты» используйте переключатели «Где участвую» и «Пересекаемые», чтобы быстро отфильтровать нужные сделки в общей базе.</figcaption>
   </figure>
 </div>
 </section>
@@ -483,7 +487,7 @@ body.course-open #courseOverlay{display:block}
 <div class="wide">
   <figure class="shot rv">
     <div class="shot-frame"><img src="assets/img/screen1.png?v=3" alt="Карточка чужого проекта с видом доступа Никто" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
-    <figcaption><span>Рис. 2</span>Чтобы запустить согласование и открыть доступ к редактированию, нажмите кнопку «Запрос пересекаемое» на верхней панели карточки.</figcaption>
+    <figcaption>Чтобы запустить согласование и открыть доступ к редактированию, нажмите кнопку «Запрос пересекаемое» на верхней панели карточки.</figcaption>
   </figure>
 </div>
 <div class="wrap">
@@ -499,7 +503,7 @@ body.course-open #courseOverlay{display:block}
 <div class="wide">
   <figure class="shot rv">
     <div class="shot-frame"><img src="assets/img/screen2.png?v=3" alt="Форма Запросы по пересекаемым объектам" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
-    <figcaption><span>Рис. 3</span>В открывшейся форме «Запросы по пересекаемым объектам» менеджер заполняет обязательные поля и нажимает кнопку «Стартовать и закрыть».</figcaption>
+    <figcaption>В открывшейся форме «Запросы по пересекаемым объектам» менеджер заполняет обязательные поля и нажимает кнопку «Стартовать и закрыть».</figcaption>
   </figure>
 </div>
 <div class="wrap">
@@ -508,11 +512,11 @@ body.course-open #courseOverlay{display:block}
 <div class="wide">
   <figure class="shot rv">
     <div class="shot-frame"><img src="assets/img/screen3.png?v=3" alt="Карточка проекта после согласования" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
-    <figcaption><span>Рис. 4</span>После согласования карточки проекта вид доступа меняется на значение «Ответственный», а поля карточки открываются для редактирования.</figcaption>
+    <figcaption>После согласования карточки проекта вид доступа меняется на значение «Ответственный», а поля карточки открываются для редактирования.</figcaption>
   </figure>
-  <details class="video rv">
+  <details class="video rv" open>
     <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path transform="translate(.67 0)" d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 1</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-    <div class="vbody"><video controls preload="metadata"><source src="assets/video/video1_territoriya.mp4" type="video/mp4"></video></div>
+    <div class="vbody"><video controls preload="metadata"><source src="#t=0.8" type="video/mp4"></video></div>
   </details>
 </div>
 
@@ -532,11 +536,11 @@ body.course-open #courseOverlay{display:block}
 <div class="wide">
   <figure class="shot rv">
     <div class="shot-frame"><img src="assets/img/screen4.png?v=3" alt="Вкладка Резолюции" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
-    <figcaption><span>Рис. 5</span>На вкладке «Резолюции» в карточке проекта ответственный менеджер оставляет отметку «Разовую продажу согласовываю».</figcaption>
+    <figcaption>На вкладке «Резолюции» в карточке проекта ответственный менеджер оставляет отметку «Разовую продажу согласовываю».</figcaption>
   </figure>
-  <details class="video rv">
+  <details class="video rv" open>
     <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path transform="translate(.67 0)" d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 2</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-    <div class="vbody"><video controls preload="metadata"><source src="assets/video/video2_kontragent.mp4" type="video/mp4"></video></div>
+    <div class="vbody"><video controls preload="metadata"><source src="#t=0.8" type="video/mp4"></video></div>
   </details>
 </div>
 <div class="wrap">
@@ -563,11 +567,11 @@ body.course-open #courseOverlay{display:block}
 <div class="wide">
   <figure class="shot rv">
     <div class="shot-frame"><img src="assets/img/screen5.png?v=3" alt="Постановка поручения проектировщику" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
-    <figcaption><span>Рис. 6</span>Если объект на вашей территории, а проектный институт закреплён за другим филиалом, просто поставьте обычное Поручение ответственному за проектировщика с просьбой подготовить КП.</figcaption>
+    <figcaption>Если объект на вашей территории, а проектный институт закреплён за другим филиалом, просто поставьте обычное Поручение ответственному за проектировщика с просьбой подготовить КП.</figcaption>
   </figure>
-  <details class="video rv">
+  <details class="video rv" open>
     <summary><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path transform="translate(.67 0)" d="M7 4.5v15l13-7.5z"/></svg></span><span class="v-t">Посмотреть весь процесс в 1С:CRM<span class="v-s">Видео к сценарию 3</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-    <div class="vbody"><video controls preload="metadata"><source src="assets/video/video3_pi.mp4" type="video/mp4"></video></div>
+    <div class="vbody"><video controls preload="metadata"><source src="#t=0.8" type="video/mp4"></video></div>
   </details>
 </div>
 </section>
@@ -598,7 +602,7 @@ body.course-open #courseOverlay{display:block}
 <div class="wide">
   <figure class="shot rv">
     <div class="shot-frame"><img src="assets/img/screen3b_kanban.png?v=3" alt="Личная доска канбан" loading="lazy"><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i></div>
-    <figcaption><span>Рис. 7</span>На «Личной доске» удобно отслеживать статус каждого отправленного запроса и видеть, на каком этапе согласования он сейчас находится.</figcaption>
+    <figcaption>На «Личной доске» удобно отслеживать статус каждого отправленного запроса и видеть, на каком этапе согласования он сейчас находится.</figcaption>
   </figure>
 </div>
 </section>
