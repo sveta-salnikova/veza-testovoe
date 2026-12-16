@@ -54,15 +54,13 @@ body{font-family:'Montserrat',sans-serif;color:var(--ink);display:flex;flex-dire
 .nav-btn.prev,.nav-btn.fs{background:#fff;color:var(--ink-2);border:1px solid #D6DED2}
 .nav-btn.prev{padding:0 20px 0 14px}
 .nav-btn.prev:hover:not(:disabled),.nav-btn.fs:hover{border-color:var(--g);color:var(--g-dk)}
-.nav-btn.next{position:relative;overflow:hidden;color:#fff;padding:0 15px 0 21px;background:linear-gradient(110deg,#207812 0%,#00873F 50%,#207812 100%);background-size:220% 100%;background-position:0 0;
+.nav-btn.next{position:relative;color:#fff;padding:0 15px 0 21px;background:linear-gradient(110deg,#207812 0%,#00873F 45%,#1E9E3A 60%,#207812 100%);background-size:240% 100%;background-position:0 0;
   box-shadow:0 10px 20px -10px rgba(0,146,71,.8),inset 0 1px 0 rgba(255,255,255,.25);transition:background-position .6s var(--ease),transform .25s var(--ease),box-shadow .3s var(--ease)}
 .nav-btn.next:hover:not(:disabled){background-position:100% 0;transform:translateY(-2px);box-shadow:0 16px 26px -12px rgba(0,146,71,.9),0 0 0 4px rgba(128,191,34,.25),inset 0 1px 0 rgba(255,255,255,.3)}
-.nav-btn.next:active:not(:disabled){transform:translateY(0) scale(.96);box-shadow:0 6px 12px -8px rgba(0,146,71,.9),0 0 0 6px rgba(128,191,34,.35)}
-.nav-btn.next::before,.btn-start::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s var(--ease);pointer-events:none}
-.nav-btn.next:hover:not(:disabled)::before,.btn-start:hover::before{left:120%}
+.nav-btn.next:active:not(:disabled){transform:none;background-position:100% 0;box-shadow:0 6px 14px -8px rgba(0,146,71,.9),inset 0 3px 10px rgba(0,40,15,.4)}
 .nav-btn.next svg{transition:transform .3s var(--ease)}
 .nav-btn.next:hover:not(:disabled) svg{transform:translateX(3px)}
-.nav-btn.prev:active:not(:disabled),.nav-btn.fs:active{transform:scale(.96)}
+.nav-btn.prev:active:not(:disabled),.nav-btn.fs:active{background:var(--mint);box-shadow:inset 0 2px 6px rgba(20,60,30,.15)}
 .nav-btn:disabled{opacity:.35;cursor:default}
 .nav-btn:focus-visible{outline:2px solid var(--g);outline-offset:3px}
 
@@ -79,8 +77,9 @@ body{font-family:'Montserrat',sans-serif;color:var(--ink);display:flex;flex-dire
 .kicker::before{content:"";width:32px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--lime),var(--g))}
 h1{font-size:38px;line-height:1.16;font-weight:800;letter-spacing:-.025em;color:var(--g-ink);margin-bottom:20px;position:relative}
 h1 .hl{color:var(--g)}
-.para{font-size:18px;line-height:1.6;color:var(--ink-2);margin-bottom:16px;position:relative}
-.pull{position:relative;display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20.5px 24px 19.5px 20px;margin-top:10px;font-size:18px;line-height:1.5;font-weight:700;color:var(--ink);box-shadow:0 18px 36px -24px rgba(20,60,30,.35)}
+.para{font-size:20px;line-height:1.6;color:var(--ink-2);margin-bottom:16px;position:relative}
+.mk{font-weight:700;color:var(--g-ink);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.04em .22em;border-radius:.35em;background:linear-gradient(180deg,rgba(181,222,106,.25),rgba(181,222,106,.6) 45%,rgba(181,222,106,.6) 80%,rgba(181,222,106,.25))}
+.pull{position:relative;display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20.5px 24px 19.5px 20px;margin-top:10px;font-size:19px;line-height:1.5;font-weight:700;color:var(--ink);box-shadow:0 18px 36px -24px rgba(20,60,30,.35)}
 .ico{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--mint);color:var(--g)}
 .ico svg{width:22px;height:22px}
 
@@ -89,14 +88,14 @@ h1 .hl{color:var(--g)}
 .stat .lbl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--g-dk);margin-bottom:10px}
 .stat .lbl i{width:8px;height:8px;border-radius:50%;background:#C3CEBD}
 .stat:nth-child(2) .lbl i{background:var(--lime)}
-.stat p{font-size:16px;line-height:1.4;color:var(--ink-2)}
+.stat p{font-size:17px;line-height:1.4;color:var(--ink-2)}
 .stat.res{background:#fff;border:2px solid var(--g);box-shadow:0 16px 30px -18px rgba(0,146,71,.55)}
 .stat.res .lbl i{background:var(--g)}
 .stat.res p{color:var(--g-ink);font-weight:700}
 
 .hero-line{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 26px;margin-top:10px;box-shadow:0 18px 36px -24px rgba(20,60,30,.35);position:relative}
 .hero-line .hn{font-size:56px;font-weight:900;letter-spacing:-.04em;color:var(--g);line-height:1;flex:none}
-.hero-line p{font-size:16.5px;line-height:1.5;font-weight:600;color:var(--ink-2)}
+.hero-line p{font-size:18px;line-height:1.5;font-weight:600;color:var(--ink-2)}
 
 /* Картинка в карточке */
 .pic{position:relative;padding:28px 28px 28px 0}
@@ -105,12 +104,6 @@ h1 .hl{color:var(--g)}
 .slide.on .pic .card{animation:fade 1s ease .1s forwards}
 @keyframes fade{to{opacity:1}}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 40%);display:block}
-.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);
-  border:1px solid #fff;border-radius:16px;padding:12px 14px;box-shadow:0 16px 32px -18px rgba(20,60,30,.5);font-size:16px;font-weight:700;color:var(--ink);line-height:1.3}
-.chip .ico{width:40px;height:40px;border-radius:11px}
-.chip small{display:block;font-size:14px;font-weight:600;color:var(--ink-3)}
-.chip.tl{left:20px;top:20px}
-.chip.br{right:20px;bottom:20px}
 
 /* Обложка */
 #s0{display:block}
@@ -120,19 +113,20 @@ h1 .hl{color:var(--g)}
 .c-title{font-size:66px;line-height:1.02;font-weight:900;letter-spacing:-.04em;color:var(--g-ink);margin-bottom:24px}
 .c-title span{display:block;background:linear-gradient(100deg,var(--g) 10%,#4FA31A 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
 .c-lead{font-size:21px;line-height:1.5;color:var(--ink-2);margin-bottom:40px;max-width:520px}
-.btn-start{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;font-size:21px;font-weight:800;letter-spacing:.01em;color:#fff;overflow:hidden;
+.btn-start{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit;font-size:21px;font-weight:800;letter-spacing:.01em;color:#fff;
   background:linear-gradient(110deg,#207812 0%,#00873F 45%,#1E9E3A 60%,#207812 100%);background-size:240% 100%;background-position:0 0;height:66px;padding:0 56px;border-radius:999px;position:relative;
   box-shadow:0 22px 40px -18px rgba(0,120,50,.9),inset 0 1px 0 rgba(255,255,255,.25);transition:background-position .8s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
 .btn-start:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 30px 50px -18px rgba(0,120,50,.95),0 0 0 6px rgba(128,191,34,.28),inset 0 1px 0 rgba(255,255,255,.3)}
-.btn-start:active{transform:translateY(0) scale(.96);box-shadow:0 10px 20px -10px rgba(0,120,50,.9),0 0 0 8px rgba(128,191,34,.4)}
-.btn-start:hover .ar{transform:translateX(4px)}
+.btn-start:active{transform:none;background-position:100% 0;box-shadow:0 10px 20px -10px rgba(0,120,50,.9),inset 0 3px 12px rgba(0,40,15,.45)}
 .btn-start::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(0,146,71,.35);animation:pulse 2.4s var(--ease) infinite;pointer-events:none}
 @keyframes pulse{0%{opacity:.9;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.12)}}
 .btn-start:focus-visible{outline:3px solid var(--lime);outline-offset:6px}
 
 .c-art{position:absolute;right:48px;bottom:0;width:600px;height:720px;z-index:2}
-.c-arch{position:absolute;left:0;right:0;top:200px;bottom:0;border-radius:300px 300px 0 0;overflow:hidden;background:linear-gradient(180deg,#CFEAAE 0%,#A9D877 60%,#8CC955 100%);box-shadow:0 0 0 10px rgba(255,255,255,.7),0 0 0 11px rgba(0,146,71,.12)}
-.c-people{position:absolute;left:50%;bottom:0;height:620px;width:auto;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 24px 30px rgba(20,60,30,.22))}
+.c-glow{position:absolute;left:50%;top:30px;bottom:-80px;width:660px;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(closest-side at 50% 42%,#D9F0AE 0%,rgba(203,235,150,.65) 46%,rgba(203,235,150,0) 74%)}
+.c-glow::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side at 58% 36%,rgba(255,255,255,.85),transparent 55%)}
+.c-people{position:absolute;left:50%;bottom:0;height:660px;width:auto;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 24px 30px rgba(20,60,30,.22))}
 
 /* Появление */
 .rv{opacity:0;transform:translateY(16px)}
@@ -140,7 +134,7 @@ h1 .hl{color:var(--g)}
 @keyframes rise{to{opacity:1;transform:none}}
 .slide.on .c-people{animation:pop 1.2s ease .2s both}
 @keyframes pop{from{opacity:0}to{opacity:1}}
-.slide.on .c-arch{animation:pop 1s ease both}
+.slide.on .c-glow{animation:pop 1s ease both}
 
 body.theater{overflow:hidden}
 body.theater .player{position:fixed;inset:0;z-index:50;max-width:none;justify-content:center}
@@ -148,13 +142,6 @@ body.theater .topbar,body.theater>footer{display:none}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.pic .card{opacity:1}}
 @media (max-width:900px){.topbar-inner{overflow-x:auto}}
-.chip.drag{cursor:grab;outline:2px dashed var(--g);outline-offset:3px}
-.chip.drag:active{cursor:grabbing}
-#editPanel{position:fixed;right:16px;top:16px;z-index:100;width:320px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.4);font-size:14px;line-height:1.4;color:var(--ink)}
-#editPanel b{display:block;margin-bottom:6px}
-#editPanel textarea{width:100%;height:90px;margin:8px 0;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:6px}
-#editPanel button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:8px 14px;background:var(--g-dk);color:#fff;cursor:pointer;margin-right:6px}
-#editPanel button.l{background:#E7ECE4;color:var(--ink)}
 </style>
 
 </head>
@@ -182,7 +169,7 @@ body.theater .topbar,body.theater>footer{display:none}
           <button class="btn-start rv" style="--d:3" id="btnStart">Начать</button>
         </div>
         <div class="c-art">
-          <div class="c-arch"></div>
+          <div class="c-glow"></div>
           <img class="c-people" src="assets/ill/task3-cover-people.webp?v=4" alt="Мастер участка и сборщик ВЕЗА">
         </div>
       </section>
@@ -195,8 +182,7 @@ body.theater .topbar,body.theater>footer{display:none}
           <div class="pull rv" style="--d:3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Больше всего времени съедают мелкие неудобства, с которыми мы сталкиваемся каждую смену.</span></div>
         </div>
         <div class="pic"><div class="card">
-          <img style="--z:1.1;--op:50% 35%" src="assets/ill/task3-s1.jpg?v=3" alt="Сборщик ВЕЗА берёт крепёж из подписанных лотков у верстака">
-          <div class="chip br rv" data-chip="s1" style="--d:7"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span>Всё под рукой<small>подписанные лотки у верстака</small></span></div>
+          <img style="--z:1.1;--op:50% 35%" src="assets/ill/task3-s1.jpg?v=4" alt="Сборщик ВЕЗА берёт крепёж из подписанных лотков у верстака">
         </div></div>
       </section>
 
@@ -205,7 +191,7 @@ body.theater .topbar,body.theater>footer{display:none}
         <div class="txt">
           <h1 class="rv" style="--d:1">Настоящее мастерство начинается с <span class="hl">разумного подхода ко времени</span></h1>
           <p class="para rv" style="--d:2">Если каждую смену приходится по 5 минут искать нужный ключ, это легко исправить. Полчаса разговора с мастером, и инструмент переезжает поближе к твоему рабочему месту.</p>
-          <p class="para rv" style="--d:3">Теперь ключ всегда под рукой, а у тебя в запасе по 5 минут каждую смену. За год это даёт больше 20 часов сэкономленного времени.</p>
+          <p class="para rv" style="--d:3">Теперь ключ всегда под рукой, а у тебя в запасе по 5 минут каждую смену. За год это даёт <mark class="mk">больше 20 часов сэкономленного времени</mark>.</p>
           <div class="stat-row">
             <div class="stat rv" style="--d:4"><div class="lbl"><i></i>Проблема</div><p>ежедневные поиски инструмента</p></div>
             <div class="stat rv" style="--d:5"><div class="lbl"><i></i>Решение</div><p>перенос хранения ближе к столу</p></div>
@@ -214,7 +200,6 @@ body.theater .topbar,body.theater>footer{display:none}
         </div>
         <div class="pic"><div class="card">
           <img style="--z:1.08;--op:45% 35%" src="assets/ill/task3-s2.jpg?v=3" alt="Мастер участка и сборщик ВЕЗА обсуждают работу у вентиляционной установки">
-          <div class="chip tl rv" data-chip="s2" style="--d:7"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></span><span>Полчаса разговора<small>и ключ всегда под рукой</small></span></div>
         </div></div>
       </section>
 
@@ -222,13 +207,12 @@ body.theater .topbar,body.theater>footer{display:none}
       <section class="slide" id="s3">
         <div class="txt">
           <h1 class="rv" style="--d:1">Маленькие шаги со временем дают <span class="hl">большой рост</span></h1>
-          <p class="para rv" style="--d:2">Не нужно менять всё за один день. Достаточно в этом месяце убрать одно мелкое неудобство и сэкономить 5 минут за смену. В следующем найди ещё 5 минут и закрепи этот подход в работе.</p>
+          <p class="para rv" style="--d:2">Не нужно менять всё за один день. Достаточно в этом месяце убрать одно мелкое неудобство и <mark class="mk">сэкономить 5 минут за смену</mark>. В следующем найди ещё 5 минут и закрепи этот подход в работе.</p>
           <p class="para rv" style="--d:3">Из таких мелочей постепенно складывается совсем другой темп работы.</p>
           <div class="hero-line rv" style="--d:4"><div class="hn">×1,5</div><p>Меньше чем через три года вы будете успевать значительно больше. Без спешки и нервов, просто за счёт порядка на рабочем месте.</p></div>
         </div>
         <div class="pic"><div class="card">
-          <img style="--z:1.08;--op:60% 35%" src="assets/ill/task3-s3.jpg?v=4" alt="Сборщик ВЕЗА и мастер участка у верстака с инструментом на перфопанели">
-          <div class="chip br rv" data-chip="s3" style="--d:7"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>+5 минут каждый месяц<small>шаг за шагом</small></span></div>
+          <img style="--z:1.08;--op:60% 35%" src="assets/ill/task3-s3.jpg?v=5" alt="Сборщик ВЕЗА и мастер участка у верстака с инструментом на перфопанели">
         </div></div>
       </section>
 
@@ -276,31 +260,6 @@ document.getElementById('btnStart').addEventListener('click',()=>go(1));
 document.getElementById('btnPrev').addEventListener('click',()=>go(cur-1));
 document.getElementById('btnNext').addEventListener('click',()=>go(cur+1));
 
-// Положение плашек на картинках (x, y в пикселях от левого верхнего угла картинки)
-const CHIP_POS={};
-const chips=[...document.querySelectorAll('[data-chip]')];
-function placeChip(el,p){if(!p)return;el.style.left=p[0]+'px';el.style.top=p[1]+'px';el.style.right='auto';el.style.bottom='auto'}
-const EDIT=/[?&]edit/.test(location.search);
-const saved=EDIT?JSON.parse(localStorage.getItem('task3chips')||'{}'):{};
-chips.forEach(el=>placeChip(el,saved[el.dataset.chip]||CHIP_POS[el.dataset.chip]));
-if(EDIT){
-  const panel=document.createElement('div');panel.id='editPanel';
-  panel.innerHTML='<b>Режим правки плашек</b>Перетащите плашку мышкой. Когда всё на месте, нажмите «Скопировать» и пришлите текст.<textarea id="posOut" readonly></textarea><button id="posCopy">Скопировать</button><button class="l" id="posReset">Сбросить</button>';
-  document.body.appendChild(panel);
-  const out=document.getElementById('posOut');
-  const dump=()=>{const o={};chips.forEach(el=>o[el.dataset.chip]=[Math.round(el.offsetLeft),Math.round(el.offsetTop)]);out.value=JSON.stringify(o);localStorage.setItem('task3chips',out.value)};
-  chips.forEach(el=>{el.classList.add('drag');
-    el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);
-      const S=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'))||1,x0=e.clientX,y0=e.clientY,l0=el.offsetLeft,t0=el.offsetTop,
-        par=el.parentElement,mx=par.clientWidth-el.offsetWidth,my=par.clientHeight-el.offsetHeight;
-      const mv=ev=>placeChip(el,[Math.max(0,Math.min(mx,l0+(ev.clientX-x0)/S)),Math.max(0,Math.min(my,t0+(ev.clientY-y0)/S))]);
-      el.addEventListener('pointermove',mv);el.addEventListener('pointerup',()=>{el.removeEventListener('pointermove',mv);dump()},{once:true});
-    });
-  });
-  document.getElementById('posCopy').onclick=()=>{out.select();navigator.clipboard&&navigator.clipboard.writeText(out.value);document.getElementById('posCopy').textContent='Скопировано'};
-  document.getElementById('posReset').onclick=()=>{localStorage.removeItem('task3chips');location.reload()};
-  setTimeout(dump,1500);
-}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setTheater(false);if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 const btnFs=document.getElementById('btnFs'),fsLbl=document.getElementById('fsLbl');
 function setTheater(v){document.body.classList.toggle('theater',v);fsLbl.textContent=v?'Свернуть':'На весь экран';fit();
