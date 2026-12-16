@@ -4,23 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Задание 1. Пересекаемые территории в CRM. ВЕЗА Академия</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F8FAFC;
+  --bg:#F6F6F3;
   --card:#FFFFFF;
-  --green-dark:#0F5132;
-  --green:#198754;
+  --green-dark:#3F593E;
+  --green:#009247;
+  --green-map:#207812;
+  --lime:#80BF22;
   --ink:#1E293B;
   --ink-soft:#475569;
   --line:#E2E8F0;
   --g-bg:#DCFCE7; --g-tx:#15803D;
-  --a-bg:#FEF3C7; --a-tx:#B45309;
+  --a-bg:#FFF0D4; --a-tx:#B45309;
   --b-bg:#DBEAFE; --b-tx:#1D4ED8;
   --r-bg:#FEE2E2; --r-tx:#B91C1C;
-  --amber:#D97706;
+  --amber:#F89A00;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -31,23 +34,27 @@ body{
   font-size:16.5px;
   line-height:1.65;
 }
-#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#0F5132,#34d399);width:0;z-index:1000}
-/* верхняя панель: вкладки заданий */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green),var(--lime));width:0;z-index:1000}
+/* верхняя панель: логотип ВЕЗА + вкладки заданий */
 .topbar{
   position:sticky;top:0;z-index:900;
-  background:var(--green-dark);
+  background:#fff;
+  border-bottom:1px solid var(--line);
 }
-.topbar-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:center;gap:12px;height:56px}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:26px;height:64px}
+.topbar-logo{height:26px;width:auto;display:block;flex:none}
 .tab-link{
-  text-decoration:none;color:rgba(255,255,255,.8);font-size:13px;font-weight:600;
-  padding:8px 18px;border-radius:999px;white-space:nowrap;transition:.2s;
-  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  text-decoration:none;color:var(--green-map);font-size:13px;font-weight:600;
+  padding:8px 2px;white-space:nowrap;transition:.2s;
+  border-bottom:3px solid transparent;
 }
-.tab-link:hover{color:#fff;background:rgba(255,255,255,.22)}
-.tab-link.active{background:rgba(255,255,255,.92);color:var(--green-dark);border-color:transparent}
+.tab-link:hover{color:var(--green)}
+.tab-link.active{border-bottom-color:var(--green)}
 /* hero */
 .hero{
-  background:linear-gradient(135deg,#0F5132 0%,#145c3a 55%,#198754 100%);
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(128,191,34,.35),transparent 60%),
+    linear-gradient(135deg,#2E5433 0%,#207812 55%,#009247 100%);
   color:#fff;padding:72px 24px 84px;text-align:left;
 }
 .hero .badge{
@@ -114,7 +121,7 @@ table.cheat{width:100%;border-collapse:collapse;font-size:13.5px}
 .h24{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);border-top:4px solid var(--amber);padding:26px 30px;margin:24px 0}
 .h24 h4{color:var(--a-tx);font-size:16px;font-weight:700;margin-bottom:10px}
 .quiz{background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(15,23,42,.06);padding:26px 28px;margin:22px 0}
-.quiz .qnum{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.06em;margin-bottom:8px}
+.quiz .qnum{font-size:12px;font-weight:700;color:var(--green-map);letter-spacing:.06em;margin-bottom:8px}
 .quiz .q{font-size:15.5px;font-weight:600;line-height:1.55;margin-bottom:16px}
 .quiz button{display:block;width:100%;text-align:left;font-family:'Montserrat',sans-serif;font-size:14px;line-height:1.55;padding:13px 16px;margin-bottom:10px;cursor:pointer;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;color:var(--ink);transition:.15s}
 .quiz button:hover:not(:disabled){border-color:var(--green);background:#fff}
@@ -129,6 +136,7 @@ table.cheat{width:100%;border-collapse:collapse;font-size:13.5px}
 #lb.open{display:flex}
 #lb img{max-width:96%;max-height:94%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 footer{padding:44px 24px 60px;text-align:center;color:var(--ink-soft);font-size:13px}
+.footer-logo{height:24px;width:auto;display:block;margin:0 auto 16px;opacity:.85}
 @media(max-width:820px){
   .decisions{grid-template-columns:1fr}
   .hero{padding:56px 20px 72px}
@@ -146,6 +154,7 @@ body.course-open #courseOverlay{display:block}
 <div id="progress"></div>
 <header class="topbar">
   <div class="topbar-inner">
+    <img class="topbar-logo" src="assets/img/veza-logo.png" alt="ВЕЗА">
     <a class="tab-link active" href="index.html">Задание 1. Лонгрид по 1С:CRM</a>
     <a class="tab-link" href="2_Urok_Kontur_Focus.docx" download>Задание 2. Урок по Контур.Фокусу</a>
     <a class="tab-link" id="tabCourse" href="3_Berejlivoe_Proizvodstvo.html">Задание 3. Бережливое производство</a>
@@ -153,6 +162,7 @@ body.course-open #courseOverlay{display:block}
 </header>
 <section class="hero" style="padding-top:64px">
   <div class="hero-inner">
+    <div class="badge">ВЕЗА Академия · Задание 1</div>
     <h1>Как работать на пересекаемых территориях в CRM</h1>
     <p>Филиалы ВЕЗА работают по всей стране, а строительный рынок не знает границ. Заказчик из вашего региона может строить объект в Москве, заказывать проект в Краснодаре, а вентиляцию закупать через подрядчика из соседней области.</p>
     <p>В таких сделках интересы разных отделов продаж пересекаются. Чтобы менеджеры не путались, не мешали друг другу и быстро договаривались с коллегами из других филиалов, в CRM работает правило пересекаемых территорий.</p>
@@ -428,6 +438,11 @@ body.course-open #courseOverlay{display:block}
 </div>
 </section>
 
+
+<footer>
+  <img class="footer-logo" src="assets/img/veza-logo.png" alt="ВЕЗА">
+  <p>Тестовое задание · ВЕЗА</p>
+</footer>
 
 <div id="lb"><img src="" alt=""></div>
 
